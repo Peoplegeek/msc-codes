@@ -101,15 +101,18 @@ const goBackToFlights = () => {
   selectedHotel.value = null
 }
 
-const confirmSelection = () => {
+const confirmSelection = async () => {
   if (selectedFlight.value && selectedHotel.value) {
     saveHotelSelection(selectedHotel.value.id)
     endSituation()
     
+    // Wait a tick to ensure state is saved
+    await nextTick()
+    
     if (isSituation1.value) {
-      router.push('/thank-you-intermediate')
+      await router.push('/thank-you-intermediate')
     } else {
-      router.push('/completion')
+      await router.push('/completion')
     }
   }
 }

@@ -8,7 +8,7 @@
       <PackageCard
         v-for="pkg in packages"
         :key="pkg.id"
-        :package="pkg"
+        :travel-package="pkg"
         :info-level="infoLevel"
         :selected="selectedPackage?.id === pkg.id"
         @select="selectPackage(pkg)"
@@ -25,13 +25,14 @@
 
 <script setup lang="ts">
 import type { TravelPackage } from '~/types/travel.types'
+import type { InformationLevel } from '~/types/experiment.types'
 
 const router = useRouter()
 const { isHighInfo, isSituation1 } = useExperimentCondition()
 const { session, selectPackage: savePackageSelection, endSituation } = useExperimentSession()
 const { generatePackages } = useTravelPackages()
 
-const infoLevel = computed(() => isHighInfo.value ? 'high' : 'low')
+const infoLevel = computed<InformationLevel>(() => isHighInfo.value ? 'high' : 'low')
 const packages = computed(() => 
   session.value ? generatePackages(session.value.culture) : []
 )
@@ -42,15 +43,18 @@ const selectPackage = (pkg: TravelPackage) => {
   selectedPackage.value = pkg
 }
 
-const confirmSelection = () => {
+const confirmSelection = async () => {
   if (selectedPackage.value) {
     savePackageSelection(selectedPackage.value.id)
     endSituation()
     
+    // Wait a tick to ensure state is saved
+    await nextTick()
+    
     if (isSituation1.value) {
-      router.push('/thank-you-intermediate')
+      await router.push('/thank-you-intermediate')
     } else {
-      router.push('/completion')
+      await router.push('/completion')
     }
   }
 }

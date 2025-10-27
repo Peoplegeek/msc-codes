@@ -13,8 +13,18 @@ export const useTravelPackages = () => {
     culturalFlights.forEach(flight => {
       hotels.forEach(hotel => {
         const totalPrice = flight.price + hotel.price
-        const discount = Math.random() > 0.7 ? Math.floor(totalPrice * 0.1) : 0
+        const hasDiscount = Math.random() > 0.7
+        const discountPercentage = hasDiscount ? 8 : 0
+        const discount = hasDiscount ? Math.floor(totalPrice * (discountPercentage / 100)) : 0
         const finalPrice = totalPrice - discount
+        const savingsAmount = (flight.originalPrice || flight.price) - flight.price + 
+                              (hotel.originalPricePerNight * hotel.nights) - hotel.price + 
+                              discount
+        
+        const tags: string[] = []
+        if (hasDiscount) tags.push('Package deal')
+        if (hotel.freeCancellation) tags.push('Free cancellation')
+        if (hotel.breakfastIncluded) tags.push('Breakfast included')
 
         packages.push({
           id: `PKG-${flight.id}-${hotel.id}`,
@@ -22,7 +32,10 @@ export const useTravelPackages = () => {
           hotel,
           totalPrice,
           discount,
-          finalPrice
+          discountPercentage,
+          finalPrice,
+          savingsAmount: savingsAmount > 0 ? savingsAmount : undefined,
+          tags
         })
       })
     })
