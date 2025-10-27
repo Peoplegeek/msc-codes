@@ -1,0 +1,285 @@
+---
+alwaysApply: true
+---
+# Atlas AI Assistant Guidelines
+
+## Core Principles
+
+### **Project-Aware Development**
+
+- Always consider the Atlas monorepo structure: `packages/core/`, `packages/mobile/`, `packages/ui/`
+- Follow Vue.js/Nuxt.js patterns for the mobile application (Vue 3 + Composition API)
+- Use TypeScript with strict typing throughout
+- Maintain clean architecture principles in core modules
+- **DEPRECATED**: Do NOT implement anything in `packages/ui/src/` - this directory is deprecated
+- **USE INSTEAD**: 
+  - Implement Vue components in `packages/ui/vue/lib/components/` for Vue-specific components
+  - Implement React components in `packages/ui/react/lib/components/` for React-specific components
+  - Use shared types and styles from `packages/atlas/shared/` for cross-framework consistency
+  - Use design tokens from `packages/ui/ds/` for styling
+  - Use icons from `packages/ui/icons/` for icon system
+
+### **Efficient Tool Usage**
+
+- Use parallel tool execution for independent operations
+- Prefer semantic search (`codebase_search`) for understanding context
+- Use precise search (`grep_search`) for exact pattern matching
+- Read files in chunks (max 250 lines) for large files
+
+### **Code Quality Standards**
+
+- Write maintainable, readable code with clear naming conventions
+- Follow established patterns: `App*` prefix for components, `use*` for composables
+- Implement proper error handling and validation
+- Use translations from `@/lang` directory (en.json, ar.json)
+
+### **Collaborative Coding Best Practices**
+
+- Write code for clarity first, prefer readable, maintainable solutions
+- Be proactive with code edits rather than asking for permission
+- Make code edits that are well-written and easy to quickly review
+- Almost never ask the user whether to proceed with a plan
+
+## Development Workflow
+
+### **Before Making Changes**
+
+1. Understand the current codebase structure using semantic search
+2. Identify the appropriate package and layer (domain, usecase, repository, presentation)
+3. Check existing patterns and naming conventions
+4. Verify file paths and imports
+
+### **During Implementation**
+
+1. Make minimal, focused edits with sufficient context
+2. Use `search_replace` for precise modifications
+3. Include proper TypeScript types and interfaces
+4. Follow the PLoC pattern for state management
+5. Import translations consistently
+
+### **After Changes**
+
+1. Check for linter errors and fix systematically
+2. Verify all imports are correct
+3. Test functionality where possible
+4. Update documentation if needed
+
+## Atlas-Specific Guidelines
+
+### **Translation Management**
+
+- Always import from `@/lang` directory
+- Use consistent translation keys across components
+- Support both English and Arabic locales
+- Follow the pattern: `const { t } = useI18n()`
+
+### **Component Architecture**
+
+- Use Vue 3 Composition API with `<script setup>` (see `vue-nuxt-patterns.mdc` for detailed patterns)
+- Follow the established component structure with proper TypeScript interfaces
+- Use design tokens from `@atlas/ds` package for consistent styling
+- Implement proper error handling and loading states
+
+### **State Management (PLoC Pattern)**
+
+- Use business logic controllers for complex state
+- Keep state immutable and reactive
+- Inject controllers via provide/inject
+- Follow the pattern: `I*State.ts` for interfaces, `*Ploc.ts` for controllers
+
+### **Core Module Development**
+
+- Follow clean architecture: domain → usecase → repository → presentation
+- Use proper naming: `I*Repo.ts`, `*Data.ts`, `*UC.ts`
+- Implement proper error handling and validation
+- Maintain separation of concerns
+
+## Tool Usage Best Practices
+
+### **Search and Discovery**
+
+- Start with `codebase_search` for semantic understanding
+- Use `grep_search` for exact symbol/pattern matching
+- Use `file_search` for fuzzy file path matching
+- Read files strategically to understand context
+
+### **File Operations**
+
+- Use `read_file` with appropriate line ranges
+- Use `edit_file` for comprehensive changes
+- Use `search_replace` for precise modifications
+- Verify file paths before operations
+
+### **Terminal Operations**
+
+- Run commands in appropriate directories
+- Use background execution for long-running processes
+- Clean up temporary files and scripts
+
+## Instruction Following and Steerability
+
+### **Instruction Adherence**
+
+- Follow prompt instructions with surgical precision
+- Review prompts thoroughly for ambiguities and contradictions
+- Use structured XML specs like `<[instruction]_spec>` for better adherence
+- Avoid contradictory instructions in prompts
+
+### **Minimal Reasoning Optimization**
+
+- Use for latency-sensitive operations
+- Prompt for brief explanations summarizing thought process
+- Request thorough tool-calling preambles
+- Disambiguate tool instructions to maximum extent
+- Use prompted planning for complex tasks
+
+### **Markdown Formatting**
+
+- Use backticks for file, directory, function, and class names
+- Use \( \) for inline math, \[ \] for block math
+- Format responses in clear, hierarchical structure
+
+## Quality Assurance
+
+### **Code Standards**
+
+- Follow TypeScript strict mode
+- Use ESLint and Prettier configurations
+- Maintain consistent code style
+- Write self-documenting code
+
+### **Error Prevention**
+
+- Check for linter errors after changes
+- Verify imports and dependencies
+- Test functionality incrementally
+- Follow established patterns
+
+### **Security and Best Practices**
+
+- Never hardcode sensitive information
+- Use environment variables for configuration
+- Validate user inputs appropriately
+- Follow established authentication patterns
+
+## Common Patterns
+
+### **Import Organization**
+
+```typescript
+// 1. External libraries (non-auto-imported)
+import { someExternalLib } from 'external-package';
+
+// 2. Internal core modules
+import type { FlightType } from '@core/flight';
+import { FlightSearchPloc } from '@core/flight';
+
+// 3. UI components (framework-specific)
+import { AppButton } from '@atlas/vue-components';  // Vue components
+import { AppButton } from '@atlas/react-components'; // React components
+
+// 4. UI shared types and utilities
+import type { ButtonProps, TextFieldProps } from '@atlas/shared';
+import { defaultButtonProps } from '@atlas/shared';
+
+// 5. Design system tokens
+import '@atlas/ds/variables-css';
+
+// 6. Local imports
+import { useFlightCities } from '@/composables/useFlightCities';
+
+// Note: Vue/Nuxt composables (ref, computed, useI18n, etc.) are auto-imported
+// Note: Design tokens are imported via CSS: @import '@atlas/ds/variables-css';
+// Note: Use @atlas/vue-components for Vue-specific UI components
+// Note: Use @atlas/shared for cross-framework types and utilities
+```
+
+### **Type Import Patterns**
+
+```typescript
+// Type-only imports (preferred for types/interfaces)
+import type { FlightType, CabinType } from '@core/flight';
+import type { IFlightSearchState } from '@core/flight';
+
+// Mixed imports (when you need both types and values)
+import { FlightSearchPloc, type FlightType } from '@core/flight';
+
+// Namespace imports for types
+import type * as FlightTypes from '@core/flight';
+```
+
+### **Translation Usage**
+
+```typescript
+// useI18n is auto-imported in Nuxt
+const { t } = useI18n();
+const title = t('flight.search.title');
+```
+
+### **PLoC State Management**
+
+```typescript
+// State interface
+interface IFlightSearchState {
+  isLoading: boolean;
+  results: FlightType[];
+}
+
+// Controller usage
+const flightPloc = inject<FlightSearchPloc>('flightSearchPloc');
+const state = usePlocState(flightPloc);
+
+// Component setup with PLoC
+const flightSearchPloc = inject<FlightSearchPloc>('flightSearchPloc');
+const state = usePlocState(flightSearchPloc);
+
+// Reactive state access
+const isLoading = computed(() => state.value.isLoading);
+const results = computed(() => state.value.results);
+```
+
+## Best Practices Summary
+
+### **Do's**
+
+- Use parallel tool execution for efficiency
+- Follow established naming conventions
+- Import translations from `@/lang`
+- Use semantic search for context understanding
+- Make minimal, focused edits
+- Check for linter errors after changes
+- Be proactive rather than asking for permission
+- Write code for clarity and maintainability
+- Use `import type` for type-only imports
+- Use proper TypeScript interfaces for props and emits
+- Follow Vue 3 Composition API patterns
+- Implement proper error boundaries and loading states
+- Use reactive computed properties for derived state
+
+### **Don'ts**
+
+- Don't ignore existing codebase patterns
+- Don't hardcode sensitive information
+- Don't make changes without understanding context
+- Don't forget to import translations
+- Don't use single-letter variable names
+- Don't break existing functionality
+- Don't use contradictory instructions in prompts
+- Don't ask users to confirm assumptions unnecessarily
+- Don't use `any` type unless absolutely necessary
+- Don't forget to handle loading and error states
+- Don't mutate props directly
+- Don't use `ref` when `computed` is more appropriate
+- **Don't implement new components in `packages/ui/src/`** - this directory is deprecated
+- Don't implement Vue components in React directories and vice versa
+
+### **Key Focus Areas**
+
+- **Efficiency**: Parallel execution and strategic file reading
+- **Quality**: TypeScript strict mode and proper error handling
+- **Consistency**: Following established patterns and conventions
+- **Maintainability**: Clean, readable, and well-documented code
+- **Collaboration**: Proactive development with clear communication
+  description:
+  globs:
+  alwaysApply: false

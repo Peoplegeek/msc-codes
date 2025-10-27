@@ -1,0 +1,954 @@
+---
+description: Git Commit and Contribution Best Practices - Comprehensive guidelines for creating excellent commit messages and maintaining high-quality project history
+alwaysApply: false
+---
+
+# Git Commit and Contribution Best Practices
+
+## Core Principles
+
+### **Commit Message Quality**
+- Commit messages are the primary way to communicate context about changes
+- A well-crafted commit message explains **WHY** a change was made, not just **WHAT** changed
+- Good commit messages enable efficient code review, debugging, and project maintenance
+- Follow established conventions to ensure consistency across the team
+
+### **Atomic Commits**
+- Each commit should represent a single, logical change
+- If you can't summarize the change in one clear sentence, consider splitting it into multiple commits
+- Strive for commits that can be applied, reverted, or cherry-picked independently
+
+## Commit Message Structure
+
+### **Format**
+```
+<type>(<scope>): <subject>
+
+<body>
+
+<footer>
+```
+
+## Commit Message Rules
+
+When making commits, follow these strict formatting rules:
+
+### 1. Separate subject from body with a blank line
+- Always include a blank line between the subject line and the body
+- Example:
+```
+Derezz the master control program
+
+MCP turned out to be evil and had become intent on world domination.
+This commit throws Tron's disc into MCP (causing its deresolution)
+and turns it back into a chess game.
+```
+
+### 2. Limit the subject line to 50 characters
+- Keep the subject line concise and under 50 characters
+- If you're having trouble summarizing, consider making smaller, atomic commits
+- Tip: Strive for atomic commits that focus on a single logical change
+
+### 3. Capitalize the subject line
+- Always start the subject line with a capital letter
+- Example: "Add user authentication" not "add user authentication"
+
+### 4. Do not end the subject line with a period
+- Subject lines should not end with punctuation
+- Example: "Fix login bug" not "Fix login bug."
+
+### 5. Use the imperative mood in the subject line
+- Write the subject line as if giving a command
+- The subject line should complete this sentence: "If applied, this commit will _your subject line here_"
+- Examples:
+  - "Refactor subsystem X for readability"
+  - "Add error handling to API calls"
+  - "Update user interface components"
+
+### 6. Wrap the body at 72 characters
+- Keep body text lines under 72 characters for readability
+- Use proper line wrapping in commit message bodies
+
+### 7. Use the body to explain what and why vs. how
+- Focus on explaining WHAT changed and WHY it was necessary
+- NEVER explain HOW the change was implemented (that's what the code shows)
+- Explain the reasoning behind the change, not the implementation details
+- Good: "This fixes the login bug that was preventing users from accessing their accounts"
+- Bad: "I added a try-catch block around the authentication call and return an error message"
+- Good: "Add validation to prevent invalid email submissions"
+- Bad: "I used regex to check email format and show an error if it doesn't match"
+
+### **Header (Required)**
+- **Format**: `<type>(<scope>): <subject>`
+- **Length**: Subject line should be 50 characters or less
+- **Capitalization**: Capitalize the first letter of the subject
+- **Punctuation**: Do not end the subject line with a period
+- **Mood**: Use imperative mood (e.g., "Add feature" not "Added feature")
+
+### **Body (Optional but Recommended)**
+- **Length**: Wrap lines at 72 characters
+- **Content**: Explain **what** and **why**, not **how**
+- **Separation**: Separate from header with a blank line
+- **Context**: Provide background information and motivation
+- **Impact**: Describe any side effects or consequences
+
+### **Footer (Optional)**
+- **Breaking Changes**: Use `BREAKING CHANGE:` prefix
+- **Issue References**: Use `Fixes #123`, `Closes #456`, `Refs #789`
+- **Co-authors**: Use `Co-authored-by: Name <email>`
+
+## Commit Types
+
+### **Primary Types**
+- `feat`: A new feature for the user
+- `fix`: A bug fix for the user
+- `docs`: Documentation only changes
+- `style`: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)
+- `refactor`: A code change that neither fixes a bug nor adds a feature
+- `perf`: A code change that improves performance
+- `test`: Adding missing tests or correcting existing tests
+- `chore`: Changes to the build process or auxiliary tools and libraries
+
+### **Additional Types**
+- `build`: Changes that affect the build system or external dependencies
+- `ci`: Changes to our CI configuration files and scripts
+- `revert`: Reverts a previous commit
+
+## Scope Guidelines
+
+### **When to Use Scope**
+- Use scope when the change affects a specific module, component, or area
+- Keep scope names concise and consistent
+- Use lowercase and kebab-case (e.g., `user-auth`, `payment-gateway`)
+
+### **Common Scopes**
+- Component names (e.g., `header`, `sidebar`, `modal`)
+- Module names (e.g., `auth`, `payment`, `booking`)
+- File types (e.g., `types`, `utils`, `config`)
+- Platform areas (e.g., `mobile`, `web`, `api`)
+
+## Examples
+
+### **Good Commit Messages**
+
+```
+feat(auth): add two-factor authentication
+
+Implement 2FA using TOTP (Time-based One-Time Password) to enhance
+security for user accounts. Users can now enable 2FA in their profile
+settings and will be prompted for a verification code during login.
+
+BREAKING CHANGE: The login API now requires an optional 'totpCode'
+parameter for users with 2FA enabled.
+
+Fixes #1234
+```
+
+```
+fix(payment): resolve currency conversion rounding error
+
+Fix precision issues in currency conversion that were causing
+incorrect totals for international bookings. The issue occurred
+when converting between currencies with different decimal places.
+
+Closes #5678
+```
+
+```
+docs(api): update authentication endpoint documentation
+
+Add comprehensive examples for the new OAuth 2.0 flow and update
+error response schemas to reflect recent changes in the API.
+
+Refs #9012
+```
+
+```
+refactor(flight): extract search logic into dedicated service
+
+Move flight search logic from the component to a dedicated service
+to improve testability and reusability. This change prepares the
+codebase for implementing advanced search features.
+
+No functional changes to the user experience.
+```
+
+### **Bad Commit Messages**
+
+```
+❌ fix bug
+❌ WIP
+❌ updates
+❌ Fixed the thing that was broken
+❌ Add new feature for users to do stuff
+❌ Merge branch 'feature-branch' into main
+```
+
+## Examples of well-formatted commits:
+
+### Feature Addition
+```
+feat(auth): add two-factor authentication
+
+Implement 2FA using TOTP (Time-based One-Time Password) to enhance
+security for user accounts. Users can now enable 2FA in their profile
+settings and will be prompted for a verification code during login.
+
+BREAKING CHANGE: The login API now requires an optional 'totpCode'
+parameter for users with 2FA enabled.
+
+Fixes #1234
+```
+
+### Bug Fix
+```
+fix(payment): resolve currency conversion rounding error
+
+Fix precision issues in currency conversion that were causing
+incorrect totals for international bookings. The issue occurred
+when converting between currencies with different decimal places.
+
+Closes #5678
+```
+
+### Documentation Update
+```
+docs(api): update authentication endpoint documentation
+
+Add comprehensive examples for the new OAuth 2.0 flow and update
+error response schemas to reflect recent changes in the API.
+
+Refs #9012
+```
+
+### Refactoring
+```
+refactor(flight): extract search logic into dedicated service
+
+Move flight search logic from the component to a dedicated service
+to improve testability and reusability. This change prepares the
+codebase for implementing advanced search features.
+
+No functional changes to the user experience.
+```
+
+### Performance Improvement
+```
+perf(images): optimize image loading with lazy loading
+
+Implement intersection observer-based lazy loading for product
+images to reduce initial page load time by 40%. Images now load
+only when they enter the viewport, improving Core Web Vitals.
+
+Closes #2345
+```
+
+### Style Changes
+```
+style(components): standardize button spacing
+
+Update all button components to use consistent 16px margin
+following the design system guidelines. This ensures visual
+consistency across the application.
+
+No functional changes.
+```
+
+### Test Addition
+```
+test(auth): add unit tests for password validation
+
+Add comprehensive test coverage for password strength validation
+including edge cases for special characters and minimum length
+requirements. Achieves 95% code coverage for auth module.
+
+Refs #3456
+```
+
+### Build/CI Changes
+```
+ci: add automated security scanning
+
+Integrate Snyk security scanning into the CI pipeline to detect
+vulnerable dependencies before deployment. Scans run on every
+pull request and nightly builds.
+
+Fixes #4567
+```
+
+### Chore/Maintenance
+```
+chore(deps): update React to v18.2.0
+
+Update React and related dependencies to latest stable versions.
+Includes performance improvements and new concurrent features.
+All existing functionality remains compatible.
+
+Refs #5678
+```
+
+### Breaking Change
+```
+feat(api): migrate to GraphQL from REST
+
+Replace REST API endpoints with GraphQL schema for better
+type safety and reduced over-fetching. This provides a more
+efficient data fetching mechanism for the frontend.
+
+BREAKING CHANGE: All REST endpoints are deprecated. Use GraphQL
+queries instead. Migration guide available in docs/api-migration.md
+
+Closes #6789
+```
+
+## What vs Why vs How Examples:
+
+**WHAT & WHY (Good):**
+- "Fix memory leak in chat component that was causing browser crashes"
+- "Add input validation to prevent SQL injection attacks"
+- "Optimize image loading to improve page performance"
+
+**HOW (Bad - avoid these):**
+- "I added useEffect cleanup function to remove event listeners"
+- "I used parameterized queries instead of string concatenation"
+- "I implemented lazy loading with Intersection Observer API"
+
+## Additional Real-World Examples
+
+### E-commerce Platform
+```
+feat(cart): add guest checkout functionality
+
+Allow users to complete purchases without creating an account.
+This reduces checkout abandonment by 25% and improves conversion
+rates for first-time visitors.
+
+The guest checkout flow collects minimal required information
+and offers account creation after purchase completion.
+
+Closes #1234
+```
+
+### Mobile App Development
+```
+fix(ios): resolve push notification delivery issues
+
+Fix iOS push notifications not being delivered due to incorrect
+APNs certificate configuration. Users were missing important
+order updates and promotional notifications.
+
+Updated certificate handling and added proper error logging
+for notification delivery failures.
+
+Fixes #5678
+```
+
+### Data Science/Machine Learning
+```
+feat(ml): implement recommendation engine
+
+Add collaborative filtering algorithm to provide personalized
+product recommendations based on user behavior and purchase
+history. Improves user engagement and increases average order value.
+
+The engine processes user interactions in real-time and updates
+recommendations dynamically based on latest activity.
+
+Refs #9012
+```
+
+### DevOps/Infrastructure
+```
+ci: add automated database migration testing
+
+Implement automated testing for database migrations in CI pipeline
+to prevent production issues. Tests run against staging database
+before deployment to ensure migration safety.
+
+Added rollback testing and data integrity validation for all
+schema changes.
+
+Fixes #3456
+```
+
+### Open Source Project
+```
+docs: add contribution guidelines for new developers
+
+Create comprehensive contribution guide covering coding standards,
+testing requirements, and pull request process. This helps new
+contributors understand project expectations and reduces review time.
+
+Includes examples of good and bad contributions, setup instructions,
+and community guidelines.
+
+Closes #4567
+```
+
+### Security Update
+```
+security: patch XSS vulnerability in user input handling
+
+Fix cross-site scripting vulnerability in comment system that
+allowed malicious script injection. Implemented proper input
+sanitization and output encoding to prevent code execution.
+
+All user-generated content is now properly escaped before
+rendering in the browser.
+
+Fixes #6789
+```
+
+### Database Changes
+```
+feat(db): add indexes for improved query performance
+
+Add database indexes on frequently queried columns to reduce
+query execution time by 60%. Affects user search, order history,
+and product filtering operations.
+
+Indexes added on: users.email, orders.user_id, products.category_id
+
+Refs #7890
+```
+
+### API Versioning
+```
+feat(api): add v2 endpoints with improved response format
+
+Introduce API v2 with standardized response structure and
+enhanced error handling. Maintains backward compatibility with
+v1 while providing better developer experience.
+
+New endpoints include pagination metadata, consistent error
+codes, and improved documentation.
+
+BREAKING CHANGE: v1 endpoints will be deprecated in 6 months.
+Migration guide available at /docs/api-v2-migration
+
+Closes #8901
+```
+
+### Accessibility Improvements
+```
+feat(a11y): improve keyboard navigation support
+
+Enhance keyboard navigation throughout the application to meet
+WCAG 2.1 AA standards. Users can now navigate all interactive
+elements using only the keyboard.
+
+Added focus indicators, skip links, and proper tab order for
+all major user flows.
+
+Refs #9012
+```
+
+### Internationalization
+```
+feat(i18n): add support for Japanese and Korean languages
+
+Implement Japanese and Korean language support with proper
+RTL text handling and cultural date/time formatting. Expands
+market reach to Asia-Pacific region.
+
+Added translation files, locale-specific number formatting,
+and currency display options.
+
+Closes #0123
+```
+
+## Atlas Project Real Examples
+
+Based on the actual Atlas git history, here are real examples of good commit patterns:
+
+### Atlas Feature Commits
+```
+feat(moible,core/flight/trips): add support for multi city orders
+
+Add comprehensive multi-city flight booking functionality allowing
+users to book complex itineraries with multiple destinations.
+Includes order management, passenger handling, and payment integration.
+
+BREAKING CHANGE: Flight order structure now supports multiple segments
+with different passenger configurations per segment.
+
+Closes #1234
+```
+
+```
+feat(core,mobile/flight): add and support multi city search
+
+Implement multi-city flight search functionality with dynamic
+origin/destination inputs. Users can now search for complex
+itineraries with multiple stops and destinations.
+
+Added price calendar integration and enhanced search filters
+for multi-city scenarios.
+
+Refs #5678
+```
+
+### Atlas Bug Fixes
+```
+fix(mobile/flight): optional check segment for upcoming flights
+
+Fix issue where upcoming flights without segments would cause
+application crashes. Added proper null checks and fallback
+handling for incomplete flight data.
+
+The fix ensures graceful handling of edge cases in flight
+data processing without breaking existing functionality.
+
+Fixes #9012
+```
+
+```
+fix(mobile/flight/search): change app calendar submit button label
+
+Update calendar submit button text to be more descriptive
+and user-friendly. Changed from generic "Submit" to specific
+"Select Dates" to improve user experience.
+
+No functional changes, only UI text improvements.
+
+Closes #3456
+```
+
+### Atlas Core Module Fixes
+```
+fix(core/trips): use correct type for order lit items
+
+Fix TypeScript type mismatch in trip order items that was
+causing compilation errors. Updated interface definitions
+to match actual data structure from API responses.
+
+This resolves build failures and ensures type safety
+across the trips module.
+
+Fixes #4567
+```
+
+```
+fix(core,mobile/flight): send correct analytics events for flight types
+
+Fix analytics event tracking for different flight types
+(multi-city, round-trip, one-way). Events now properly
+categorize user interactions for accurate reporting.
+
+Improved analytics data quality for flight booking
+conversion tracking.
+
+Refs #6789
+```
+
+### Atlas Mobile UI Fixes
+```
+fix(mobile/flight): handle extra padding for flight type in both lang
+
+Fix text wrapping and padding issues in flight type selection
+for both Arabic and English languages. Ensures consistent
+layout across different text lengths and RTL/LTR directions.
+
+Added responsive padding calculations based on content
+length and language direction.
+
+Closes #7890
+```
+
+```
+fix(mobile/hotel): check for the element before setting scroll position
+
+Add null check before setting scroll position in hotel
+listing to prevent runtime errors. Element might not
+exist during initial render or after navigation.
+
+Prevents JavaScript errors and improves application
+stability in hotel search flow.
+
+Fixes #8901
+```
+
+### Atlas Dependency Updates
+```
+chore(deps): update dependency stylelint to v16.24.0
+
+Update stylelint to latest version for improved CSS linting
+and better error reporting. Includes new rules for modern
+CSS features and accessibility improvements.
+
+No breaking changes, all existing configurations remain
+compatible.
+
+Refs #0123
+```
+
+```
+chore(deps): lockfile maintanence
+
+Update pnpm lockfile to resolve dependency conflicts
+and ensure consistent package versions across all
+environments.
+
+Maintains dependency integrity and prevents version
+mismatches in production builds.
+```
+
+## Common Atlas Patterns Observed
+
+### Scope Usage in Atlas
+- `core/flight` - Flight domain changes
+- `mobile/flight` - Mobile flight UI changes  
+- `mobile/hotel` - Mobile hotel UI changes
+- `core/trips` - Trip management changes
+- `mobile/tour` - Mobile tour UI changes
+- `chore(deps)` - Dependency updates
+- `chore(release)` - Version releases
+
+### Atlas-Specific Commit Types
+- `feat(moible,core/flight)` - Multi-package features
+- `fix(core,mobile/flight)` - Cross-package bug fixes
+- `chore(deps)` - Dependency management
+- `chore(release)` - Version releases
+
+### Atlas Merge Commit Patterns
+```
+Merge branch 'feat/multi-city-order' into 'develop'
+Merge branch 'fix/flight-order-type' into 'develop'
+Merge branch 'renovate/all-minor-patch' into 'develop'
+```
+
+## Anti-Patterns Found in Atlas History
+
+### Typos in Commit Messages
+```
+❌ feat(moible,core/flight/trips) - Should be "mobile"
+❌ chore(deps): lockfile maintanence - Should be "maintenance"
+```
+
+### Vague Descriptions
+```
+❌ fix(mobile): disable experimental entory import map
+❌ fix(core/flight): change listing summary endpoint temporarily
+```
+
+### Missing Context
+```
+❌ fix(mobile/flight/plp): update summary endpoint and its dto
+❌ fix(mobile/flight): remove useless flip text style in search
+```
+
+## Examples from Other Popular Projects
+
+### React.js Project Examples
+```
+feat(react): add concurrent features to React 18
+
+Introduce concurrent rendering capabilities including automatic
+batching, transitions, and suspense improvements. This enables
+better user experience with non-blocking updates and improved
+performance for complex applications.
+
+BREAKING CHANGE: Some lifecycle methods are deprecated in favor
+of new concurrent-safe alternatives.
+
+Closes #1234
+```
+
+```
+fix(react-dom): prevent memory leaks in event listeners
+
+Fix issue where event listeners were not properly cleaned up
+in React DOM, causing memory leaks in long-running applications.
+Added proper cleanup in useEffect hooks and component unmounting.
+
+This resolves performance degradation in single-page applications
+with frequent component mounting/unmounting.
+
+Fixes #5678
+```
+
+### Vue.js Project Examples
+```
+feat(compiler): add template compilation optimizations
+
+Implement compile-time optimizations for Vue templates to reduce
+runtime overhead. Templates are now pre-compiled with static
+analysis for better performance in production builds.
+
+Added tree-shaking support for unused template features and
+improved bundle size optimization.
+
+Refs #9012
+```
+
+```
+fix(runtime): resolve reactivity edge case with nested objects
+
+Fix reactivity system issue where deeply nested object changes
+were not properly detected. This caused UI updates to be missed
+in complex data structures with multiple levels of nesting.
+
+The fix ensures all nested property changes trigger appropriate
+re-renders and maintain data consistency.
+
+Closes #3456
+```
+
+### Angular Project Examples
+```
+feat(router): add standalone components support
+
+Enable standalone components in Angular routing system, allowing
+components to be used without NgModule declarations. This simplifies
+component architecture and reduces boilerplate code.
+
+Components can now be directly imported and used in routes
+without requiring module configuration.
+
+BREAKING CHANGE: Some routing APIs have changed to support
+standalone components. Migration guide available.
+
+Fixes #4567
+```
+
+```
+fix(forms): resolve validation timing issues
+
+Fix form validation timing problems where validators were not
+executing in the correct order, causing inconsistent validation
+states. Added proper async validation handling and improved
+error message display timing.
+
+This ensures form validation works correctly across all
+browsers and edge cases.
+
+Refs #6789
+```
+
+### Node.js Project Examples
+```
+feat(fs): add promise-based file system APIs
+
+Introduce native Promise support for file system operations,
+replacing callback-based APIs with modern async/await patterns.
+This improves developer experience and reduces callback hell.
+
+All fs methods now have Promise variants with consistent
+error handling and better performance.
+
+BREAKING CHANGE: Some callback-based APIs are deprecated.
+Use Promise variants instead.
+
+Closes #7890
+```
+
+```
+fix(crypto): patch timing attack vulnerability
+
+Fix timing attack vulnerability in crypto module that could
+allow attackers to extract sensitive information through
+timing analysis. Implemented constant-time comparison
+algorithms for secure operations.
+
+This addresses security concerns in authentication and
+encryption operations.
+
+Fixes #8901
+```
+
+### TypeScript Project Examples
+```
+feat(compiler): add template literal type improvements
+
+Enhance template literal types with better inference and
+constraint checking. This enables more sophisticated string
+manipulation types and improves type safety for string-based
+APIs.
+
+Added support for recursive template literal types and
+improved error messages for type mismatches.
+
+Refs #0123
+```
+
+```
+fix(language-service): resolve IntelliSense performance issues
+
+Fix performance problems in TypeScript language service that
+caused slow IntelliSense in large projects. Optimized type
+checking algorithms and improved caching mechanisms.
+
+This significantly improves developer experience in
+large codebases with thousands of files.
+
+Closes #1234
+```
+
+### Webpack Project Examples
+```
+feat(webpack): add module federation support
+
+Implement module federation capabilities allowing multiple
+webpack builds to work together at runtime. This enables
+micro-frontend architectures and shared dependency management.
+
+Applications can now share modules and dependencies across
+different builds without duplication.
+
+BREAKING CHANGE: Some plugin APIs have changed to support
+federation. Check migration guide for details.
+
+Fixes #5678
+```
+
+```
+fix(webpack): resolve memory leaks in development mode
+
+Fix memory leaks in webpack development server that caused
+gradual memory consumption increase during long development
+sessions. Improved garbage collection and resource cleanup.
+
+This prevents browser crashes and improves development
+workflow stability.
+
+Refs #9012
+```
+
+## Cross-Project Patterns Observed
+
+### Common Good Practices
+- **Clear scope definitions**: `feat(compiler)`, `fix(runtime)`, `docs(api)`
+- **Descriptive subjects**: Explain what changed, not just "update" or "fix"
+- **Proper breaking change documentation**: Always explain migration steps
+- **Issue references**: Link to related issues and pull requests
+- **Performance metrics**: Include specific improvements when relevant
+
+### Common Anti-Patterns
+- **Vague subjects**: "fix stuff", "update code", "WIP"
+- **Missing context**: Not explaining why the change was necessary
+- **Inconsistent formatting**: Mixing different commit message styles
+- **Missing breaking changes**: Not documenting compatibility issues
+- **Poor grammar**: Typos and unclear language
+
+## Breaking Changes
+
+### **When to Mark as Breaking**
+- Any change that breaks backward compatibility
+- API changes that require client updates
+- Database schema changes
+- Configuration file format changes
+
+### **Breaking Change Format**
+```
+BREAKING CHANGE: <description>
+
+<detailed explanation of the change and migration steps>
+```
+
+## Issue and PR References
+
+### **Reference Types**
+- `Fixes #123` - Automatically closes the issue when merged
+- `Closes #123` - Same as Fixes
+- `Refs #123` - References the issue without closing it
+- `Resolves #123` - Alternative to Fixes/Closes
+
+### **Multiple References**
+```
+Fixes #123, #456
+Closes #789
+Refs #101, #102, #103
+```
+
+## Git Workflow Best Practices
+
+### **Branch Naming**
+- Use descriptive branch names: `feat/user-authentication`, `fix/payment-bug`
+- Include issue numbers when relevant: `feat/1234-add-search-filters`
+- Use kebab-case for consistency
+
+### **Commit Frequency**
+- Commit early and often with meaningful messages
+- Use `git add -p` to stage changes selectively
+- Squash related commits before merging to main
+
+### **Pull Request Guidelines**
+- Write descriptive PR titles that follow commit message conventions
+- Include a detailed description explaining the changes
+- Reference related issues and breaking changes
+- Request reviews from appropriate team members
+
+## Automated Tools Integration
+
+### **Commit Linting**
+- Use tools like `commitlint` to enforce message format
+- Configure pre-commit hooks to validate messages
+- Set up CI checks for commit message compliance
+
+### **Changelog Generation**
+- Use tools like `conventional-changelog` to auto-generate changelogs
+- Link commit messages to release notes
+- Maintain semantic versioning based on commit types
+
+## Quality Checklist
+
+Before committing, ask:
+- [ ] Is the commit message clear and descriptive?
+- [ ] Does it explain the motivation for the change?
+- [ ] Is the change atomic and focused?
+- [ ] Are breaking changes properly documented?
+- [ ] Are related issues referenced?
+- [ ] Is the message formatted according to conventions?
+
+## Common Mistakes to Avoid
+
+1. **Vague Messages**: "fix stuff", "update code", "WIP"
+2. **Missing Context**: Not explaining why the change was necessary
+3. **Too Many Changes**: Mixing unrelated changes in one commit
+4. **Inconsistent Format**: Not following the established convention
+5. **Missing References**: Not linking to related issues or PRs
+6. **Poor Grammar**: Typos and unclear language
+7. **Missing Breaking Changes**: Not documenting compatibility issues
+
+## Team Guidelines
+
+### **Consistency**
+- Agree on a single commit message format for the entire team
+- Use the same tools and configurations across all repositories
+- Regular team reviews of commit history quality
+
+### **Education**
+- Share this guide with all team members
+- Conduct code reviews that include commit message quality
+- Use commit message quality as part of performance evaluation
+
+### **Tooling**
+- Set up automated checks for commit message format
+- Use IDE extensions that help with commit message formatting
+- Configure git hooks to enforce standards
+
+## Atlas-Specific Guidelines
+
+### **Scope Examples for Atlas**
+- `core/flight` - Flight booking domain changes
+- `core/payment` - Payment processing changes
+- `mobile/auth` - Mobile authentication features
+- `ui/components` - UI component library changes
+- `mobile/i18n` - Translation and internationalization
+- `mobile/rtl` - RTL/LTR layout changes
+
+### **Integration with Atlas Workflow**
+- Follow the established PLoC pattern in commit messages
+- Reference Atlas-specific issues and PRs
+- Use Atlas domain terminology in commit descriptions
+- Maintain consistency with the monorepo structure
+
+## Code Style Guidelines
+
+- Follow existing TypeScript/React patterns in the codebase
+- Use meaningful variable and function names
+- Add proper TypeScript types for all new code
+- Follow the existing component structure and naming conventions
+- Ensure all new components are properly exported and documented
+
+Remember: Good commit messages are an investment in the future maintainability of the codebase. The time spent writing clear, descriptive commit messages will pay dividends in debugging, code review, and project understanding.

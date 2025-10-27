@@ -1,0 +1,422 @@
+---
+description: Implementing Multi-Layer Features: From API to View Layer
+alwaysApply: false
+---
+
+# Atlas Project Structure and Architecture Rules
+
+## Overview
+
+Atlas is a monorepo travel booking platform built with a clean architecture approach, featuring a Vue.js mobile application, React/Vue UI components, and domain-driven core modules. The project follows strict architectural patterns and naming conventions.
+
+## Monorepo Structure
+
+### Root Level Organization
+
+- **`packages/`** - All application packages
+- **`scripts/`** - Build and utility scripts
+- **`images/`** - Documentation images
+- **`nginx/`** - Deployment configuration
+- **`.cursor/`** - Cursor IDE configuration
+- **`.husky/`** - Git hooks
+- **`.gitlab/`** - CI/CD configuration
+
+### Package Structure (`packages/`)
+
+#### 1. Core Domain Packages (`packages/core/`)
+
+Each domain module follows Clean Architecture with strict layer separation:
+
+```
+packages/core/{domain}/
+├── domain/           # Business entities and interfaces
+├── presentation/     # UI state management (PLoC pattern)
+├── repository/       # Data access layer
+│   └── remote/      # API implementations
+├── usecase/         # Business logic orchestration
+├── index.ts         # Public API exports
+├── types.ts         # Shared type definitions
+└── package.json     # Module configuration
+```
+
+**Available Core Modules:**
+
+- `flight/` - Flight booking domain
+- `hotel/` - Hotel booking domain
+- `tour/` - Tour packages domain
+- `payment/` - Payment processing domain
+- `user/` - User management domain
+- `passengers/` - Passenger management domain
+- `esim/` - eSIM services domain
+- `visa/` - Visa services domain
+- `events/` - Event system domain
+- `common/` - Shared domain utilities
+- `adapters/` - External service adapters
+
+#### 2. Mobile Application (`packages/mobile/`)
+
+Vue.js/Nuxt.js mobile application with feature-based organization:
+
+```
+packages/mobile/
+├── app/
+│   ├── components/     # Vue components (App* prefix)
+│   ├── pages/         # Nuxt pages (route-based)
+│   ├── layouts/       # Page layouts
+│   ├── composables/   # Vue composables (use* prefix)
+│   ├── middleware/    # Route middleware
+│   ├── plugins/       # Nuxt plugins
+│   ├── lang/          # i18n translations (en.json, ar.json)
+│   ├── assets/        # Static assets
+│   ├── utils/         # Utility functions
+│   └── redirects/     # URL redirects
+├── server/           # Server-side API routes
+├── sitemap/          # SEO sitemap generation
+├── types/            # TypeScript type definitions
+├── public/           # Public static files
+└── nuxt.config.ts    # Nuxt configuration
+```
+
+#### 3. UI Component Library (`packages/ui/`)
+
+Multi-framework UI component library with shared architecture:
+
+```
+packages/ui/
+├── vue/              # Vue-specific components and build
+│   ├── lib/
+│   │   ├── components/  # Vue components (App* prefix)
+│   │   ├── utils/       # Vue-specific utilities
+│   │   └── main.ts      # Component exports
+│   ├── src/             # Vue development source
+│   └── dist/            # Built Vue components
+├── react/             # React-specific components and build
+│   ├── lib/
+│   │   ├── components/  # React components (App* prefix)
+│   │   └── main.ts      # Component exports
+│   ├── src/             # React development source
+│   └── dist/            # Built React components
+├── shared/            # Shared types, styles, and utilities
+│   ├── src/
+│   │   ├── types/       # Shared TypeScript interfaces and enums
+│   │   ├── styles/      # Shared CSS styles for all components
+│   │   └── utils/       # Shared utility functions
+│   └── dist/            # Built shared package
+├── ds/                # Design system tokens and CSS variables
+│   ├── lib/            # Built design tokens
+│   ├── src/            # Token source files
+│   ├── tokens/         # JSON token definitions
+│   ├── scripts/        # Token build scripts
+│   └── dist/           # Built design system
+├── icons/             # Icon system and font generation
+│   ├── src/
+│   │   ├── svg/        # Source SVG icons
+│   │   ├── sprite/     # Sprite generation system
+│   │   ├── components/ # Icon components
+│   │   └── *.ts        # Icon build utilities
+│   └── dist/           # Built icon fonts and utilities
+├── storybook/         # Storybook documentation and stories
+│   ├── src/
+│   │   ├── stories/    # Component stories
+│   │   └── stories-texts.json  # Centralized story texts
+│   └── storybook-static/  # Built Storybook
+├── src/               # DEPRECATED - Legacy components (Do NOT use)
+└── package.json       # Workspace configuration
+```
+
+#### 4. Shared Libraries (`packages/lib/`)
+
+Development and build utilities:
+
+```
+packages/lib/
+├── eslint/           # ESLint configuration
+├── prettier/         # Prettier configuration
+├── stylelint/        # Stylelint configuration
+├── commit-lint-release/ # Git hooks and release
+├── renovate/         # Dependency updates
+└── vue-ploc/         # Vue PLoC utilities
+```
+
+#### 5. Testing (`packages/tests/`)
+
+End-to-end testing with Cypress:
+
+```
+packages/tests/
+├── cypress/          # Cypress configuration
+├── e2e/             # End-to-end tests
+├── fixtures/        # Test data
+└── support/         # Test utilities
+```
+
+## Architectural Patterns
+
+### 1. Clean Architecture (Core Modules)
+
+Each core module implements Clean Architecture with clear boundaries:
+
+**Domain Layer (`domain/`)**
+
+- Business entities and value objects
+- Domain interfaces and contracts
+- Business rules and validation
+- No external dependencies
+
+**Use Case Layer (`usecase/`)**
+
+- Business logic orchestration
+- Application-specific rules
+- Coordinates between domain and infrastructure
+- Implements single responsibility principle
+
+**Repository Layer (`repository/`)**
+
+- Data access abstractions
+- Interface definitions (`I*Repo.ts`)
+- Data transfer objects (`*Data.ts`)
+- Remote implementations (`remote/`)
+
+**Presentation Layer (`presentation/`)**
+
+- UI state management (PLoC pattern)
+- State interfaces (`I*State.ts`)
+- Business logic controllers (`*Ploc.ts`)
+- No direct UI dependencies
+
+### 2. PLoC Pattern (Presentation Logic Component)
+
+- **State Management**: Immutable state objects with clear interfaces
+- **Business Logic Controllers**: Handle UI logic and state transitions
+- **Dependency Injection**: Controllers injected via provide/inject
+- **Reactive Updates**: State changes trigger UI updates automatically
+
+### 3. Domain-Driven Design
+
+- **Bounded Contexts**: Each core module represents a business domain
+- **Ubiquitous Language**: Consistent terminology across codebase
+- **Aggregate Roots**: Clear entity relationships and boundaries
+- **Value Objects**: Immutable domain concepts
+
+## Naming Conventions
+
+### 1. File Naming
+
+- **Interfaces**: `I{Entity}{Purpose}.ts` (e.g., `IFlightSearchState.ts`)
+- **Implementations**: `{Entity}{Purpose}.ts` (e.g., `FlightSearchPloc.ts`)
+- **Use Cases**: `{Action}{Entity}UC.ts` (e.g., `GetFlightAvailabilityUC.ts`)
+- **Components**: `App{Feature}.vue` (e.g., `AppFlightSearch.vue`)
+- **Composables**: `use{Feature}.ts` (e.g., `useFlightCities.ts`)
+
+### 2. Package Naming
+
+- **Core Modules**: `@core/{domain}` (e.g., `@core/flight`)
+- **UI Components**: 
+  - Vue: `@atlas/vue-components`
+  - React: `@atlas/react-components`
+- **UI Shared**: `@atlas/shared` (types, styles, utilities)
+- **Design System**: `@atlas/ds` (design tokens)
+- **Icons**: `@atlas/icons` (icon system)
+- **Storybook**: `@atlas/storybook` (component documentation)
+- **Shared Libraries**: `@lib/{utility}` (e.g., `@lib/vue-ploc`)
+- **Mobile App**: `@frontend/app-mobile`
+
+### 3. Type Naming
+
+- **Interfaces**: `I{Entity}{Purpose}` (e.g., `IFlightSearchState`)
+- **Types**: `T{Entity}{Purpose}` (e.g., `TFlightSearchParams`)
+- **Enums**: `{Entity}{Property}` (e.g., `CabinType`, `FlightType`)
+
+### 4. Component Naming
+
+- **Vue Components**: `App{Feature}.vue` (e.g., `AppButton.vue`)
+- **React Components**: `App{Feature}.tsx` (e.g., `AppButton.tsx`)
+- **Storybook Stories**: `App{Feature}.stories.ts`
+
+## Development Workflow
+
+### 1. Package Management
+
+- **Package Manager**: pnpm with workspace configuration
+- **Workspace**: `pnpm-workspace.yaml` defines package boundaries
+- **Dependencies**: Internal packages use `workspace:*` references
+- **Scripts**: Root-level scripts orchestrate package operations
+
+### 2. Build Process
+
+- **Mobile App**: Nuxt.js with SSR/SSG capabilities
+- **UI Library**: Multi-framework builds (Vue/React)
+  - **Vue**: Vite + Vue 3 + TypeScript
+  - **React**: Vite + React 18 + TypeScript
+- **Core Modules**: TypeScript compilation with strict typing
+- **Asset Generation**: Automated sprite generation for icons
+
+### 3. Testing Strategy
+
+- **Unit Tests**: Vitest for core modules
+- **E2E Tests**: Cypress for mobile application
+- **Component Tests**: Framework-specific testing utilities
+- **Coverage**: Automated coverage reporting
+
+### 4. Internationalization
+
+- **Languages**: English (en) and Arabic (ar)
+- **Strategy**: Prefix-based routing (`/en/`, `/ar/`)
+- **Default**: Arabic as default locale
+- **Files**: `lang/en.json`, `lang/ar.json`
+- **Usage**: `useI18n()` composable with `t()` function
+
+## Code Organization Rules
+
+### 1. Import Organization
+
+```typescript
+// 1. External libraries
+import { ref, computed } from 'vue';
+
+// 2. Internal core modules
+import { FlightType, CabinType } from '@core/flight';
+
+// 3. UI components (framework-specific)
+import { AppInputText, AppButton } from '@atlas/vue-components';  // Vue
+import { AppInputText, AppButton } from '@atlas/react-components'; // React
+
+// 4. UI shared types and utilities
+import type { ButtonProps, TextFieldProps } from '@atlas/shared';
+import { defaultButtonProps } from '@atlas/shared';
+
+// 5. Design system tokens
+import '@atlas/ds/variables-css';
+
+// 6. Local imports
+import { useFlightCities } from '@/composables/useFlightCities';
+```
+
+### 2. Component Structure
+
+```vue
+<script setup lang="ts">
+  // 1. Imports
+  // 2. Props/Emits definitions
+  // 3. Composables and state
+  // 4. Computed properties
+  // 5. Methods
+  // 6. Lifecycle hooks
+</script>
+
+<template>
+  <!-- Template with semantic HTML -->
+</template>
+
+<style scoped>
+  /* Component-specific styles */
+</style>
+```
+
+### 3. State Management
+
+- **PLoC Pattern**: Business logic in controllers
+- **Reactive State**: Immutable state objects
+- **Dependency Injection**: Controllers provided at app level
+- **State Updates**: Through controller methods only
+
+### 4. Error Handling
+
+- **Domain Errors**: Custom error types in domain layer
+- **API Errors**: Centralized error handling in adapters
+- **UI Errors**: Toast notifications and error boundaries
+- **Validation**: Form-level and domain-level validation
+
+## Security and Performance
+
+### 1. Security Measures
+
+- **CSP Headers**: Content Security Policy configuration
+- **Rate Limiting**: API rate limiting (configurable)
+- **Input Validation**: Server-side and client-side validation
+- **Authentication**: JWT-based authentication with refresh tokens
+
+### 2. Performance Optimization
+
+- **Code Splitting**: Automatic route-based splitting
+- **Asset Optimization**: Image optimization and compression
+- **Caching**: Static asset caching with CDN
+- **Bundle Analysis**: Automated bundle size monitoring
+
+### 3. SEO and Accessibility
+
+- **Meta Tags**: Dynamic meta tag generation
+- **Sitemap**: Automated sitemap generation
+- **Structured Data**: JSON-LD schema markup
+- **Accessibility**: ARIA attributes and semantic HTML
+
+## Deployment and CI/CD
+
+### 1. Environment Configuration
+
+- **Development**: Local development with hot reload
+- **Staging**: Pre-production testing environment
+- **Production**: Live application deployment
+- **Environment Variables**: Runtime configuration via env vars
+
+### 2. Build Scripts
+
+- **Development**: `pnpm app-mobile:dev`
+- **Staging Build**: `pnpm app-mobile:build:stg`
+- **Production Build**: `pnpm app-mobile:build:prod`
+- **Analysis**: `pnpm app-mobile:analyze`
+
+### 3. Quality Assurance
+
+- **Linting**: ESLint, Stylelint, and Prettier
+- **Type Checking**: TypeScript strict mode
+- **Testing**: Unit, integration, and E2E tests
+- **Performance**: Lighthouse CI monitoring
+
+## Best Practices
+
+### 1. Code Quality
+
+- **TypeScript**: Strict typing throughout the codebase
+- **ESLint**: Consistent code style and best practices
+- **Prettier**: Automated code formatting
+- **Git Hooks**: Pre-commit validation and formatting
+
+### 2. Documentation
+
+- **README**: Package-level documentation
+- **Type Definitions**: Self-documenting TypeScript interfaces
+- **Comments**: Complex business logic documentation
+- **Architecture**: Clear architectural decision records
+
+### 3. Version Control
+
+- **Conventional Commits**: Structured commit messages
+- **Branch Strategy**: Feature branches with merge requests
+- **Release Process**: Automated versioning and changelog
+- **Tagging**: Semantic versioning with Git tags
+
+### 4. Monitoring and Observability
+
+- **Error Tracking**: Sentry integration for error monitoring
+- **Analytics**: Amplitude for user behavior tracking
+- **Performance**: Real User Monitoring (RUM)
+- **Logging**: Structured logging with correlation IDs
+
+## Migration and Evolution
+
+### 1. Breaking Changes
+
+- **Semantic Versioning**: Clear version compatibility
+- **Migration Guides**: Step-by-step upgrade instructions
+- **Deprecation Warnings**: Graceful deprecation periods
+- **Backward Compatibility**: Maintained where possible
+
+### 2. Feature Flags
+
+- **Runtime Configuration**: Environment-based feature toggles
+- **A/B Testing**: Feature experimentation capabilities
+- **Gradual Rollouts**: Controlled feature releases
+- **Rollback Strategy**: Quick rollback mechanisms
+
+This structure ensures maintainability, scalability, and consistency across the entire Atlas platform while supporting rapid development and deployment cycles.

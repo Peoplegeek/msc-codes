@@ -1,0 +1,426 @@
+# Atlas Design System Rules
+
+## Overview
+
+The Atlas design system follows a comprehensive token-based approach with Vue.js components, supporting both Arabic and English languages with RTL/LTR layouts. This document outlines the rules and patterns for maintaining design consistency across the platform.
+
+## 1. Design Token Structure
+
+### 1.1 Token Definition Location
+
+- **Primary Location**: `packages/ui/ds/lib/variables.css`
+- **Token Source**: `packages/ui/ds/tokens/` (JSON token definitions)
+- **Build Process**: `packages/ui/ds/scripts/buildTokens.ts`
+- **Tailwind Integration**: `packages/mobile/tailwind.config.js`
+- **Component Usage**: Direct CSS custom properties in components
+- **Import Path**: `@atlas/ds/variables-css`
+- **Package**: `@atlas/ds` for all design token imports
+
+### 1.2 Token Categories
+
+#### Colors
+
+```css
+/* Neutral Colors */
+--neutral-black: #000000;
+--neutral-900: #141414;
+--neutral-800: #1f1f1f;
+--neutral-700: #323333;
+--neutral-600: #535454;
+--neutral-500: #747575;
+--neutral-400: #b1b2b2;
+--neutral-300: #cacccc;
+--neutral-200: #e1e3e3;
+--neutral-100: #eaeded;
+--neutral-50: #f5f7f7;
+--neutral-white: #ffffff;
+
+/* Brand Colors */
+--primary-500: #e81d40;
+--primary-400: #ff5260;
+--primary-300: #ff888b;
+--primary-200: #ffb3b3;
+--primary-100: #ffdad9;
+--primary-50: #ffedec;
+
+/* Semantic Colors */
+--surface-primary: var(--neutral-white);
+--surface-secondary: var(--neutral-50);
+--content-primary: var(--neutral-black);
+--content-secondary: var(--neutral-600);
+--border-primary: var(--neutral-400);
+--border-secondary: var(--neutral-200);
+```
+
+#### Typography
+
+```css
+/* Display Styles */
+--text-style-display-large-size: 48px;
+--text-style-display-large-weight: 600;
+--text-style-display-large-line-height: 72px;
+
+--text-style-headline-large-size: 28px;
+--text-style-headline-large-weight: 600;
+--text-style-headline-large-line-height: 42px;
+
+/* Body Styles */
+--text-style-body-large-size: 18px;
+--text-style-body-large-weight: 400;
+--text-style-body-large-line-height: 32px;
+
+--text-style-body-medium-size: 16px;
+--text-style-body-medium-weight: 400;
+--text-style-body-medium-line-height: 28px;
+```
+
+#### Spacing
+
+```css
+--spacing-4: 4px;
+--spacing-8: 8px;
+--spacing-12: 12px;
+--spacing-16: 16px;
+--spacing-20: 20px;
+--spacing-24: 24px;
+--spacing-32: 32px;
+--spacing-40: 40px;
+--spacing-48: 48px;
+--spacing-64: 64px;
+--spacing-80: 80px;
+--spacing-96: 96px;
+```
+
+#### Border Radius
+
+```css
+--radius-4: 4px;
+--radius-8: 8px;
+--radius-12: 12px;
+--radius-16: 16px;
+--radius-20: 20px;
+--radius-24: 24px;
+--radius-full: 99px;
+```
+
+#### Shadows
+
+```css
+--elevation-1: 0 4px 16px 0 rgba(0 0 0 / 0);
+--elevation-2: 0 4px 16px 0 rgba(0 0 0 / 0.1);
+--elevation-3: 0 4px 16px 0 rgba(0 0 0 / 0.14);
+--elevation-4: 0 4px 16px 0 rgba(18 18 18 / 0.2);
+```
+
+## 2. Component Library Architecture
+
+### 2.1 Component Location
+
+- **Vue Components**: `packages/ui/vue/lib/components/` (Vue-specific components)
+- **React Components**: `packages/ui/react/lib/components/` (React-specific components)
+- **Shared Types/Styles**: `packages/atlas/shared/` (cross-framework consistency)
+- **Mobile-specific**: `packages/mobile/app/components/`
+- **Vue Export**: `packages/ui/vue/lib/main.ts` → `@atlas/vue-components`
+- **React Export**: `packages/ui/react/lib/main.ts` → `@atlas/react-components`
+- **Shared Export**: `packages/atlas/shared/src/index.ts` → `@atlas/shared`
+- **Design System Export**: `packages/ui/ds/lib/index.ts` → `@atlas/ds`
+- **Icons Export**: `packages/ui/icons/src/index.ts` → `@atlas/icons`
+- **DEPRECATED**: `packages/ui/src/` - Do NOT implement new components here
+
+### 2.2 Component Naming Convention
+
+- **Prefix**: All components use `App` prefix (e.g., `AppButton`, `AppInputText`)
+- **File naming**: PascalCase with `.vue` extension
+- **Export naming**: Same as component name
+
+### 2.3 Component Structure Pattern
+
+```vue
+<script lang="ts">
+  export default {
+    inheritAttrs: true,
+  };
+</script>
+<script setup lang="ts">
+  // 1. Props/Emits definitions
+  interface Props {
+    // Component-specific props
+  }
+  const props = withDefaults(defineProps<Props>(), {
+    // Default values
+  });
+
+  const emit = defineEmits<{
+    // Event definitions
+  }>();
+
+  // 2. Composables and state
+  // 3. Computed properties
+  // 4. Methods
+  // 5. Lifecycle hooks
+</script>
+
+<template>
+  <!-- Template with semantic HTML -->
+</template>
+
+<style scoped>
+  /* Component-specific styles using design tokens */
+</style>
+```
+
+### 2.4 Available Components
+
+- **Form Elements**: `AppTextField`, `AppTextareaInput`, `AppSelectInput`, `AppCheckbox`, `AppRadioButton`, `AppSwitch`
+- **Buttons**: `AppButton`
+- **Navigation**: `AppBottomSheet`, `AppAccordion`, `AppTabs`
+- **Data Display**: `AppList`, `AppListItem`, `AppSkeleton`, `AppChips`, `AppCounter`
+- **Feedback**: `AppSpinner`, `AppCircularSpinner`, `AppToast`, `AppNotice`, `AppAnnouncement`
+- **Date/Time**: `AppCalendar`, `AppTimePicker`
+- **Media**: `AppImg`, `AppIcon`
+- **Typography**: `AppText`, `AppHeading`, `AppParagraph`, `AppListHeading`
+- **Layout**: `AppDivider`, `AppLabel`, `AppBadge`, `AppTooltip`, `AppProgress`
+
+## 3. Styling Approach
+
+### 3.1 CSS Methodology
+
+- **Primary**: Tailwind CSS with custom design tokens
+- **Component-specific**: Scoped CSS using design tokens
+- **Global styles**: Design tokens in CSS custom properties
+
+### 3.2 Tailwind Integration
+
+```javascript
+// tailwind.config.js
+export default {
+  theme: {
+    extend: {
+      colors: {
+        // Custom color tokens
+        'primary-main': '#FF334E',
+        'element-high': '#1F1F1F',
+        'element-low': '#666666',
+        // ... other colors
+      },
+      fontSize: {
+        // Custom typography tokens
+      },
+      spacing: {
+        // Custom spacing tokens
+      },
+    },
+  },
+};
+```
+
+### 3.3 RTL/LTR Support
+
+```css
+/* Direction-aware classes */
+[dir='ltr'] .dir-rotate {
+  transform: rotateY(180deg);
+}
+
+/* Spacing utilities */
+.rtl:ml-2.ltr:mr-2 {
+  /* Direction-aware margins */
+}
+```
+
+## 4. Icon System
+
+### 4.1 Icon Storage
+
+- **Location**: `packages/ui/icons/src/svg/`
+- **Icon System**: `packages/ui/icons/` with font and sprite generation
+- **Usage**: `AppIcon` component from `@atlas/icons`
+- **Sprite System**: `packages/ui/icons/src/sprite/` for optimized delivery
+- **Font Generation**: `packages/ui/icons/src/font-generator.ts`
+- **Sprite Generation**: `packages/ui/icons/src/sprite/sprite-generator.ts`
+- **Legacy**: `AppIconSprite` component (deprecated)
+
+### 4.2 Icon Usage Pattern
+
+```vue
+<AppIcon
+  name="icon-name"
+  size="medium"
+  color="var(--content-primary)"
+  aria-label="Icon description"
+/>
+```
+
+### 4.3 Icon Naming Convention
+
+- **Format**: kebab-case (e.g., `left-arrow`, `calendar`, `profile`)
+- **Categories**: navigation, actions, status, media
+
+## 5. Asset Management
+
+### 5.1 Image Assets
+
+- **Location**: `packages/mobile/app/assets/images/`
+- **Public assets**: `packages/mobile/public/images/`
+- **Component**: `AppImg` for optimized image handling
+
+### 5.2 Asset Optimization
+
+- **Format**: WebP for modern browsers, PNG fallback
+- **Responsive**: Multiple sizes for different screen densities
+- **Lazy loading**: Built into `AppImg` component
+
+## 6. Figma Integration
+
+### 6.1 MCP Configuration
+
+- **File**: `/Users/raminjafary/.cursor/mcp.json`
+- **Protocol**: Model Context Protocol for Figma integration
+- **Languages**: TypeScript, JavaScript, Vue
+- **Frameworks**: Vue, Nuxt
+
+### 6.2 Design Token Sync
+
+- **Source**: Figma design tokens
+- **Target**: CSS custom properties in `packages/ui/ds/lib/variables.css`
+- **Token Definitions**: JSON files in `packages/ui/ds/tokens/`
+- **Build Process**: Automated via `packages/ui/ds/scripts/buildTokens.ts`
+- **Process**: Manual sync with automated validation
+- **Import**: Use `@atlas/ds/variables-css` in components
+- **Package**: Import from `@atlas/ds` package
+
+### 6.3 Component Generation
+
+- **From Figma**: Use MCP tools to generate component code
+- **Pattern**: Follow existing component structure
+- **Styling**: Convert Figma styles to Tailwind/CSS tokens
+
+## 7. Internationalization
+
+### 7.1 Language Support
+
+- **Languages**: English (en), Arabic (ar)
+- **Default**: Arabic
+- **Files**: `packages/mobile/app/lang/en.json`, `packages/mobile/app/lang/ar.json`
+
+### 7.2 Translation Usage
+
+```typescript
+const { t } = useI18n();
+const title = t('component.title');
+```
+
+### 7.3 RTL Layout Support
+
+- **CSS**: Direction-aware utilities
+- **Components**: Built-in RTL support
+- **Typography**: Vazirmatn font family for Arabic
+
+## 8. Responsive Design
+
+### 8.1 Breakpoints
+
+```css
+/* Mobile-first approach */
+--mobile-columns: 4;
+--mobile-gutter: 16px;
+--mobile-navigation-columns: 4;
+--mobile-navigation-gutter: 16px;
+```
+
+### 8.2 Grid System
+
+- **Mobile**: 4-column grid
+- **Tablet**: 8-column grid (extensible)
+- **Desktop**: 12-column grid (extensible)
+
+## 9. Accessibility
+
+### 9.1 ARIA Support
+
+- **Labels**: Proper aria-label attributes
+- **Roles**: Semantic HTML with ARIA roles
+- **Focus**: Visible focus indicators
+
+### 9.2 Color Contrast
+
+- **Minimum**: WCAG AA compliance
+- **Tokens**: Pre-defined accessible color combinations
+- **Testing**: Automated contrast checking
+
+## 10. Performance
+
+### 10.1 Component Optimization
+
+- **Lazy loading**: Components loaded on demand
+- **Tree shaking**: Unused components excluded
+- **Bundle splitting**: Separate chunks for different features
+
+### 10.2 Asset Optimization
+
+- **Images**: WebP format with fallbacks
+- **Icons**: SVG sprite for reduced HTTP requests
+- **Fonts**: Optimized font loading
+
+## 11. Development Workflow
+
+### 11.1 Component Creation
+
+1. **Design**: Start with Figma design
+2. **Tokens**: Extract design tokens
+3. **Component**: Create Vue component following patterns
+4. **Testing**: Add unit and integration tests
+5. **Documentation**: Update component documentation
+
+### 11.2 Token Updates
+
+1. **Figma**: Update design tokens in Figma
+2. **Sync**: Update CSS custom properties
+3. **Components**: Update component usage
+4. **Validation**: Test across all components
+
+### 11.3 Quality Assurance
+
+- **Linting**: ESLint and Stylelint rules
+- **Type checking**: TypeScript strict mode
+- **Testing**: Unit and integration tests
+- **Accessibility**: Automated a11y testing
+
+## 12. Best Practices
+
+### 12.1 Component Design
+
+- **Single responsibility**: One component, one purpose
+- **Composition**: Use slots and props for flexibility
+- **Reusability**: Design for multiple use cases
+- **Accessibility**: Built-in a11y support
+
+### 12.2 Token Usage
+
+- **Consistency**: Always use design tokens
+- **Semantic naming**: Use meaningful token names
+- **Documentation**: Document token purposes
+- **Validation**: Regular token audits
+
+### 12.3 Code Quality
+
+- **TypeScript**: Strict typing for all components
+- **Documentation**: JSDoc comments for complex logic
+- **Testing**: Comprehensive test coverage
+- **Performance**: Regular performance audits
+
+## 13. Migration and Updates
+
+### 13.1 Token Migration
+
+- **Deprecation**: Gradual token deprecation
+- **Migration**: Automated migration scripts
+- **Validation**: Cross-component validation
+- **Documentation**: Update migration guides
+
+### 13.2 Component Updates
+
+- **Backward compatibility**: Maintain API compatibility
+- **Versioning**: Semantic versioning for breaking changes
+- **Migration**: Provide migration guides
+- **Testing**: Comprehensive regression testing

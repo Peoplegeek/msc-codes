@@ -1,0 +1,805 @@
+---
+alwaysApply: false
+---
+# Naming Conventions
+
+## General Principles
+
+- Use **camelCase** for variables, functions, and methods
+- Use **PascalCase** for components, classes, types, and interfaces
+- Use **kebab-case** for file names and directories
+- Use **SCREAMING_SNAKE_CASE** for constants
+- Use **snake_case** for API endpoints and database fields
+- Names should be descriptive and self-documenting
+- Avoid abbreviations unless they are widely understood
+- Use consistent terminology across the codebase
+- **Use meaningful prefixes** to indicate purpose, type, or context when it improves clarity
+
+### Prefixing Guidelines
+
+Prefixes should be used strategically to enhance code readability and maintainability:
+
+#### Boolean Variables
+- Use `is`, `has`, `can`, `should`, `will` prefixes for boolean values
+```typescript
+// Good
+const isLoading = ref(false)
+const hasPermission = ref(true)
+const canEdit = ref(false)
+const shouldValidate = ref(true)
+const willRetry = ref(false)
+
+// Avoid
+const loading = ref(false)
+const permission = ref(true)
+const edit = ref(false)
+```
+
+#### Event Handlers
+- Use `handle` prefix for event handler functions
+```typescript
+// Good
+const handleSubmit = () => {}
+const handleClick = () => {}
+const handleInputChange = () => {}
+
+// Avoid
+const submit = () => {}
+const click = () => {}
+const inputChange = () => {}
+```
+
+#### API/Service Methods
+- Use `fetch`, `get`, `create`, `update`, `delete` prefixes for CRUD operations
+```typescript
+// Good
+const fetchFlights = async () => {}
+const getFlightById = async (id: string) => {}
+const createBooking = async (data: BookingData) => {}
+const updateBooking = async (id: string, data: Partial<BookingData>) => {}
+const deleteBooking = async (id: string) => {}
+
+// Avoid
+const flights = async () => {}
+const flight = async (id: string) => {}
+const booking = async (data: BookingData) => {}
+```
+
+#### Computed Properties
+- Use `computed` or descriptive prefixes for computed values
+```typescript
+// Good
+const computedTotalPrice = computed(() => {})
+const filteredFlights = computed(() => {})
+const isFormValid = computed(() => {})
+
+// Avoid
+const total = computed(() => {})
+const flights = computed(() => {})
+const valid = computed(() => {})
+```
+
+#### Private/Internal Members
+- Use underscore `_` prefix for private or internal members (when necessary)
+```typescript
+// Good
+class FlightService {
+  private _apiClient: ApiClient
+  private _cache: Map<string, Flight> = new Map()
+  
+  public async fetchFlight(id: string): Promise<Flight> {
+    return this._getFromCache(id) || await this._fetchFromApi(id)
+  }
+  
+  private _getFromCache(id: string): Flight | null {
+    return this._cache.get(id) || null
+  }
+  
+  private async _fetchFromApi(id: string): Promise<Flight> {
+    // Implementation
+  }
+}
+```
+
+#### Component Props
+- Use descriptive prefixes to indicate prop purpose
+```typescript
+// Good
+interface FlightCardProps {
+  flightData: Flight
+  isSelected: boolean
+  showPrice: boolean
+  onFlightSelect: (flight: Flight) => void
+  onPriceClick: (price: number) => void
+}
+
+// Avoid
+interface FlightCardProps {
+  data: Flight
+  selected: boolean
+  price: boolean
+  select: (flight: Flight) => void
+  click: (price: number) => void
+}
+```
+
+#### CSS Classes
+- Use component or feature prefixes for CSS classes
+```css
+/* Good */
+.flight-card { }
+.flight-card__header { }
+.flight-card__price { }
+.flight-search-form { }
+.flight-search-form__input { }
+
+/* Avoid */
+.card { }
+.header { }
+.price { }
+.form { }
+.input { }
+```
+
+#### Environment Variables
+- Use service or environment prefixes
+```typescript
+// Good
+const config = {
+  API_BASE_URL: process.env.NUXT_PUBLIC_API_BASE_URL,
+  API_KEY: process.env.NUXT_PUBLIC_API_KEY,
+  DATABASE_URL: process.env.DATABASE_URL,
+  REDIS_URL: process.env.REDIS_URL
+}
+
+// Avoid
+const config = {
+  BASE_URL: process.env.BASE_URL,
+  KEY: process.env.KEY,
+  URL: process.env.URL
+}
+```
+
+#### Error Types
+- Use descriptive prefixes for error classes
+```typescript
+// Good
+class FlightNotFoundError extends Error {}
+class BookingValidationError extends Error {}
+class PaymentProcessingError extends Error {}
+
+// Avoid
+class NotFoundError extends Error {}
+class ValidationError extends Error {}
+class ProcessingError extends Error {}
+```
+
+#### When NOT to Use Prefixes
+- Avoid redundant prefixes that don't add value
+- Don't prefix when the context already makes the purpose clear
+- Avoid overly verbose prefixes that make names too long
+
+```typescript
+// Good - context makes purpose clear
+const flights = ref<Flight[]>([])
+const user = ref<User | null>(null)
+const searchForm = reactive<SearchFormData>({})
+
+// Avoid - redundant prefixes
+const flightList = ref<Flight[]>([]) // 'List' is redundant with array type
+const userData = ref<User | null>(null) // 'Data' is redundant
+const searchFormData = reactive<SearchFormData>({}) // 'Data' is redundant
+```
+
+## File and Directory Naming
+
+### Directory Structure
+```
+components/
+├── atoms/           # Basic UI elements (buttons, inputs, icons)
+├── molecules/       # Simple combinations of atoms
+├── organisms/       # Complex UI sections
+├── templates/       # Page layouts
+└── pages/          # Full page components
+
+composables/        # Vue composition functions
+middleware/         # Nuxt middleware
+pages/             # Nuxt pages (auto-routing)
+layouts/           # Nuxt layouts
+plugins/           # Nuxt plugins
+stores/            # Pinia stores
+types/             # TypeScript type definitions
+utils/             # Utility functions
+services/          # API and business logic
+```
+
+### File Naming Patterns
+
+#### Components
+- **Atoms**: `button-primary.vue`, `input-text.vue`, `icon-search.vue`
+- **Molecules**: `search-form.vue`, `user-card.vue`, `flight-info.vue`
+- **Organisms**: `flight-list.vue`, `booking-form.vue`, `navigation-header.vue`
+- **Templates**: `main-layout.vue`, `auth-layout.vue`
+- **Pages**: `index.vue`, `flights.vue`, `booking.vue`
+
+#### Composables
+- `use-flight-data.ts`
+- `use-booking-form.ts`
+- `use-user-auth.ts`
+- `use-flight-search.ts`
+
+#### Services
+- `flight-service.ts`
+- `booking-service.ts`
+- `auth-service.ts`
+- `api-client.ts`
+
+#### Types
+- `flight.types.ts`
+- `booking.types.ts`
+- `user.types.ts`
+- `api.types.ts`
+
+#### Utils
+- `date-formatter.ts`
+- `currency-converter.ts`
+- `validation-helpers.ts`
+
+## Component Naming
+
+### Vue Components
+- Use **PascalCase** for component names in templates
+- Use **kebab-case** for file names
+- Prefix with component type when necessary
+
+```vue
+<!-- Component file: flight-search-form.vue -->
+<template>
+  <div class="flight-search-form">
+    <FlightSearchInput />
+    <FlightSearchButton />
+  </div>
+</template>
+
+<script setup lang="ts">
+// Component name: FlightSearchForm
+</script>
+```
+
+### Component Props
+- Use **camelCase** for prop names
+- Use descriptive names that indicate the prop's purpose
+- Include type information in prop names when helpful
+
+```typescript
+interface FlightCardProps {
+  flightData: Flight
+  isSelected: boolean
+  onSelect: (flight: Flight) => void
+  showPrice: boolean
+  priceCurrency: string
+}
+```
+
+### Component Events
+- Use **kebab-case** for event names
+- Use descriptive names that indicate the action
+- Prefix with component name when necessary
+
+```typescript
+// Emit events
+const emit = defineEmits<{
+  'flight-selected': [flight: Flight]
+  'search-submitted': [searchParams: SearchParams]
+  'booking-cancelled': [bookingId: string]
+}>()
+```
+
+## Variable and Function Naming
+
+### Variables
+- Use **camelCase**
+- Use descriptive names that indicate purpose
+- Prefix with type when helpful
+
+```typescript
+// Good
+const flightList = ref<Flight[]>([])
+const isLoading = ref(false)
+const selectedFlight = ref<Flight | null>(null)
+const searchFormData = reactive<SearchFormData>({})
+
+// Avoid
+const fl = ref([])
+const loading = ref(false)
+const sel = ref(null)
+```
+
+### Functions
+- Use **camelCase**
+- Use verb-noun pattern for actions
+- Use descriptive names that indicate the function's purpose
+
+```typescript
+// Good
+const fetchFlightData = async (): Promise<Flight[]> => {}
+const validateSearchForm = (form: SearchFormData): boolean => {}
+const formatFlightPrice = (price: number, currency: string): string => {}
+const handleFlightSelection = (flight: Flight): void => {}
+
+// Avoid
+const getData = async () => {}
+const check = (form: any) => {}
+const format = (price: number) => {}
+const handle = (flight: any) => {}
+```
+
+### Constants
+- Use **SCREAMING_SNAKE_CASE**
+- Use descriptive names that indicate the constant's purpose
+
+```typescript
+// Good
+const MAX_SEARCH_RESULTS = 50
+const DEFAULT_CURRENCY = 'USD'
+const API_BASE_URL = 'https://api.sindibad.com'
+const FLIGHT_STATUS_COLORS = {
+  ON_TIME: '#10B981',
+  DELAYED: '#F59E0B',
+  CANCELLED: '#EF4444'
+} as const
+
+// Avoid
+const max = 50
+const currency = 'USD'
+const url = 'https://api.sindibad.com'
+```
+
+## Type and Interface Naming
+
+### Types
+- Use **PascalCase**
+- Use descriptive names that indicate the type's purpose
+- Suffix with `Type` when necessary to avoid conflicts
+
+```typescript
+// Good
+type FlightStatus = 'scheduled' | 'boarding' | 'departed' | 'arrived' | 'delayed' | 'cancelled'
+type SearchFormData = {
+  origin: string
+  destination: string
+  departureDate: Date
+  returnDate?: Date
+  passengers: number
+}
+
+// Avoid
+type Status = string
+type Form = any
+```
+
+### Interfaces
+- Use **PascalCase**
+- Use descriptive names that indicate the interface's purpose
+- Prefix with `I` only when necessary to avoid conflicts
+
+```typescript
+// Good
+interface Flight {
+  id: string
+  flightNumber: string
+  airline: string
+  origin: Airport
+  destination: Airport
+  departureTime: Date
+  arrivalTime: Date
+  status: FlightStatus
+  price: number
+}
+
+interface BookingFormData {
+  passengerInfo: PassengerInfo[]
+  contactInfo: ContactInfo
+  paymentInfo: PaymentInfo
+}
+
+// Avoid
+interface IData {
+  id: string
+  name: string
+}
+```
+
+## API and Service Naming
+
+### API Endpoints
+- Use **kebab-case** for URL paths
+- Use RESTful conventions
+- Use descriptive names that indicate the resource
+
+```typescript
+// Good
+const API_ENDPOINTS = {
+  FLIGHTS: '/api/flights',
+  FLIGHT_DETAILS: '/api/flights/:id',
+  BOOKINGS: '/api/bookings',
+  BOOKING_CONFIRM: '/api/bookings/:id/confirm',
+  USER_PROFILE: '/api/user/profile'
+} as const
+
+// Avoid
+const endpoints = {
+  getFlights: '/api/getFlights',
+  flight: '/api/flight',
+  book: '/api/book'
+}
+```
+
+### Service Methods
+- Use **camelCase**
+- Use descriptive names that indicate the action
+- Use consistent naming patterns
+
+```typescript
+// Good
+class FlightService {
+  async fetchFlights(searchParams: SearchParams): Promise<Flight[]> {}
+  async fetchFlightById(id: string): Promise<Flight> {}
+  async createBooking(bookingData: BookingData): Promise<Booking> {}
+  async cancelBooking(bookingId: string): Promise<void> {}
+  async updateBooking(bookingId: string, updates: Partial<Booking>): Promise<Booking> {}
+}
+
+// Avoid
+class Service {
+  async get(data: any): Promise<any> {}
+  async post(data: any): Promise<any> {}
+  async put(id: string, data: any): Promise<any> {}
+}
+```
+
+## Store and State Naming
+
+### Pinia Stores
+- Use **camelCase** for store names
+- Use descriptive names that indicate the store's purpose
+- Suffix with `Store` when necessary
+
+```typescript
+// Good
+export const useFlightStore = defineStore('flight', () => {
+  const flights = ref<Flight[]>([])
+  const selectedFlight = ref<Flight | null>(null)
+  const isLoading = ref(false)
+  
+  const fetchFlights = async (searchParams: SearchParams) => {}
+  const selectFlight = (flight: Flight) => {}
+  
+  return { flights, selectedFlight, isLoading, fetchFlights, selectFlight }
+})
+
+// Avoid
+export const useStore = defineStore('store', () => {
+  const data = ref([])
+  const selected = ref(null)
+  const loading = ref(false)
+})
+```
+
+### State Properties
+- Use **camelCase**
+- Use descriptive names that indicate the state's purpose
+- Use consistent naming patterns
+
+```typescript
+// Good
+const state = reactive({
+  flightList: [] as Flight[],
+  searchForm: {} as SearchFormData,
+  selectedFlight: null as Flight | null,
+  isLoading: false,
+  errorMessage: '',
+  lastSearchTime: null as Date | null
+})
+
+// Avoid
+const state = reactive({
+  list: [],
+  form: {},
+  selected: null,
+  loading: false,
+  error: '',
+  time: null
+})
+```
+
+## CSS and Styling Naming
+
+### CSS Classes
+- Use **kebab-case**
+- Use BEM methodology when appropriate
+- Use descriptive names that indicate the element's purpose
+
+```css
+/* Good */
+.flight-card {
+  /* Base styles */
+}
+
+.flight-card__header {
+  /* Element styles */
+}
+
+.flight-card__header--highlighted {
+  /* Modifier styles */
+}
+
+.flight-card--selected {
+  /* State modifier */
+}
+
+/* Avoid */
+.card {
+  /* Too generic */
+}
+
+.cardHeader {
+  /* Inconsistent casing */
+}
+
+.card-header-highlighted {
+  /* Not following BEM */
+}
+```
+
+### CSS Custom Properties
+- Use **kebab-case**
+- Use descriptive names that indicate the property's purpose
+- Group related properties
+
+```css
+/* Good */
+:root {
+  --color-primary: #3B82F6;
+  --color-secondary: #6B7280;
+  --color-success: #10B981;
+  --color-error: #EF4444;
+  
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+}
+
+/* Avoid */
+:root {
+  --primary: #3B82F6;
+  --secondary: #6B7280;
+  --small: 0.5rem;
+  --big: 1.5rem;
+}
+```
+
+## Environment and Configuration Naming
+
+### Environment Variables
+- Use **SCREAMING_SNAKE_CASE**
+- Use descriptive names that indicate the variable's purpose
+- Prefix with environment or service name
+
+```typescript
+// Good
+const config = {
+  API_BASE_URL: process.env.NUXT_PUBLIC_API_BASE_URL,
+  API_KEY: process.env.NUXT_PUBLIC_API_KEY,
+  APP_NAME: process.env.NUXT_PUBLIC_APP_NAME,
+  DEBUG_MODE: process.env.NODE_ENV === 'development'
+}
+
+// Avoid
+const config = {
+  url: process.env.URL,
+  key: process.env.KEY,
+  name: process.env.NAME,
+  debug: process.env.DEBUG
+}
+```
+
+## Error Handling Naming
+
+### Error Types
+- Use **PascalCase**
+- Use descriptive names that indicate the error type
+- Suffix with `Error` when necessary
+
+```typescript
+// Good
+class FlightNotFoundError extends Error {
+  constructor(flightId: string) {
+    super(`Flight with ID ${flightId} not found`)
+    this.name = 'FlightNotFoundError'
+  }
+}
+
+class BookingValidationError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'BookingValidationError'
+  }
+}
+
+// Avoid
+class Error extends Error {
+  constructor(message: string) {
+    super(message)
+  }
+}
+```
+
+### Error Messages
+- Use **camelCase** for error message keys
+- Use descriptive names that indicate the error's context
+
+```typescript
+// Good
+const ERROR_MESSAGES = {
+  flightNotFound: 'Flight not found',
+  invalidSearchParams: 'Invalid search parameters',
+  bookingFailed: 'Booking failed',
+  networkError: 'Network connection error'
+} as const
+
+// Avoid
+const errors = {
+  error1: 'Error occurred',
+  error2: 'Something went wrong',
+  error3: 'Failed'
+}
+```
+
+## Testing Naming
+
+### Test Files
+- Use **kebab-case**
+- Suffix with `.test.ts` or `.spec.ts`
+- Use descriptive names that indicate what is being tested
+
+```typescript
+// Good
+// flight-service.test.ts
+// booking-form.spec.ts
+// flight-card.test.ts
+
+// Avoid
+// test.ts
+// spec.ts
+// component.test.ts
+```
+
+### Test Descriptions
+- Use descriptive strings that indicate what is being tested
+- Use consistent patterns for test descriptions
+
+```typescript
+// Good
+describe('FlightService', () => {
+  describe('fetchFlights', () => {
+    it('should return flights when valid search parameters are provided', () => {})
+    it('should throw error when invalid search parameters are provided', () => {})
+    it('should handle network errors gracefully', () => {})
+  })
+})
+
+// Avoid
+describe('Service', () => {
+  describe('method', () => {
+    it('should work', () => {})
+    it('should fail', () => {})
+    it('should handle error', () => {})
+  })
+})
+```
+
+## Best Practices Summary
+
+1. **Consistency**: Use the same naming pattern throughout the codebase
+2. **Descriptiveness**: Names should clearly indicate their purpose
+3. **Readability**: Names should be easy to read and understand
+4. **Maintainability**: Names should make the code easy to maintain
+5. **Scalability**: Names should work well as the codebase grows
+6. **Team Agreement**: Ensure all team members understand and follow these conventions
+
+## Tools and Automation
+
+Consider using the following tools to enforce naming conventions:
+
+- **ESLint**: Configure rules for naming conventions
+- **Prettier**: Format code consistently
+- **Husky**: Pre-commit hooks to check naming conventions
+- **lint-staged**: Run linters on staged files
+- **TypeScript**: Use strict type checking for better naming enforcement
+
+## Examples
+
+### Complete Component Example
+
+```vue
+<!-- flight-search-form.vue -->
+<template>
+  <form 
+    class="flight-search-form"
+    @submit.prevent="handleSearchSubmit"
+  >
+    <FlightSearchInput
+      v-model="searchFormData.origin"
+      placeholder="From"
+      :error="validationErrors.origin"
+    />
+    <FlightSearchInput
+      v-model="searchFormData.destination"
+      placeholder="To"
+      :error="validationErrors.destination"
+    />
+    <FlightSearchButton
+      :is-loading="isSearching"
+      :disabled="!isFormValid"
+    />
+  </form>
+</template>
+
+<script setup lang="ts">
+interface FlightSearchFormProps {
+  initialSearchData?: Partial<SearchFormData>
+  onSearchSubmit?: (searchData: SearchFormData) => void
+}
+
+interface FlightSearchFormEmits {
+  'search-submitted': [searchData: SearchFormData]
+  'form-validated': [isValid: boolean]
+}
+
+const props = defineProps<FlightSearchFormProps>()
+const emit = defineEmits<FlightSearchFormEmits>()
+
+const searchFormData = reactive<SearchFormData>({
+  origin: '',
+  destination: '',
+  departureDate: new Date(),
+  returnDate: undefined,
+  passengers: 1,
+  ...props.initialSearchData
+})
+
+const validationErrors = reactive<ValidationErrors>({})
+const isSearching = ref(false)
+
+const isFormValid = computed(() => {
+  return Object.keys(validationErrors).length === 0 &&
+         searchFormData.origin.length > 0 &&
+         searchFormData.destination.length > 0
+})
+
+const validateForm = (): boolean => {
+  // Validation logic
+  return true
+}
+
+const handleSearchSubmit = async (): Promise<void> => {
+  if (!validateForm()) return
+  
+  isSearching.value = true
+  try {
+    emit('search-submitted', searchFormData)
+    props.onSearchSubmit?.(searchFormData)
+  } finally {
+    isSearching.value = false
+  }
+}
+</script>
+```
+
+This naming convention document provides a comprehensive guide for maintaining consistency and clarity throughout the Sindibad Flight Tracking Frontend project.

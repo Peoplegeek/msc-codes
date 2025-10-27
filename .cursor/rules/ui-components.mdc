@@ -1,0 +1,673 @@
+---
+description: Rules for writing ui/Vue and ui/React components and stories in ui/storybook
+alwaysApply: false
+---
+
+# Atlas UI Components and Stories Development Rules
+
+## Overview
+
+This document outlines the comprehensive rules for developing UI components and stories in the Atlas design system, covering Vue.js, React, and Storybook implementations with full RTL/LTR support, design token integration, and accessibility compliance.
+
+## Related Rules and Guidelines
+
+Before developing UI components, ensure you're familiar with and follow these related Atlas rules:
+
+- **[@.figma-mcp.mdc](.cursor/rules/.figma-mcp.mdc)**: Figma Dev Mode MCP rules for asset management, design fidelity, and component generation
+- **[@Accessibility.mdc](.cursor/rules/Accessibility.mdc)**: WCAG 2.1 AA compliance, semantic HTML, keyboard navigation, and screen reader support
+- **[@design_system_rules.mdc](.cursor/rules/design_system_rules.mdc)**: Design token structure, component architecture, and styling approach
+- **[@project-structure.mdc](.cursor/rules/project-structure.mdc)**: Atlas monorepo structure, package organization, and architectural patterns
+
+These rules work together to ensure consistent, accessible, and maintainable UI components across the Atlas platform.
+
+## Component Architecture
+
+### 1. Component Location Structure
+
+```
+packages/ui/
+├── vue/lib/components/          # Vue-specific components (App* prefix)
+├── react/lib/components/        # React-specific components (App* prefix)
+├── shared/src/types/            # Shared types, interfaces, and enums
+├── shared/src/styles/           # Shared CSS styles
+├── shared/src/utils/            # Shared utility functions
+├── storybook/src/stories/       # Storybook stories
+├── ds/lib/                      # Design tokens and CSS variables
+├── ds/tokens/                   # JSON token definitions
+├── ds/scripts/                  # Token build scripts
+└── icons/                       # Icon system and AppIcon component
+```
+
+### 2. Component Naming Convention
+
+- **Components**: `App{Feature}.vue` (Vue) / `App{Feature}.tsx` (React)
+- **Stories**: `App{Feature}.stories.ts`
+- **Types**: `{Feature}Props`, `{Feature}Emits`, `{Feature}State`
+- **Enums**: `{Feature}{Property}` (e.g., `ButtonVariant`, `TextFieldSize`)
+
+## Shared Types and Enums
+
+### 1. Type Definition Location
+
+All types, interfaces, and enums must be defined in `packages/atlas/shared/src/types/`:
+
+```typescript
+// packages/atlas/shared/src/types/button.ts
+export enum ButtonVariant {
+  PRIMARY = 'primary',
+  SECONDARY = 'secondary',
+  OUTLINE = 'outline',
+  GHOST = 'ghost',
+  DESTRUCTIVE = 'destructive',
+}
+
+export enum ButtonSize {
+  SMALL = 'small',
+  MEDIUM = 'medium',
+  LARGE = 'large',
+}
+
+export interface ButtonProps {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  disabled?: boolean;
+  loading?: boolean;
+  fullWidth?: boolean;
+  // ... other props
+}
+
+export interface ButtonEmits {
+  click: [event: MouseEvent];
+  focus: [event: FocusEvent];
+  blur: [event: FocusEvent];
+}
+
+export const defaultButtonProps: ButtonProps = {
+  variant: ButtonVariant.PRIMARY,
+  size: ButtonSize.MEDIUM,
+  disabled: false,
+  loading: false,
+  fullWidth: false,
+};
+```
+
+### 2. Enum Usage Rules
+
+- **NO MAGIC STRINGS**: Always use enums instead of hardcoded strings
+- **Consistent Naming**: Use descriptive enum names with clear values
+- **Default Values**: Always provide default values in shared types
+- **Type Safety**: Use TypeScript enums for better type checking
+
+```typescript
+// ✅ Good
+const buttonVariant = ButtonVariant.PRIMARY;
+
+// ❌ Bad
+const buttonVariant = 'primary';
+```
+
+## Vue Component Structure
+
+### 1. Component Template
+
+```vue
+<script setup lang="ts">
+  import { computed, useSlots, useAttrs } from 'vue';
+  import type { ComponentProps, ComponentEmits } from '@atlas/shared';
+  import { defaultComponentProps } from '@atlas/shared';
+  import AppIcon from './AppIcon.vue';
+
+  defineOptions({
+    inheritAttrs: true,
+  });
+
+  const props = withDefaults(defineProps<ComponentProps>(), defaultComponentProps);
+  const emit = defineEmits<ComponentEmits>();
+  const slots = useSlots();
+  const attrs = useAttrs();
+
+  const componentClasses = computed(() => {
+    const baseClasses = [
+      'app-component',
+      `app-component--${props.variant}`,
+      `app-component--${props.size}`,
+    ];
+
+    if (props.disabled) {
+      baseClasses.push('app-component--disabled');
+    }
+
+    return baseClasses;
+  });
+
+  const accessibilityAttributes = computed(() => {
+    const attrs: Record<string, string> = {};
+
+    if (props.ariaLabel) {
+      attrs['aria-label'] = props.ariaLabel;
+    }
+
+    if (props.role) {
+      attrs.role = props.role;
+    }
+
+    return attrs;
+  });
+</script>
+
+<template>
+  <div
+    :class="componentClasses"
+    v-bind="{ ...attrs, ...accessibilityAttributes }"
+  >
+    <slot />
+  </div>
+</template>
+
+<style>
+  @import url('@atlas/shared/styles/component.css');
+</style>
+```
+
+### 2. Vue Component Rules
+
+- **Composition API**: Use Vue 3 Composition API with `<script setup>`
+- **TypeScript**: Strict typing with proper interfaces
+- **Props Validation**: Use `withDefaults` and shared default props
+- **Accessibility**: Include ARIA attributes and semantic HTML
+- **No Comments**: Avoid unnecessary comments in component code
+- **Design Tokens**: Use CSS custom properties from `@atlas/ds`
+
+## React Component Structure
+
+### 1. Component Template
+
+```tsx
+import React, { useMemo } from 'react';
+import type { ComponentProps } from '@atlas/shared';
+import { defaultComponentProps } from '@atlas/shared';
+import { AppIcon } from './AppIcon';
+
+interface ComponentPropsWithDefaults extends ComponentProps {
+  // Add any React-specific props
+}
+
+export const AppComponent: React.FC<ComponentPropsWithDefaults> = ({
+  variant = defaultComponentProps.variant,
+  size = defaultComponentProps.size,
+  disabled = defaultComponentProps.disabled,
+  children,
+  ...props
+}) => {
+  const componentClasses = useMemo(() => {
+    const baseClasses = [
+      'app-component',
+      `app-component--${variant}`,
+      `app-component--${size}`,
+    ];
+
+    if (disabled) {
+      baseClasses.push('app-component--disabled');
+    }
+
+    return baseClasses.join(' ');
+  }, [variant, size, disabled]);
+
+  const accessibilityAttributes = useMemo(() => {
+    const attrs: Record<string, string> = {};
+
+    if (props.ariaLabel) {
+      attrs['aria-label'] = props.ariaLabel;
+    }
+
+    if (props.role) {
+      attrs.role = props.role;
+    }
+
+    return attrs;
+  }, [props.ariaLabel, props.role]);
+
+  return (
+    <div
+      className={componentClasses}
+      {...accessibilityAttributes}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+};
+```
+
+### 2. React Component Rules
+
+- **Functional Components**: Use React functional components with hooks
+- **TypeScript**: Strict typing with proper interfaces
+- **Props Destructuring**: Use default values from shared types
+- **Accessibility**: Include ARIA attributes and semantic HTML
+- **No Comments**: Avoid unnecessary comments in component code
+- **Design Tokens**: Use CSS custom properties from `@atlas/ds`
+
+## RTL/LTR Layout Support
+
+### 1. CSS Logical Properties
+
+```css
+.app-component {
+  /* Use logical properties for automatic RTL/LTR support */
+  margin-inline-start: var(--spacing-8);
+  margin-inline-end: var(--spacing-8);
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-16);
+  border-inline-start: 1px solid var(--border-primary);
+  border-inline-end: 1px solid var(--border-primary);
+}
+
+.app-component__icon {
+  margin-inline-start: var(--spacing-8);
+  margin-inline-end: var(--spacing-8);
+}
+
+.app-component__content {
+  text-align: start; /* Automatically adjusts for RTL/LTR */
+  justify-content: flex-start; /* Automatically adjusts for RTL/LTR */
+}
+```
+
+### 2. RTL/LTR Rules
+
+- **Logical Properties**: Use `margin-inline-start/end`, `padding-inline-start/end`, `border-inline-start/end`
+- **Text Alignment**: Use `text-align: start/end` instead of `text-align: left/right`
+- **Flexbox**: Use `justify-content: flex-start/end` for automatic direction handling
+- **Icon Rotation**: Apply `dir-rotate` class for RTL icon rotation when needed
+- **Avoid Direction Selectors**: Prefer logical properties over `[dir='rtl']` and `[dir='ltr']` selectors
+
+## Icon Usage
+
+### 1. AppIcon Component Usage
+
+```vue
+<!-- Vue -->
+<template>
+  <AppIcon
+    name="search"
+    size="medium"
+    color="var(--content-primary)"
+    aria-label="Search"
+  />
+</template>
+```
+
+```tsx
+// React
+<AppIcon
+  name="search"
+  size="medium"
+  color="var(--content-primary)"
+  aria-label="Search"
+/>
+```
+
+### 2. Icon Rules
+
+- **AppIcon Component**: Always use `AppIcon` from `@atlas/icons`
+- **Icon Names**: Use kebab-case icon names (e.g., `search`, `user-profile`)
+- **Accessibility**: Include `aria-label` for meaningful icons
+- **Size Consistency**: Use predefined size enums
+- **Color Tokens**: Use design token colors for icon colors
+
+## Design Token Integration
+
+### 1. CSS Custom Properties
+
+```css
+.app-component {
+  background-color: var(--surface-primary);
+  color: var(--content-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-8);
+  padding: var(--spacing-16);
+  font-size: var(--text-style-body-medium-size-rem);
+  font-weight: var(--text-style-body-medium-weight);
+  line-height: var(--text-style-body-medium-line-height-rem);
+}
+```
+
+### 2. Design Token Rules
+
+- **CSS Variables**: Use `var(--token-name)` for all design values
+- **No Hardcoded Values**: Avoid hardcoded colors, spacing, or typography
+- **Token Categories**: Use appropriate token categories (colors, spacing, typography, etc.)
+- **Semantic Naming**: Use semantic token names (e.g., `--content-primary` not `--color-black`)
+
+## Storybook Stories
+
+### 1. Story Structure
+
+```typescript
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { AppComponent } from '@atlas/vue-components';
+import {
+  ComponentVariant,
+  ComponentSize,
+  ComponentState,
+} from '@atlas/shared';
+import storiesTexts from '../stories-texts.json';
+
+const meta: Meta<typeof AppComponent> = {
+  title: 'Components/AppComponent',
+  component: AppComponent,
+  tags: ['autodocs'],
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component: 'A comprehensive component description.',
+      },
+    },
+  },
+  argTypes: {
+    variant: {
+      control: { type: 'select' },
+      options: Object.values(ComponentVariant),
+      description: 'The visual variant of the component',
+    },
+    size: {
+      control: { type: 'select' },
+      options: Object.values(ComponentSize),
+      description: 'The size of the component',
+    },
+    disabled: {
+      control: 'boolean',
+      description: 'Whether the component is disabled',
+    },
+  },
+  args: {
+    variant: ComponentVariant.PRIMARY,
+    size: ComponentSize.MEDIUM,
+    disabled: false,
+  },
+  decorators: [
+    story => ({
+      components: { story },
+      template: '<div style="width: 400px; padding: 20px;"><story /></div>',
+    }),
+  ],
+};
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {
+    label: storiesTexts.component.examples.default.label,
+    description: storiesTexts.component.examples.default.description,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: storiesTexts.component.stories.default.description,
+      },
+    },
+  },
+};
+
+export const WithIcon: Story = {
+  render: () => ({
+    components: { AppComponent, AppIcon },
+    setup() {
+      return { storiesTexts };
+    },
+    template: `
+      <AppComponent
+        :label="storiesTexts.component.examples.withIcon.label"
+        :description="storiesTexts.component.examples.withIcon.description"
+      >
+        <template #icon>
+          <AppIcon name="search" />
+        </template>
+      </AppComponent>
+    `,
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story: storiesTexts.component.stories.withIcon.description,
+      },
+    },
+  },
+};
+```
+
+### 2. Story Rules
+
+- **All Texts from JSON**: Use `storiesTexts` from `stories-texts.json` for ALL text content in stories
+- **No Hardcoded Text**: Never hardcode any text in stories - everything must come from `storiesTexts`
+- **Component Text**: All component text must come from `storiesTexts`
+- **Story Descriptions**: All story descriptions and labels must come from `storiesTexts`
+- **Enum Controls**: Use enum values for select controls
+- **Accessibility**: Include accessibility examples in stories
+- **RTL/LTR**: Include RTL/LTR examples in stories
+
+## Stories Text Management
+
+### 1. Text Structure in stories-texts.json
+
+```json
+{
+  "component": {
+    "examples": {
+      "default": {
+        "label": "Component Label",
+        "description": "Component description text"
+      },
+      "withIcon": {
+        "label": "Component with Icon",
+        "description": "Description for icon variant"
+      }
+    },
+    "sections": {
+      "title": "Section Title",
+      "description": "Section description"
+    },
+    "stories": {
+      "default": {
+        "title": "Default Story",
+        "description": "Default story description"
+      },
+      "withIcon": {
+        "title": "With Icon Story",
+        "description": "Story with icon example"
+      }
+    }
+  }
+}
+```
+
+### 2. Text Rules
+
+- **Centralized Text**: ALL text content (component text, story titles, descriptions, labels) must be in `stories-texts.json`
+- **Structured Organization**: Organize texts by component, examples, and stories
+- **Multilingual Support**: Support both Arabic and English texts
+- **No Hardcoded Text**: Never hardcode ANY text in stories or components - everything must come from `storiesTexts`
+- **Consistent Keys**: Use consistent key naming patterns
+- **Story Text Structure**: Include separate `stories` section for story-specific texts
+
+## Build and Development Workflow
+
+### 1. Build Commands
+
+After making changes to UI components, run these commands to reflect changes in other modules:
+
+```bash
+# Build Vue components
+pnpm --filter @atlas/vue-components build
+
+# Build React components  
+pnpm --filter @atlas/react-components build
+
+# Build shared package
+pnpm --filter @atlas/shared build
+
+# Build design tokens
+pnpm --filter @atlas/ds build
+
+# Build icons
+pnpm --filter @atlas/icons build
+
+# Build storybook
+pnpm --filter @atlas/storybook build
+```
+
+### 2. Development Workflow
+
+1. **Create/Update Types**: Define types in `packages/atlas/shared/src/types/`
+2. **Implement Component**: Create Vue/React component following patterns
+3. **Add Styles**: Create CSS using design tokens
+4. **Create Stories**: Add Storybook stories with proper text integration
+5. **Build Packages**: Run build commands to update other modules
+6. **Test RTL/LTR**: Verify RTL/LTR layout support
+7. **Accessibility Check**: Ensure accessibility compliance
+8. **Update Related Rules**: Review and update related rules if necessary
+
+### 3. Rule Maintenance
+
+After every UI component change, review and update these related rules **if and only if necessary**:
+
+- **[@.figma-mcp.mdc](.cursor/rules/.figma-mcp.mdc)**: Update if new Figma integration patterns or asset management rules are needed
+- **[@Accessibility.mdc](.cursor/rules/Accessibility.mdc)**: Update if new accessibility patterns or WCAG compliance requirements are discovered
+- **[@design_system_rules.mdc](.cursor/rules/design_system_rules.mdc)**: Update if new design token patterns or component architecture changes are introduced
+- **[@project-structure.mdc](.cursor/rules/project-structure.mdc)**: Update if new package organization or architectural patterns are established
+
+**Guidelines for Rule Updates:**
+- Only update rules when new patterns or requirements are established
+- Document the reason for the update in the rule itself
+- Ensure updates are consistent across all related rules
+- Test rule changes with existing components before applying broadly
+
+## Accessibility Requirements
+
+### 1. ARIA Attributes
+
+```vue
+<template>
+  <button
+    :aria-label="ariaLabel"
+    :aria-pressed="pressed"
+    :aria-disabled="disabled"
+    :role="role"
+    :tabindex="disabled ? -1 : 0"
+  >
+    <slot />
+  </button>
+</template>
+```
+
+### 2. Accessibility Rules
+
+- **ARIA Labels**: Include meaningful ARIA labels
+- **Keyboard Navigation**: Support keyboard navigation
+- **Focus Management**: Proper focus indicators
+- **Screen Reader**: Ensure screen reader compatibility
+- **Color Contrast**: Use accessible color combinations
+- **Semantic HTML**: Use appropriate HTML elements
+
+## Quality Assurance
+
+### 1. Code Quality Checklist
+
+- [ ] Component follows naming conventions
+- [ ] Types are defined in shared package
+- [ ] No magic strings (use enums)
+- [ ] RTL/LTR layout support implemented
+- [ ] Design tokens used throughout
+- [ ] AppIcon component used for icons
+- [ ] Accessibility attributes included
+- [ ] Stories use texts from JSON
+- [ ] Build commands executed after changes
+- [ ] No unnecessary comments
+- [ ] Related rules reviewed and updated if necessary
+
+### 2. Testing Requirements
+
+- [ ] Component renders correctly in both frameworks
+- [ ] RTL/LTR layouts work properly
+- [ ] Accessibility compliance verified
+- [ ] Design tokens applied correctly
+- [ ] Stories display properly
+- [ ] Build process completes successfully
+- [ ] Figma integration patterns followed (if applicable)
+- [ ] WCAG 2.1 AA compliance maintained
+
+### 3. Rule Compliance Verification
+
+Before finalizing any UI component, ensure compliance with all related rules:
+
+- [ ] **Figma MCP Rules**: Asset management and design fidelity maintained
+- [ ] **Accessibility Rules**: WCAG 2.1 AA compliance and semantic HTML structure
+- [ ] **Design System Rules**: Design token usage and component architecture patterns
+- [ ] **Project Structure Rules**: Package organization and architectural patterns followed
+- [ ] **UI Components Rules**: All component-specific requirements met
+
+## Common Patterns
+
+### 1. Component Props Pattern
+
+```typescript
+export interface ComponentProps {
+  variant?: ComponentVariant;
+  size?: ComponentSize;
+  disabled?: boolean;
+  loading?: boolean;
+  ariaLabel?: string;
+  role?: string;
+  // ... other props
+}
+
+export const defaultComponentProps: ComponentProps = {
+  variant: ComponentVariant.PRIMARY,
+  size: ComponentSize.MEDIUM,
+  disabled: false,
+  loading: false,
+  ariaLabel: undefined,
+  role: undefined,
+};
+```
+
+### 2. CSS Class Pattern
+
+```css
+.app-component {
+  /* Base styles using design tokens and logical properties */
+  margin-inline-start: var(--spacing-8);
+  margin-inline-end: var(--spacing-8);
+  padding-inline-start: var(--spacing-16);
+  padding-inline-end: var(--spacing-16);
+}
+
+.app-component--primary {
+  /* Variant-specific styles */
+}
+
+.app-component--medium {
+  /* Size-specific styles */
+}
+
+.app-component--disabled {
+  /* State-specific styles */
+}
+```
+
+### 3. Story Pattern
+
+```typescript
+export const VariantExample: Story = {
+  args: {
+    variant: ComponentVariant.SECONDARY,
+    label: storiesTexts.component.examples.variant.label,
+    description: storiesTexts.component.examples.variant.description,
+  },
+};
+```
+
+This comprehensive rule ensures consistent, accessible, and maintainable UI components across the Atlas design system while supporting both Vue.js and React frameworks with full RTL/LTR layout support.

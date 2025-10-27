@@ -1,0 +1,211 @@
+
+# Figma Dev Mode MCP Rules for Atlas
+
+## Core MCP Server Guidelines
+
+### Asset Management
+
+- **IMPORTANT**: The Figma Dev Mode MCP Server provides an assets endpoint which can serve image and SVG assets
+- **IMPORTANT**: If the Figma Dev Mode MCP Server returns a localhost source for an image or an SVG, use that image or SVG source directly
+- **IMPORTANT**: DO NOT import/add new icon packages, all the assets should be in the Figma payload
+- **IMPORTANT**: do NOT use or create placeholders if a localhost source is provided
+
+### Component Usage
+
+- **IMPORTANT**: Always use components from `packages/ui/vue/lib/components/` or `packages/ui/react/lib/components/` when possible
+- **IMPORTANT**: Use shared types and styles from `packages/atlas/shared/` for cross-framework consistency
+- **IMPORTANT**: Use existing Atlas design system components (AppButton, AppInputText, etc.) instead of creating new ones
+- **IMPORTANT**: Follow the established `App` prefix naming convention for all components
+- **IMPORTANT**: Import Vue components from `@atlas/vue-components` package
+- **IMPORTANT**: Import React components from `@atlas/react-components` package
+- **IMPORTANT**: Use design tokens from `@atlas/ds` package
+- **IMPORTANT**: Use icons from `@atlas/icons` package
+- **DEPRECATED**: Do NOT use components from `packages/ui/src/` - this directory is deprecated
+
+## Design Fidelity & Implementation
+
+### Figma-to-Code Translation
+
+- **Prioritize Figma fidelity** to match designs exactly
+- **Avoid hardcoded values**, use design tokens from Figma where available
+- **Extract and use Figma variables** for colors, spacing, typography, and other design tokens
+- **Maintain pixel-perfect accuracy** when converting Figma designs to code
+
+### Design Token Integration
+
+- **Map Figma variables** to existing Atlas design tokens in `packages/ui/ds/lib/variables.css`
+- **Use semantic token names** that match the Atlas design system
+- **Preserve token relationships** (e.g., surface colors, content colors, border colors)
+- **Maintain token hierarchy** (primary, secondary, tertiary levels)
+- **Import design tokens** using `@atlas/ds/variables-css` in components
+- **Use design system package** `@atlas/ds` for all design token imports
+- **Leverage token categories** from `packages/ui/ds/tokens/` (colors, spacing, typography, etc.)
+
+## Atlas-Specific Implementation Rules
+
+### Component Architecture
+
+- **Use Vue 3 Composition API** with `<script setup lang="ts">`
+- **Follow Atlas component structure**:
+  ```vue
+  <script lang="ts">
+    export default {
+      inheritAttrs: true,
+    };
+  </script>
+  <script setup lang="ts">
+    // Props/Emits definitions
+    // Composables and state
+    // Computed properties
+    // Methods
+  </script>
+  ```
+
+### Styling Approach
+
+- **Primary**: Use Tailwind CSS with Atlas design tokens
+- **Component-specific**: Scoped CSS using design tokens
+- **RTL/LTR Support**: Include direction-aware classes for Arabic/English
+- **Responsive Design**: Mobile-first approach with Atlas grid system
+
+### Internationalization
+
+- **Always import translations** from `@/lang` directory
+- **Use `useI18n()` composable** for all text content
+- **Support both Arabic and English** locales
+- **Follow translation key patterns** from existing components
+
+### TypeScript Integration
+
+- **Use strict TypeScript** with proper interfaces
+- **Define Props interfaces** for all component props
+- **Use `defineEmits`** with typed event definitions
+- **Import types** from `@core/*` packages when needed
+
+## Code Quality Standards
+
+### Accessibility (WCAG Compliance)
+
+- **Follow WCAG requirements** for accessibility
+- **Include proper ARIA attributes** (aria-label, aria-describedby, etc.)
+- **Ensure keyboard navigation** support
+- **Maintain color contrast ratios** using Atlas color tokens
+- **Add semantic HTML structure** with proper heading hierarchy
+
+### Performance Optimization
+
+- **Use lazy loading** for images and heavy components
+- **Optimize bundle size** by reusing existing components
+- **Implement proper loading states** using Atlas spinner components
+- **Follow Atlas performance patterns** for animations and transitions
+
+### Code Organization
+
+- **Place Vue components** in `packages/ui/vue/lib/components/` for Vue-specific components
+- **Place React components** in `packages/ui/react/lib/components/` for React-specific components
+- **Use shared types and styles** from `packages/atlas/shared/` for cross-framework consistency
+- **Use mobile-specific components** in `packages/mobile/app/components/` when needed
+- **Avoid inline styles** unless truly necessary
+- **Follow Atlas file naming conventions** (PascalCase for components)
+- **Import from published packages**: Use `@atlas/vue-components`, `@atlas/react-components`, `@atlas/shared`, `@atlas/ds`, `@atlas/icons`
+- **DEPRECATED**: Do NOT place components in `packages/ui/src/` - this directory is deprecated
+
+## Development Workflow
+
+### Component Generation Process
+
+1. **Extract design tokens** from Figma using `get_variable_defs`
+2. **Generate component code** using `get_code` with Atlas framework context
+3. **Map to existing Atlas components** where possible
+4. **Add proper TypeScript interfaces** and props validation
+5. **Include accessibility attributes** and ARIA labels
+6. **Add translation keys** for all text content
+7. **Test RTL/LTR layout** compatibility
+
+### Asset Integration
+
+- **Use Figma-generated assets** directly from localhost endpoints
+- **Optimize SVG icons** for Atlas icon system in `packages/ui/icons/`
+- **Use AppIcon component** from `@atlas/icons` for icon integration
+- **Maintain asset consistency** with existing Atlas asset patterns
+- **Follow Atlas asset naming conventions** (kebab-case)
+- **Import icons from `@atlas/icons`** package for consistent icon usage
+- **Use sprite system** from `packages/ui/icons/src/sprite/` for optimized icon delivery
+
+### Quality Assurance
+
+- **Add component documentation** with usage examples
+- **Include JSDoc comments** for complex logic
+- **Test component variants** and edge cases
+- **Validate against Atlas design system** consistency
+- **Check for TypeScript errors** and linting issues
+
+## Framework-Specific Guidelines
+
+### Vue.js/Nuxt.js Patterns
+
+- **Use Vue 3 Composition API** exclusively
+- **Leverage Nuxt.js auto-imports** for composables
+- **Follow Atlas state management** patterns (PLoC)
+- **Use Atlas routing conventions** for navigation
+
+### Tailwind CSS Integration
+
+- **Extend Atlas Tailwind config** with new design tokens
+- **Use Atlas color palette** and spacing scale
+- **Maintain responsive design** patterns
+- **Follow Atlas utility class** conventions
+
+### State Management
+
+- **Use PLoC pattern** for complex state management
+- **Inject controllers** via provide/inject
+- **Follow Atlas state interfaces** (I\*State.ts)
+- **Maintain reactive state** patterns
+
+## Error Prevention
+
+### Common Pitfalls to Avoid
+
+- **Don't create duplicate components** that already exist in Atlas
+- **Don't hardcode values** that should use design tokens
+- **Don't skip accessibility** implementation
+- **Don't ignore RTL/LTR** layout requirements
+- **Don't use placeholder content** when Figma assets are available
+- **Don't break existing Atlas** component patterns
+
+### Validation Checklist
+
+- [ ] Component follows Atlas naming conventions
+- [ ] All text content uses translation keys
+- [ ] Design tokens are properly mapped
+- [ ] Accessibility attributes are included
+- [ ] RTL/LTR layout is tested
+- [ ] TypeScript interfaces are defined
+- [ ] Component is properly exported
+- [ ] No hardcoded values are used
+- [ ] Figma assets are properly integrated
+- [ ] Performance considerations are addressed
+
+## Best Practices Summary
+
+### For Optimal Results
+
+- **Break down large selections** into smaller, manageable components
+- **Use semantic layer naming** in Figma for better code generation
+- **Leverage Code Connect** when available for component reuse
+- **Provide clear prompts** that specify Atlas framework and patterns
+- **Test generated code** against Atlas design system consistency
+- **Document component usage** and integration patterns
+
+### Continuous Improvement
+
+- **Update design tokens** when Figma variables change
+- **Maintain component library** consistency across the platform
+- **Regularly audit** generated code against Atlas standards
+- **Gather feedback** on component usability and accessibility
+- **Iterate on patterns** based on development team needs
+
+- **Regularly audit** generated code against Atlas standards
+- **Gather feedback** on component usability and accessibility
+- **Iterate on patterns** based on development team needs

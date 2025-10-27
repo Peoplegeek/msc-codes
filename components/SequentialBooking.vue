@@ -1,0 +1,213 @@
+<template>
+  <div class="sequential-booking">
+    <div v-if="currentStep === 'flight'" class="step-container">
+      <div class="info-banner">
+        <p>Step 1 of 2: Select Your Flight</p>
+      </div>
+
+      <div class="items-grid">
+        <FlightCard
+          v-for="flight in flights"
+          :key="flight.id"
+          :flight="flight"
+          :info-level="infoLevel"
+          :selected="selectedFlight?.id === flight.id"
+          @select="selectFlightOption(flight)"
+        />
+      </div>
+
+      <div v-if="selectedFlight" class="action-bar">
+        <button class="next-button" @click="goToHotelSelection">
+          Continue to Hotel Selection
+        </button>
+      </div>
+    </div>
+
+    <div v-else class="step-container">
+      <div class="info-banner">
+        <p>Step 2 of 2: Select Your Hotel</p>
+        <p class="selected-flight-info">
+          Selected Flight: {{ selectedFlight?.airline }} {{ selectedFlight?.flightNumber }}
+        </p>
+      </div>
+
+      <div class="items-grid">
+        <HotelCard
+          v-for="hotel in hotels"
+          :key="hotel.id"
+          :hotel="hotel"
+          :info-level="infoLevel"
+          :selected="selectedHotel?.id === hotel.id"
+          @select="selectHotelOption(hotel)"
+        />
+      </div>
+
+      <div class="action-bar">
+        <button class="back-button" @click="goBackToFlights">
+          Back to Flights
+        </button>
+        <button 
+          v-if="selectedHotel"
+          class="confirm-button" 
+          @click="confirmSelection"
+        >
+          Confirm Booking
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import type { Flight, Hotel } from '~/types/travel.types'
+
+const router = useRouter()
+const { isHighInfo, isSituation1 } = useExperimentCondition()
+const { 
+  session,
+  selectFlight: saveFlightSelection,
+  selectHotel: saveHotelSelection,
+  endSituation
+} = useExperimentSession()
+const { getFlights, getHotels } = useTravelPackages()
+
+const infoLevel = computed(() => isHighInfo.value ? 'high' : 'low')
+const flights = computed(() => 
+  session.value ? getFlights(session.value.culture) : []
+)
+const hotels = computed(() => getHotels())
+
+const currentStep = ref<'flight' | 'hotel'>('flight')
+const selectedFlight = ref<Flight | null>(null)
+const selectedHotel = ref<Hotel | null>(null)
+
+const selectFlightOption = (flight: Flight) => {
+  selectedFlight.value = flight
+}
+
+const selectHotelOption = (hotel: Hotel) => {
+  selectedHotel.value = hotel
+}
+
+const goToHotelSelection = () => {
+  if (selectedFlight.value) {
+    saveFlightSelection(selectedFlight.value.id)
+    currentStep.value = 'hotel'
+  }
+}
+
+const goBackToFlights = () => {
+  currentStep.value = 'flight'
+  selectedHotel.value = null
+}
+
+const confirmSelection = () => {
+  if (selectedFlight.value && selectedHotel.value) {
+    saveHotelSelection(selectedHotel.value.id)
+    endSituation()
+    
+    if (isSituation1.value) {
+      router.push('/thank-you-intermediate')
+    } else {
+      router.push('/completion')
+    }
+  }
+}
+</script>
+
+<style scoped>
+.sequential-booking {
+  padding-bottom: 5rem;
+}
+
+.step-container {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.info-banner {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.selected-flight-info {
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  opacity: 0.9;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #e2e8f0;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.back-button,
+.next-button,
+.confirm-button {
+  padding: 1rem 3rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.back-button {
+  background: #e2e8f0;
+  color: #2d3748;
+}
+
+.back-button:hover {
+  background: #cbd5e0;
+}
+
+.next-button,
+.confirm-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.next-button:hover,
+.confirm-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+}
+
+.next-button:active,
+.confirm-button:active {
+  transform: translateY(0);
+}
+</style>
+

@@ -1,0 +1,861 @@
+---
+alwaysApply: true
+---
+
+# Vue.js & Nuxt.js CSS Architecture & Component Refactoring Rules
+
+## Overview
+This rule defines the decision-making principles and flexible guidelines for CSS architecture and component refactoring. It focuses on establishing patterns that promote maintainability, scalability, and consistency while remaining adaptable to future needs.
+
+## Core Architecture Principles
+
+### 1. Separation of Concerns
+**Principle**: Each layer should have a single, clear responsibility
+- **HTML**: Component templates focus on structure and semantic markup
+- **JavaScript**: Component logic focuses on behavior and state management
+- **CSS**: External files focus on presentation and styling
+- **Types**: Centralized type definitions in dedicated files
+- **Business Logic**: Extracted into reusable composables
+
+**Decision Rule**: When adding new code, ask "Does this belong in this layer?" If not, move it to the appropriate layer.
+
+### 2. Design Token System
+**Principle**: Create a single source of truth for design values
+- **Centralized Tokens**: All design values defined in a dedicated location
+- **Semantic Naming**: Use descriptive token names that indicate purpose
+- **No Hardcoded Values**: Always use design tokens instead of hardcoded values
+- **Consistent Scale**: Follow established scales for consistency
+
+**Decision Rule**: Before using any hardcoded value, ask "Can this be a design token?" If yes, create or use an existing token.
+
+### 3. CSS Organization
+**Principle**: Organize styles to maximize reusability and maintainability
+- **Reusable Patterns**: Create base classes for common patterns
+- **Functional Grouping**: Organize by functionality, not by component
+- **No Redundancy**: Eliminate duplicate styles through reusable classes
+- **Flexible Structure**: Adapt organization to project needs
+
+**Decision Rule**: When creating styles, ask "Is this pattern used elsewhere?" If yes, create a reusable base class.
+
+## File Organization Principles
+
+### 1. Logical Grouping
+**Principle**: Group related files together for better discoverability
+- **Styles**: Organize CSS by purpose (tokens, base patterns, components)
+- **Types**: Group related type definitions together
+- **Logic**: Organize composables by domain or functionality
+- **Components**: Keep components focused and single-purpose
+
+**Decision Rule**: When creating a new file, ask "Where would a developer naturally look for this?" Place it there.
+
+### 2. Scalable Structure
+**Principle**: Design structure to grow with the project
+- **Modular Organization**: Use folders that can accommodate growth
+- **Clear Boundaries**: Define clear boundaries between different concerns
+- **Flexible Naming**: Use naming conventions that work at scale
+- **Adaptable Patterns**: Choose patterns that can evolve
+
+**Decision Rule**: When organizing files, ask "Will this structure work when we have 10x more files?" If not, reorganize.
+
+### 3. Consistency Over Perfection
+**Principle**: Maintain consistency even if the structure isn't perfect
+- **Established Patterns**: Follow existing patterns in the codebase
+- **Gradual Evolution**: Improve structure incrementally
+- **Team Agreement**: Ensure team understands and follows the structure
+
+**Decision Rule**: When in doubt, ask "What would be most consistent with our existing patterns?"
+
+## CSS Architecture Principles
+
+### 1. Reusable Pattern System
+**Principle**: Create semantic, reusable base classes for common patterns
+
+**Decision Rules**:
+- **Before creating component-specific classes**: Ask "Is this pattern used in multiple places?"
+- **When you find duplicate styles**: Extract them into a reusable base class
+- **When naming classes**: Use semantic names that describe purpose, not appearance
+- **When organizing CSS**: Group related patterns together
+
+**Common Patterns to Consider**:
+- **Container/Card patterns**: For consistent spacing, backgrounds, and borders
+- **Layout patterns**: For flexbox, grid, and responsive layouts
+- **Typography patterns**: For consistent text styling
+- **State patterns**: For loading, error, and empty states
+- **Interactive patterns**: For buttons, links, and form elements
+
+### 2. Design Token Integration
+**Principle**: Use design tokens for all design values
+
+**Decision Rules**:
+- **Before using hardcoded values**: Ask "Should this be a design token?"
+- **When creating tokens**: Use semantic naming that describes purpose
+- **When organizing tokens**: Group by category (colors, spacing, typography)
+- **When scaling tokens**: Use consistent scales (e.g., 50, 100, 500, 600, 700)
+
+### 3. Responsive Design Patterns
+**Principle**: Create responsive patterns that work across devices
+
+**Decision Rules**:
+- **When creating layouts**: Start with mobile-first approach
+- **When adding breakpoints**: Use consistent breakpoint values
+- **When organizing responsive styles**: Group related responsive behavior together
+- **When testing**: Verify behavior across different screen sizes
+
+## Component Architecture Principles
+
+### 1. Single Responsibility
+**Principle**: Each component should have one clear purpose
+
+**Decision Rules**:
+- **Before adding functionality**: Ask "Does this belong in this component?"
+- **When components grow large**: Consider splitting into smaller components
+- **When logic becomes complex**: Extract business logic into composables
+- **When styles become extensive**: Consider external CSS files
+
+### 2. Composition Over Inheritance
+**Principle**: Build complex components by composing simpler ones
+
+**Decision Rules**:
+- **When creating new components**: Start with existing base classes and patterns
+- **When duplicating code**: Extract common functionality into composables
+- **When styling components**: Use existing base classes before creating new ones
+- **When organizing components**: Group related functionality together
+
+### 3. Type Safety
+**Principle**: Use TypeScript to ensure type safety across components
+
+**Decision Rules**:
+- **When defining props**: Use proper TypeScript interfaces
+- **When creating composables**: Define clear input and output types
+- **When sharing types**: Centralize common type definitions
+- **When refactoring**: Update types to reflect changes
+
+## Implementation Guidelines
+
+### 1. Component Structure
+**Principle**: Maintain consistent structure while allowing flexibility
+
+**Decision Rules**:
+- **When organizing template**: Use semantic HTML and base classes
+- **When writing script**: Import types and composables as needed
+- **When adding styles**: Use base classes before creating new ones
+- **When documenting**: Comment on which base classes are used
+
+**Flexible Structure**:
+```vue
+<template>
+  <!-- Use semantic base classes when available -->
+  <div class="base-class">
+    <!-- Component content -->
+  </div>
+</template>
+
+<script setup lang="ts">
+// Import what you need, when you need it
+import type { ComponentProps } from '~/types/component.types'
+import { useComponentLogic } from '~/composables/use-component-logic'
+
+const props = defineProps<ComponentProps>()
+const { computedValue, handleAction } = useComponentLogic(props)
+</script>
+
+<style scoped>
+/* Use base classes - create new ones only when necessary */
+</style>
+```
+
+### 2. Type Organization
+**Principle**: Organize types for maximum reusability and maintainability
+
+**Decision Rules**:
+- **When creating types**: Ask "Where would developers look for this type?"
+- **When sharing types**: Centralize common types in appropriate locations
+- **When organizing types**: Group related types together
+- **When refactoring types**: Update imports and usage accordingly
+
+### 3. Composable Design
+**Principle**: Extract reusable business logic into composables
+
+**Decision Rules**:
+- **When logic is complex**: Extract into composables
+- **When logic is reused**: Create shared composables
+- **When testing logic**: Make composables easily testable
+- **When organizing composables**: Group by domain or functionality
+
+## Design Token Principles
+
+### 1. Token Creation
+**Principle**: Create tokens for values that need consistency or theming
+
+**Decision Rules**:
+- **Before using hardcoded values**: Ask "Should this be a design token?"
+- **When creating tokens**: Use semantic naming that describes purpose
+- **When organizing tokens**: Group by category (colors, spacing, typography)
+- **When scaling tokens**: Use consistent scales for related values
+
+### 2. Token Usage
+**Principle**: Use tokens consistently across the application
+
+**Decision Rules**:
+- **When styling components**: Always use design tokens
+- **When creating new styles**: Check for existing tokens first
+- **When updating designs**: Update tokens, not individual usages
+- **When theming**: Ensure tokens support theme variations
+
+### 3. Token Organization
+**Principle**: Organize tokens for easy discovery and maintenance
+
+**Decision Rules**:
+- **When grouping tokens**: Use logical categories
+- **When naming tokens**: Use consistent naming conventions
+- **When documenting tokens**: Provide clear descriptions and examples
+- **When evolving tokens**: Maintain backward compatibility when possible
+
+## Naming Conventions
+
+### 1. Consistent Naming
+**Principle**: Use consistent naming conventions across the codebase
+
+**Decision Rules**:
+- **When naming CSS classes**: Use semantic names that describe purpose
+- **When naming files**: Use kebab-case for consistency
+- **When naming variables**: Use appropriate casing for the context
+- **When naming functions**: Use descriptive names that indicate purpose
+
+### 2. Semantic Naming
+**Principle**: Use names that describe purpose, not appearance
+
+**Decision Rules**:
+- **When naming classes**: Use `.btn-primary` not `.btn-blue`
+- **When naming tokens**: Use `--color-primary-500` not `--color-blue`
+- **When naming components**: Use descriptive names that indicate function
+- **When naming composables**: Use names that describe the functionality
+
+### 3. Scalable Naming
+**Principle**: Use naming conventions that work at scale
+
+**Decision Rules**:
+- **When creating new names**: Consider how they'll work with many similar items
+- **When organizing names**: Use consistent patterns and hierarchies
+- **When evolving names**: Maintain consistency with existing patterns
+- **When documenting names**: Provide clear examples and guidelines
+
+## Quality Assurance Principles
+
+### 1. Consistency Over Perfection
+**Principle**: Maintain consistency even if the solution isn't perfect
+
+**Decision Rules**:
+- **When making changes**: Ask "Is this consistent with existing patterns?"
+- **When refactoring**: Maintain consistency with the rest of the codebase
+- **When adding new features**: Follow established patterns
+- **When in doubt**: Choose the most consistent approach
+
+### 2. Maintainability Focus
+**Principle**: Prioritize code that's easy to understand and modify
+
+**Decision Rules**:
+- **When writing code**: Ask "Will this be easy to understand in 6 months?"
+- **When organizing code**: Group related functionality together
+- **When documenting code**: Provide clear explanations and examples
+- **When refactoring**: Improve maintainability without breaking functionality
+
+### 3. Performance Awareness
+**Principle**: Consider performance implications of architectural decisions
+
+**Decision Rules**:
+- **When creating patterns**: Consider their performance impact
+- **When organizing code**: Optimize for bundle size and loading
+- **When implementing features**: Balance functionality with performance
+- **When refactoring**: Measure and improve performance where possible
+
+## Evolution Patterns
+
+### 1. Incremental Improvement
+**Principle**: Improve architecture incrementally rather than in large rewrites
+
+**Decision Rules**:
+- **When refactoring**: Make small, focused changes
+- **When adding features**: Follow existing patterns
+- **When improving code**: Prioritize the most impactful changes
+- **When evolving architecture**: Maintain backward compatibility
+
+### 2. Pattern Recognition
+**Principle**: Identify and extract common patterns as they emerge
+
+**Decision Rules**:
+- **When you see duplication**: Extract common patterns
+- **When patterns emerge**: Document and standardize them
+- **When patterns change**: Update existing code to match
+- **When patterns become obsolete**: Remove or replace them
+
+### 3. Gradual Migration
+**Principle**: Migrate to new patterns gradually without breaking existing functionality
+
+**Decision Rules**:
+- **When introducing new patterns**: Start with new code
+- **When refactoring existing code**: Do it incrementally
+- **When deprecating patterns**: Provide clear migration paths
+- **When updating architecture**: Ensure smooth transitions
+
+## Performance Considerations
+
+### 1. Bundle Optimization
+**Principle**: Optimize for bundle size and loading performance
+
+**Decision Rules**:
+- **When creating patterns**: Consider their impact on bundle size
+- **When organizing code**: Optimize for tree shaking and code splitting
+- **When implementing features**: Balance functionality with performance
+- **When refactoring**: Measure and improve performance metrics
+
+### 2. Runtime Performance
+**Principle**: Consider runtime performance implications
+
+**Decision Rules**:
+- **When creating composables**: Optimize for performance
+- **When implementing features**: Use efficient algorithms and patterns
+- **When organizing code**: Minimize unnecessary re-renders
+- **When testing**: Include performance testing in the process
+
+## Accessibility Considerations
+
+### 1. Inclusive Design
+**Principle**: Ensure accessibility is considered from the start
+
+**Decision Rules**:
+- **When creating components**: Use semantic HTML elements
+- **When styling components**: Ensure proper color contrast
+- **When implementing interactions**: Consider keyboard navigation
+- **When testing**: Include accessibility testing
+
+### 2. Progressive Enhancement
+**Principle**: Build accessible experiences that work for everyone
+
+**Decision Rules**:
+- **When implementing features**: Start with accessible base functionality
+- **When adding enhancements**: Ensure they don't break accessibility
+- **When testing**: Verify accessibility across different assistive technologies
+- **When documenting**: Include accessibility guidelines and examples
+
+## Testing Strategy
+
+### 1. Comprehensive Testing
+**Principle**: Test at multiple levels to ensure quality
+
+**Decision Rules**:
+- **When creating composables**: Write unit tests for business logic
+- **When creating components**: Write integration tests
+- **When implementing features**: Include visual regression testing
+- **When refactoring**: Ensure all tests pass
+
+### 2. Continuous Quality
+**Principle**: Maintain quality through continuous testing
+
+**Decision Rules**:
+- **When making changes**: Run relevant tests
+- **When adding features**: Add appropriate tests
+- **When refactoring**: Update tests to match changes
+- **When fixing bugs**: Add tests to prevent regression
+
+## Quality Assurance
+
+### 1. Automated Quality
+**Principle**: Use automation to maintain consistent quality
+
+**Decision Rules**:
+- **When setting up projects**: Configure linting and formatting tools
+- **When making changes**: Ensure automated checks pass
+- **When adding features**: Include appropriate tests
+- **When refactoring**: Update automation to match changes
+
+### 2. Code Review Process
+**Principle**: Use code review to maintain architecture and quality
+
+**Decision Rules**:
+- **When reviewing code**: Check adherence to established patterns
+- **When providing feedback**: Focus on architecture and maintainability
+- **When approving changes**: Ensure they follow established principles
+- **When documenting decisions**: Include reasoning for architectural choices
+
+### 3. Continuous Improvement
+**Principle**: Continuously improve processes and patterns
+
+**Decision Rules**:
+- **When identifying issues**: Document and address them
+- **When improving processes**: Update guidelines
+- **When evolving patterns**: Communicate changes to the team
+- **When measuring success**: Use metrics to guide improvements
+
+## Success Metrics
+
+### 1. Maintainability Indicators
+**Measure**: How easy it is to understand, modify, and extend the codebase
+
+**Key Indicators**:
+- **Onboarding Time**: How quickly new developers can contribute
+- **Change Impact**: How many files need to be modified for common changes
+- **Code Duplication**: Amount of duplicate code across the codebase
+
+### 2. Performance Indicators
+**Measure**: How well the application performs for users and developers
+
+**Key Indicators**:
+- **Bundle Size**: Total size of CSS and JavaScript bundles
+- **Loading Performance**: Time to first meaningful paint
+- **Runtime Performance**: Component render times and memory usage
+- **Build Performance**: Time to build and deploy the application
+
+### 3. Developer Experience Indicators
+**Measure**: How productive and satisfied developers are working with the codebase
+
+**Key Indicators**:
+- **Development Speed**: Time to implement new features
+- **Error Rates**: Frequency of bugs and issues
+- **Code Review Efficiency**: Time and quality of code reviews
+- **Developer Satisfaction**: Feedback from team members
+
+### 4. Quality Indicators
+**Measure**: How well the codebase meets quality standards
+
+**Key Indicators**:
+- **Test Coverage**: Percentage of code covered by tests
+- **Accessibility Compliance**: Adherence to accessibility standards
+- **Browser Compatibility**: Support across target browsers
+- **Performance Metrics**: Core Web Vitals and other performance measures
+
+## Conclusion
+
+This architecture provides flexible, principle-based guidelines for building maintainable, scalable, and performant Vue.js and Nuxt.js applications. By focusing on decision-making principles rather than rigid structures, this approach allows teams to adapt and evolve their architecture as their needs change.
+
+The key to success is applying these principles consistently while remaining open to evolution and improvement. This creates a codebase that can grow and adapt with the application's needs while maintaining high quality and developer productivity.
+
+Remember: **Principles guide decisions, not rigid rules that constrain innovation.**# Vue.js & Nuxt.js CSS Architecture & Component Refactoring Rules
+
+## Overview
+This rule defines the decision-making principles and flexible guidelines for CSS architecture and component refactoring. It focuses on establishing patterns that promote maintainability, scalability, and consistency while remaining adaptable to future needs.
+
+## Core Architecture Principles
+
+### 1. Separation of Concerns
+**Principle**: Each layer should have a single, clear responsibility
+- **HTML**: Component templates focus on structure and semantic markup
+- **JavaScript**: Component logic focuses on behavior and state management
+- **CSS**: External files focus on presentation and styling
+- **Types**: Centralized type definitions in dedicated files
+- **Business Logic**: Extracted into reusable composables
+
+**Decision Rule**: When adding new code, ask "Does this belong in this layer?" If not, move it to the appropriate layer.
+
+### 2. Design Token System
+**Principle**: Create a single source of truth for design values
+- **Centralized Tokens**: All design values defined in a dedicated location
+- **Semantic Naming**: Use descriptive token names that indicate purpose
+- **No Hardcoded Values**: Always use design tokens instead of hardcoded values
+- **Consistent Scale**: Follow established scales for consistency
+
+**Decision Rule**: Before using any hardcoded value, ask "Can this be a design token?" If yes, create or use an existing token.
+
+### 3. CSS Organization
+**Principle**: Organize styles to maximize reusability and maintainability
+- **Reusable Patterns**: Create base classes for common patterns
+- **Functional Grouping**: Organize by functionality, not by component
+- **No Redundancy**: Eliminate duplicate styles through reusable classes
+- **Flexible Structure**: Adapt organization to project needs
+
+**Decision Rule**: When creating styles, ask "Is this pattern used elsewhere?" If yes, create a reusable base class.
+
+## File Organization Principles
+
+### 1. Logical Grouping
+**Principle**: Group related files together for better discoverability
+- **Styles**: Organize CSS by purpose (tokens, base patterns, components)
+- **Types**: Group related type definitions together
+- **Logic**: Organize composables by domain or functionality
+- **Components**: Keep components focused and single-purpose
+
+**Decision Rule**: When creating a new file, ask "Where would a developer naturally look for this?" Place it there.
+
+### 2. Scalable Structure
+**Principle**: Design structure to grow with the project
+- **Modular Organization**: Use folders that can accommodate growth
+- **Clear Boundaries**: Define clear boundaries between different concerns
+- **Flexible Naming**: Use naming conventions that work at scale
+- **Adaptable Patterns**: Choose patterns that can evolve
+
+**Decision Rule**: When organizing files, ask "Will this structure work when we have 10x more files?" If not, reorganize.
+
+### 3. Consistency Over Perfection
+**Principle**: Maintain consistency even if the structure isn't perfect
+- **Established Patterns**: Follow existing patterns in the codebase
+- **Gradual Evolution**: Improve structure incrementally
+- **Team Agreement**: Ensure team understands and follows the structure
+
+**Decision Rule**: When in doubt, ask "What would be most consistent with our existing patterns?"
+
+## CSS Architecture Principles
+
+### 1. Reusable Pattern System
+**Principle**: Create semantic, reusable base classes for common patterns
+
+**Decision Rules**:
+- **Before creating component-specific classes**: Ask "Is this pattern used in multiple places?"
+- **When you find duplicate styles**: Extract them into a reusable base class
+- **When naming classes**: Use semantic names that describe purpose, not appearance
+- **When organizing CSS**: Group related patterns together
+
+**Common Patterns to Consider**:
+- **Container/Card patterns**: For consistent spacing, backgrounds, and borders
+- **Layout patterns**: For flexbox, grid, and responsive layouts
+- **Typography patterns**: For consistent text styling
+- **State patterns**: For loading, error, and empty states
+- **Interactive patterns**: For buttons, links, and form elements
+
+### 2. Design Token Integration
+**Principle**: Use design tokens for all design values
+
+**Decision Rules**:
+- **Before using hardcoded values**: Ask "Should this be a design token?"
+- **When creating tokens**: Use semantic naming that describes purpose
+- **When organizing tokens**: Group by category (colors, spacing, typography)
+- **When scaling tokens**: Use consistent scales (e.g., 50, 100, 500, 600, 700)
+
+### 3. Responsive Design Patterns
+**Principle**: Create responsive patterns that work across devices
+
+**Decision Rules**:
+- **When creating layouts**: Start with mobile-first approach
+- **When adding breakpoints**: Use consistent breakpoint values
+- **When organizing responsive styles**: Group related responsive behavior together
+- **When testing**: Verify behavior across different screen sizes
+
+## Component Architecture Principles
+
+### 1. Single Responsibility
+**Principle**: Each component should have one clear purpose
+
+**Decision Rules**:
+- **Before adding functionality**: Ask "Does this belong in this component?"
+- **When components grow large**: Consider splitting into smaller components
+- **When logic becomes complex**: Extract business logic into composables
+- **When styles become extensive**: Consider external CSS files
+
+### 2. Composition Over Inheritance
+**Principle**: Build complex components by composing simpler ones
+
+**Decision Rules**:
+- **When creating new components**: Start with existing base classes and patterns
+- **When duplicating code**: Extract common functionality into composables
+- **When styling components**: Use existing base classes before creating new ones
+- **When organizing components**: Group related functionality together
+
+### 3. Type Safety
+**Principle**: Use TypeScript to ensure type safety across components
+
+**Decision Rules**:
+- **When defining props**: Use proper TypeScript interfaces
+- **When creating composables**: Define clear input and output types
+- **When sharing types**: Centralize common type definitions
+- **When refactoring**: Update types to reflect changes
+
+## Implementation Guidelines
+
+### 1. Component Structure
+**Principle**: Maintain consistent structure while allowing flexibility
+
+**Decision Rules**:
+- **When organizing template**: Use semantic HTML and base classes
+- **When writing script**: Import types and composables as needed
+- **When adding styles**: Use base classes before creating new ones
+- **When documenting**: Comment on which base classes are used
+
+**Flexible Structure**:
+```vue
+<template>
+  <!-- Use semantic base classes when available -->
+  <div class="base-class">
+    <!-- Component content -->
+  </div>
+</template>
+
+<script setup lang="ts">
+// Import what you need, when you need it
+import type { ComponentProps } from '~/types/component.types'
+import { useComponentLogic } from '~/composables/use-component-logic'
+
+const props = defineProps<ComponentProps>()
+const { computedValue, handleAction } = useComponentLogic(props)
+</script>
+
+<style scoped>
+/* Use base classes - create new ones only when necessary */
+</style>
+```
+
+### 2. Type Organization
+**Principle**: Organize types for maximum reusability and maintainability
+
+**Decision Rules**:
+- **When creating types**: Ask "Where would developers look for this type?"
+- **When sharing types**: Centralize common types in appropriate locations
+- **When organizing types**: Group related types together
+- **When refactoring types**: Update imports and usage accordingly
+
+### 3. Composable Design
+**Principle**: Extract reusable business logic into composables
+
+**Decision Rules**:
+- **When logic is complex**: Extract into composables
+- **When logic is reused**: Create shared composables
+- **When testing logic**: Make composables easily testable
+- **When organizing composables**: Group by domain or functionality
+
+## Design Token Principles
+
+### 1. Token Creation
+**Principle**: Create tokens for values that need consistency or theming
+
+**Decision Rules**:
+- **Before using hardcoded values**: Ask "Should this be a design token?"
+- **When creating tokens**: Use semantic naming that describes purpose
+- **When organizing tokens**: Group by category (colors, spacing, typography)
+- **When scaling tokens**: Use consistent scales for related values
+
+### 2. Token Usage
+**Principle**: Use tokens consistently across the application
+
+**Decision Rules**:
+- **When styling components**: Always use design tokens
+- **When creating new styles**: Check for existing tokens first
+- **When updating designs**: Update tokens, not individual usages
+- **When theming**: Ensure tokens support theme variations
+
+### 3. Token Organization
+**Principle**: Organize tokens for easy discovery and maintenance
+
+**Decision Rules**:
+- **When grouping tokens**: Use logical categories
+- **When naming tokens**: Use consistent naming conventions
+- **When documenting tokens**: Provide clear descriptions and examples
+- **When evolving tokens**: Maintain backward compatibility when possible
+
+## Naming Conventions
+
+### 1. Consistent Naming
+**Principle**: Use consistent naming conventions across the codebase
+
+**Decision Rules**:
+- **When naming CSS classes**: Use semantic names that describe purpose
+- **When naming files**: Use kebab-case for consistency
+- **When naming variables**: Use appropriate casing for the context
+- **When naming functions**: Use descriptive names that indicate purpose
+
+### 2. Semantic Naming
+**Principle**: Use names that describe purpose, not appearance
+
+**Decision Rules**:
+- **When naming classes**: Use `.btn-primary` not `.btn-blue`
+- **When naming tokens**: Use `--color-primary-500` not `--color-blue`
+- **When naming components**: Use descriptive names that indicate function
+- **When naming composables**: Use names that describe the functionality
+
+### 3. Scalable Naming
+**Principle**: Use naming conventions that work at scale
+
+**Decision Rules**:
+- **When creating new names**: Consider how they'll work with many similar items
+- **When organizing names**: Use consistent patterns and hierarchies
+- **When evolving names**: Maintain consistency with existing patterns
+- **When documenting names**: Provide clear examples and guidelines
+
+## Quality Assurance Principles
+
+### 1. Consistency Over Perfection
+**Principle**: Maintain consistency even if the solution isn't perfect
+
+**Decision Rules**:
+- **When making changes**: Ask "Is this consistent with existing patterns?"
+- **When refactoring**: Maintain consistency with the rest of the codebase
+- **When adding new features**: Follow established patterns
+- **When in doubt**: Choose the most consistent approach
+
+### 2. Maintainability Focus
+**Principle**: Prioritize code that's easy to understand and modify
+
+**Decision Rules**:
+- **When writing code**: Ask "Will this be easy to understand in 6 months?"
+- **When organizing code**: Group related functionality together
+- **When documenting code**: Provide clear explanations and examples
+- **When refactoring**: Improve maintainability without breaking functionality
+
+### 3. Performance Awareness
+**Principle**: Consider performance implications of architectural decisions
+
+**Decision Rules**:
+- **When creating patterns**: Consider their performance impact
+- **When organizing code**: Optimize for bundle size and loading
+- **When implementing features**: Balance functionality with performance
+- **When refactoring**: Measure and improve performance where possible
+
+## Evolution Patterns
+
+### 1. Incremental Improvement
+**Principle**: Improve architecture incrementally rather than in large rewrites
+
+**Decision Rules**:
+- **When refactoring**: Make small, focused changes
+- **When adding features**: Follow existing patterns
+- **When improving code**: Prioritize the most impactful changes
+- **When evolving architecture**: Maintain backward compatibility
+
+### 2. Pattern Recognition
+**Principle**: Identify and extract common patterns as they emerge
+
+**Decision Rules**:
+- **When you see duplication**: Extract common patterns
+- **When patterns emerge**: Document and standardize them
+- **When patterns change**: Update existing code to match
+- **When patterns become obsolete**: Remove or replace them
+
+### 3. Gradual Migration
+**Principle**: Migrate to new patterns gradually without breaking existing functionality
+
+**Decision Rules**:
+- **When introducing new patterns**: Start with new code
+- **When refactoring existing code**: Do it incrementally
+- **When deprecating patterns**: Provide clear migration paths
+- **When updating architecture**: Ensure smooth transitions
+
+## Performance Considerations
+
+### 1. Bundle Optimization
+**Principle**: Optimize for bundle size and loading performance
+
+**Decision Rules**:
+- **When creating patterns**: Consider their impact on bundle size
+- **When organizing code**: Optimize for tree shaking and code splitting
+- **When implementing features**: Balance functionality with performance
+- **When refactoring**: Measure and improve performance metrics
+
+### 2. Runtime Performance
+**Principle**: Consider runtime performance implications
+
+**Decision Rules**:
+- **When creating composables**: Optimize for performance
+- **When implementing features**: Use efficient algorithms and patterns
+- **When organizing code**: Minimize unnecessary re-renders
+- **When testing**: Include performance testing in the process
+
+## Accessibility Considerations
+
+### 1. Inclusive Design
+**Principle**: Ensure accessibility is considered from the start
+
+**Decision Rules**:
+- **When creating components**: Use semantic HTML elements
+- **When styling components**: Ensure proper color contrast
+- **When implementing interactions**: Consider keyboard navigation
+- **When testing**: Include accessibility testing
+
+### 2. Progressive Enhancement
+**Principle**: Build accessible experiences that work for everyone
+
+**Decision Rules**:
+- **When implementing features**: Start with accessible base functionality
+- **When adding enhancements**: Ensure they don't break accessibility
+- **When testing**: Verify accessibility across different assistive technologies
+- **When documenting**: Include accessibility guidelines and examples
+
+## Testing Strategy
+
+### 1. Comprehensive Testing
+**Principle**: Test at multiple levels to ensure quality
+
+**Decision Rules**:
+- **When creating composables**: Write unit tests for business logic
+- **When creating components**: Write integration tests
+- **When implementing features**: Include visual regression testing
+- **When refactoring**: Ensure all tests pass
+
+### 2. Continuous Quality
+**Principle**: Maintain quality through continuous testing
+
+**Decision Rules**:
+- **When making changes**: Run relevant tests
+- **When adding features**: Add appropriate tests
+- **When refactoring**: Update tests to match changes
+- **When fixing bugs**: Add tests to prevent regression
+
+## Quality Assurance
+
+### 1. Automated Quality
+**Principle**: Use automation to maintain consistent quality
+
+**Decision Rules**:
+- **When setting up projects**: Configure linting and formatting tools
+- **When making changes**: Ensure automated checks pass
+- **When adding features**: Include appropriate tests
+- **When refactoring**: Update automation to match changes
+
+### 2. Code Review Process
+**Principle**: Use code review to maintain architecture and quality
+
+**Decision Rules**:
+- **When reviewing code**: Check adherence to established patterns
+- **When providing feedback**: Focus on architecture and maintainability
+- **When approving changes**: Ensure they follow established principles
+- **When documenting decisions**: Include reasoning for architectural choices
+
+### 3. Continuous Improvement
+**Principle**: Continuously improve processes and patterns
+
+**Decision Rules**:
+- **When identifying issues**: Document and address them
+- **When improving processes**: Update guidelines
+- **When evolving patterns**: Communicate changes to the team
+- **When measuring success**: Use metrics to guide improvements
+
+## Success Metrics
+
+### 1. Maintainability Indicators
+**Measure**: How easy it is to understand, modify, and extend the codebase
+
+**Key Indicators**:
+- **Onboarding Time**: How quickly new developers can contribute
+- **Change Impact**: How many files need to be modified for common changes
+- **Code Duplication**: Amount of duplicate code across the codebase
+
+### 2. Performance Indicators
+**Measure**: How well the application performs for users and developers
+
+**Key Indicators**:
+- **Bundle Size**: Total size of CSS and JavaScript bundles
+- **Loading Performance**: Time to first meaningful paint
+- **Runtime Performance**: Component render times and memory usage
+- **Build Performance**: Time to build and deploy the application
+
+### 3. Developer Experience Indicators
+**Measure**: How productive and satisfied developers are working with the codebase
+
+**Key Indicators**:
+- **Development Speed**: Time to implement new features
+- **Error Rates**: Frequency of bugs and issues
+- **Code Review Efficiency**: Time and quality of code reviews
+- **Developer Satisfaction**: Feedback from team members
+
+### 4. Quality Indicators
+**Measure**: How well the codebase meets quality standards
+
+**Key Indicators**:
+- **Test Coverage**: Percentage of code covered by tests
+- **Accessibility Compliance**: Adherence to accessibility standards
+- **Browser Compatibility**: Support across target browsers
+- **Performance Metrics**: Core Web Vitals and other performance measures
+
+## Conclusion
+
+This architecture provides flexible, principle-based guidelines for building maintainable, scalable, and performant Vue.js and Nuxt.js applications. By focusing on decision-making principles rather than rigid structures, this approach allows teams to adapt and evolve their architecture as their needs change.
+
+The key to success is applying these principles consistently while remaining open to evolution and improvement. This creates a codebase that can grow and adapt with the application's needs while maintaining high quality and developer productivity.
+
+Remember: **Principles guide decisions, not rigid rules that constrain innovation.**

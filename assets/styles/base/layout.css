@@ -1,0 +1,285 @@
+/* ==========================================================================
+   CONTAINER PATTERNS
+   ========================================================================== */
+
+/* Card Pattern */
+.card {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-6);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.card--elevated {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card--nested {
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-4);
+}
+
+/* Section Container Pattern */
+.section-container {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar Section Pattern */
+.sidebar-section {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: var(--spacing-6);
+}
+
+.sidebar-section:last-child {
+  margin-bottom: 0;
+}
+
+/* Section Header Pattern */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-4) var(--spacing-6);
+  border-bottom: 1px solid var(--color-border-primary);
+  border-top: 1px solid var(--color-border-primary);
+  background: var(--color-bg-secondary);
+  margin-bottom: var(--spacing-0);
+  gap: var(--spacing-3);
+}
+
+.section-header--center {
+  justify-content: center;
+}
+
+.section-header--start {
+  justify-content: flex-start;
+}
+
+/* Section Content Pattern */
+.section-content {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-6);
+  gap: var(--spacing-6);
+}
+
+/* ==========================================================================
+   LAYOUT PATTERNS
+   ========================================================================== */
+
+/* Content Container Pattern */
+.content-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.content-container--tight {
+  gap: var(--spacing-4);
+}
+
+/* Grid Layout Patterns */
+.grid-two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-6);
+}
+
+.grid-two-columns--mobile-single {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-6);
+}
+
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-4);
+}
+
+.grid-auto-fit--wide {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* Flex Layout Patterns */
+.flex-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.flex-column--tight {
+  gap: var(--spacing-2);
+}
+
+.flex-column--fill {
+  width: 100%;
+}
+
+.flex-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.flex-row--center {
+  justify-content: center;
+}
+
+.flex-row--start {
+  justify-content: flex-start;
+}
+
+.flex-row--end {
+  justify-content: flex-end;
+}
+
+.flex-row--wrap {
+  flex-wrap: wrap;
+}
+
+.flex-row--gap {
+  gap: var(--spacing-3);
+}
+
+/* .flex-grow utility class is already defined above */
+.flex-grow {
+  flex: 1;
+}
+
+/* Utility Classes */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.cursor-grab {
+  cursor: grab;
+}
+
+.cursor-grabbing {
+  cursor: grabbing;
+}
+
+/* Metrics Grid Pattern */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-1);
+}
+
+.metrics-grid--single-column {
+  grid-template-columns: 1fr;
+}
+
+/* Details Section Pattern */
+.details-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-6);
+}
+
+/* Schedule Display Patterns */
+.schedule-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-8);
+  margin-bottom: var(--spacing-6);
+}
+
+.schedule-row--mobile-single {
+  grid-template-columns: 1fr;
+  gap: var(--spacing-6);
+}
+
+
+.schedule-column__title {
+  margin: 0 0 var(--spacing-4) 0;
+}
+
+.schedule-column__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+
+
+/* Duration Display Pattern */
+.duration-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-4);
+  background: var(--color-primary-50);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-primary-200);
+}
+
+.duration-display__label {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary-600);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.duration-display__value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-600);
+  font-family: var(--font-family-mono);
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT PATTERNS
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .grid-two-columns--mobile-single {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-4);
+  }
+  
+  .grid-auto-fit {
+    grid-template-columns: 1fr;
+  }
+  
+  .content-container {
+    gap: var(--spacing-4);
+  }
+  
+  .details-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .schedule-row {
+    gap: var(--spacing-6);
+  }
+  
+  .schedule-row--mobile-single {
+    gap: var(--spacing-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .row-change-mobile-direction {
+    flex-direction: column !important;
+  }
+
+  .row-change-mobile-direction > * {
+    width: 100%;
+  }
+}

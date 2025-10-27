@@ -1,0 +1,372 @@
+---
+description: When developing react and vue components
+alwaysApply: false
+---
+# Atlas UI Components - Accessibility Guidelines
+
+## Core Accessibility Principles
+
+### **WCAG 2.1 AA Compliance**
+All UI components must meet WCAG 2.1 AA standards for accessibility, ensuring they are:
+- **Perceivable**: Information and UI components must be presentable to users in ways they can perceive
+- **Operable**: UI components and navigation must be operable
+- **Understandable**: Information and operation of UI must be understandable
+- **Robust**: Content must be robust enough to be interpreted by a wide variety of user agents
+
+### **Semantic HTML Structure**
+- Use appropriate HTML elements for their intended purpose
+- Maintain proper heading hierarchy (h1 → h2 → h3, etc.)
+- Use semantic elements like `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`
+- Avoid using `<div>` and `<span>` when semantic elements are more appropriate
+
+### **Keyboard Navigation**
+- All interactive elements must be keyboard accessible
+- Implement logical tab order
+- Provide visible focus indicators
+- Support keyboard shortcuts where appropriate
+- Ensure no keyboard traps
+
+### **Screen Reader Support**
+- Provide meaningful ARIA labels and descriptions
+- Use proper ARIA roles and states
+- Implement live regions for dynamic content
+- Ensure proper heading structure for navigation
+- Provide alternative text for images and icons
+
+## Component-Specific Requirements
+
+### **Interactive Components (Buttons, Links, Form Controls)**
+
+#### Required Props
+```typescript
+interface AccessibilityProps {
+  /** ARIA label for screen readers */
+  ariaLabel?: string;
+  /** ARIA description for additional context */
+  ariaDescription?: string;
+  /** ARIA role for semantic meaning */
+  role?: string;
+  /** ARIA expanded state for collapsible content */
+  ariaExpanded?: boolean;
+  /** ARIA pressed state for toggle buttons */
+  ariaPressed?: boolean;
+  /** ARIA current state for navigation */
+  ariaCurrent?: 'page' | 'step' | 'location' | 'date' | 'time' | 'true' | 'false';
+  /** Tab index for keyboard navigation */
+  tabIndex?: number;
+  /** Disabled state */
+  disabled?: boolean;
+}
+```
+
+#### Required CSS
+```css
+/* Focus indicators */
+.component:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .component {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .component {
+    transition: none;
+    animation: none;
+  }
+}
+```
+
+### **Form Components**
+
+#### Required Features
+- Proper `<label>` elements or `aria-label` attributes
+- Error messages with `aria-describedby` or `aria-invalid`
+- Required field indicators with `aria-required`
+- Field grouping with `<fieldset>` and `<legend>`
+- Validation feedback with live regions
+
+#### Example Implementation
+```vue
+<template>
+  <div class="form-field">
+    <label :for="inputId" class="form-label">
+      {{ label }}
+      <span v-if="required" aria-label="required" class="required-indicator">*</span>
+    </label>
+    <input
+      :id="inputId"
+      :aria-describedby="errorId"
+      :aria-invalid="hasError"
+      :aria-required="required"
+      v-bind="$attrs"
+    />
+    <div 
+      v-if="hasError" 
+      :id="errorId" 
+      class="error-message" 
+      role="alert"
+      aria-live="polite"
+    >
+      {{ errorMessage }}
+    </div>
+  </div>
+</template>
+```
+
+### **Navigation Components**
+
+#### Required Features
+- Proper ARIA landmarks (`nav`, `main`, `aside`)
+- Current page indicators with `aria-current`
+- Skip links for main content
+- Breadcrumb navigation with proper structure
+- Mobile menu accessibility
+
+### **Modal and Dialog Components**
+
+#### Required Features
+- Focus trap within modal
+- Escape key to close
+- Focus return to trigger element
+- Proper ARIA attributes (`role="dialog"`, `aria-modal="true"`)
+- Screen reader announcements
+
+#### Example Implementation
+```vue
+<template>
+  <div
+    v-if="isOpen"
+    role="dialog"
+    :aria-modal="true"
+    :aria-labelledby="titleId"
+    :aria-describedby="descriptionId"
+    class="modal-overlay"
+    @click="handleOverlayClick"
+  >
+    <div 
+      ref="modalContent"
+      class="modal-content"
+      @keydown="handleKeydown"
+    >
+      <h2 :id="titleId">{{ title }}</h2>
+      <div :id="descriptionId">{{ description }}</div>
+      <slot />
+    </div>
+  </div>
+</template>
+```
+
+### **Data Display Components (Tables, Lists, Cards)**
+
+#### Required Features
+- Proper table structure with `<thead>`, `<tbody>`, `<th>`
+- Row and column headers with `scope` attributes
+- Caption or summary for complex tables
+- Proper list semantics (`<ul>`, `<ol>`, `<dl>`)
+- Card structure with proper heading hierarchy
+
+## Color and Contrast Requirements
+
+### **Color Contrast**
+- Text must have minimum 4.5:1 contrast ratio (AA)
+- Large text (18pt+) must have minimum 3:1 contrast ratio
+- UI elements must have minimum 3:1 contrast ratio
+- Use design system color tokens from `@atlas/ds` for consistent contrast
+
+### **Color Independence**
+- Never rely solely on color to convey information
+- Use additional visual indicators (icons, patterns, text)
+- Ensure information is accessible in grayscale
+
+### **High Contrast Mode**
+```css
+@media (prefers-contrast: high) {
+  .component {
+    border: 2px solid currentColor;
+    background: var(--surface-primary);
+    color: var(--content-primary);
+  }
+}
+```
+
+## Motion and Animation
+
+### **Reduced Motion Support**
+```css
+@media (prefers-reduced-motion: reduce) {
+  .component {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+```
+
+### **Animation Guidelines**
+- Keep animations under 400ms for UI feedback
+- Provide pause/stop controls for auto-playing content
+- Ensure animations don't cause motion sickness
+- Use `prefers-reduced-motion` media query
+
+## Testing and Validation
+
+### **Automated Testing**
+- Use axe-core for automated accessibility testing
+- Implement accessibility tests in component test suites
+- Validate ARIA attributes and roles
+- Test keyboard navigation flows
+
+### **Manual Testing**
+- Test with screen readers (NVDA, JAWS, VoiceOver)
+- Test keyboard-only navigation
+- Test with high contrast mode
+- Test with zoom levels (200%, 400%)
+- Test with different color vision deficiencies
+
+### **Testing Checklist**
+- [ ] All interactive elements are keyboard accessible
+- [ ] Focus indicators are visible and logical
+- [ ] Screen reader announces content correctly
+- [ ] Color contrast meets WCAG AA standards
+- [ ] Text can be resized up to 200% without loss of functionality
+- [ ] No keyboard traps exist
+- [ ] ARIA attributes are properly implemented
+- [ ] Semantic HTML is used appropriately
+- [ ] Error messages are announced to screen readers
+- [ ] Form labels are properly associated
+
+## Implementation Examples
+
+### **Badge Component (Current Implementation)**
+```vue
+<template>
+  <span 
+    v-bind="$attrs" 
+    :class="badgeClasses"
+    :role="props.role"
+    :aria-label="props.ariaLabel"
+  >
+    <slot />
+  </span>
+</template>
+
+<script setup lang="ts">
+import type { BadgeProps } from '@atlas/shared';
+import { defaultBadgeProps } from '@atlas/shared';
+
+export interface Props extends BadgeProps {
+  /** Accessibility: ARIA label for screen readers */
+  ariaLabel?: string;
+  /** Accessibility: Role for semantic meaning */
+  role?: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  ...defaultBadgeProps,
+  role: 'status',
+});
+</script>
+
+<style>
+@import url('@atlas/shared/styles/badge.css');
+</style>
+```
+
+### **Button Component Example**
+```vue
+<template>
+  <button
+    :class="buttonClasses"
+    :disabled="disabled"
+    :aria-label="ariaLabel"
+    :aria-describedby="ariaDescription"
+    :aria-pressed="ariaPressed"
+    :tabindex="disabled ? -1 : 0"
+    v-bind="$attrs"
+  >
+    <slot />
+  </button>
+</template>
+
+<script setup lang="ts">
+export interface Props {
+  variant?: 'primary' | 'secondary' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  disabled?: boolean;
+  ariaLabel?: string;
+  ariaDescription?: string;
+  ariaPressed?: boolean;
+}
+</script>
+```
+
+## Atlas UI Package Integration
+
+### **Component Location Structure**
+- **Vue Components**: Located in `packages/ui/vue/lib/components/` and imported from `@atlas/vue-components`
+- **React Components**: Located in `packages/ui/react/lib/components/` and imported from `@atlas/react-components`
+- **Shared Types**: Located in `packages/atlas/shared/src/types/` and imported from `@atlas/shared`
+- **Design Tokens**: Located in `packages/ui/ds/` and imported from `@atlas/ds`
+- **Icons**: Located in `packages/ui/icons/` and imported from `@atlas/icons`
+
+### **Accessibility Props Integration**
+```typescript
+// Import shared types from @atlas/shared
+import type { AccessibilityProps } from '@atlas/shared';
+
+// Use in component props
+export interface ComponentProps extends AccessibilityProps {
+  // Component-specific props
+}
+```
+
+### **Design Token Usage**
+```css
+/* Import design tokens from @atlas/ds */
+@import '@atlas/ds/variables-css';
+
+.component {
+  /* Use semantic design tokens for accessibility */
+  background-color: var(--surface-primary);
+  color: var(--content-primary);
+  border: 1px solid var(--border-focus);
+}
+```
+
+## Resources and Tools
+
+### **Testing Tools**
+- axe-core: Automated accessibility testing
+- Lighthouse: Accessibility auditing
+- WAVE: Web accessibility evaluation tool
+- Color Contrast Analyzer: Contrast ratio checking
+
+### **Screen Readers**
+- NVDA (Windows, free)
+- JAWS (Windows, paid)
+- VoiceOver (macOS/iOS, built-in)
+- TalkBack (Android, built-in)
+
+### **Documentation**
+- [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
+- [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
+- [Web Accessibility Initiative](https://www.w3.org/WAI/)
+
+## Enforcement
+
+### **Code Review Requirements**
+- All UI components must pass accessibility review
+- Accessibility tests must be included in CI/CD pipeline
+- Manual accessibility testing required before release
+- Documentation must include accessibility considerations
+
+### **Training Requirements**
+- All developers must complete accessibility training
+- Regular accessibility workshops and updates
+- Accessibility expert review for complex components

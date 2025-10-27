@@ -1,0 +1,241 @@
+---
+description: Code Comment Prevention Rules - Guidelines to prevent unnecessary comments and maintain clean, self-documenting code
+alwaysApply: true
+---
+
+# Code Comment Prevention Rules
+
+## Core Principles
+
+### **Self-Documenting Code**
+- Write code that is clear and expressive enough to not require comments
+- Use meaningful variable names, function names, and type definitions
+- Structure code logically with clear separation of concerns
+- Prefer explicit code over commented explanations
+
+### **Comment-Free Development**
+- Comments often become outdated and misleading
+- Well-written code should be self-explanatory
+- Comments can create maintenance overhead
+- Focus on writing readable code instead of explaining unclear code
+
+## Forbidden Comment Types
+
+### **1. Obvious Comments**
+```typescript
+// ❌ FORBIDDEN - Obvious comments
+const user = getUser(); // Get user
+const isActive = true; // Set active to true
+const count = 0; // Initialize count
+
+// ✅ PREFERRED - Self-documenting code
+const user = getUser();
+const isActive = true;
+const count = 0;
+```
+
+### **2. Commented-Out Code**
+```typescript
+// ❌ FORBIDDEN - Commented-out code
+// const oldFunction = () => { ... }
+// if (condition) { ... }
+
+// ✅ PREFERRED - Remove unused code entirely
+// Use version control to track code history
+```
+
+### **3. TODO Comments**
+```typescript
+// ❌ FORBIDDEN - TODO comments
+// TODO: Implement error handling
+// FIXME: This needs optimization
+// HACK: Temporary solution
+
+// ✅ PREFERRED - Create proper issues/tasks
+// Use project management tools for tracking work
+```
+
+### **4. Explanatory Comments**
+```typescript
+// ❌ FORBIDDEN - Explaining what code does
+// Loop through users and check if they are active
+users.forEach(user => {
+  if (user.isActive) {
+    // Process active user
+    processUser(user);
+  }
+});
+
+// ✅ PREFERRED - Self-documenting code
+const activeUsers = users.filter(user => user.isActive);
+activeUsers.forEach(processUser);
+```
+
+### **5. Section Comments**
+```typescript
+// ❌ FORBIDDEN - Section dividers
+// ===========================================
+// User Management Functions
+// ===========================================
+
+// ✅ PREFERRED - Use proper file organization
+// Separate concerns into different files/modules
+```
+
+## Allowed Comment Types
+
+### **1. JSDoc Documentation**
+```typescript
+// ✅ ALLOWED - JSDoc for public APIs
+/**
+ * Calculates the total price including taxes and fees
+ * @param basePrice - The base price before taxes
+ * @param taxRate - The tax rate as a decimal (0.1 for 10%)
+ * @returns The total price including taxes
+ */
+function calculateTotalPrice(basePrice: number, taxRate: number): number {
+  return basePrice * (1 + taxRate);
+}
+```
+
+### **2. License Headers**
+```typescript
+// ✅ ALLOWED - License headers
+/**
+ * @license MIT
+ * Copyright (c) 2024 Atlas
+ */
+```
+
+### **3. TypeScript Type Assertions**
+```typescript
+// ✅ ALLOWED - Type assertions when necessary
+const element = document.getElementById('myElement') as HTMLInputElement;
+```
+
+## Code Quality Guidelines
+
+### **1. Meaningful Naming**
+```typescript
+// ❌ FORBIDDEN - Unclear names requiring comments
+const d = new Date(); // d is date
+const u = users.filter(u => u.a); // u is user, a is active
+
+// ✅ PREFERRED - Clear, descriptive names
+const currentDate = new Date();
+const activeUsers = users.filter(user => user.isActive);
+```
+
+### **2. Small, Focused Functions**
+```typescript
+// ❌ FORBIDDEN - Large functions requiring explanation
+function processUserData(userData) {
+  // Validate user data
+  // Transform user data
+  // Save user data
+  // Send notification
+  // Log activity
+}
+
+// ✅ PREFERRED - Small, focused functions
+function validateUserData(userData) { /* ... */ }
+function transformUserData(userData) { /* ... */ }
+function saveUserData(userData) { /* ... */ }
+function sendNotification(user) { /* ... */ }
+function logUserActivity(user) { /* ... */ }
+```
+
+### **3. Clear Type Definitions**
+```typescript
+// ❌ FORBIDDEN - Unclear types requiring comments
+interface User {
+  n: string; // name
+  e: string; // email
+  a: boolean; // active
+}
+
+// ✅ PREFERRED - Self-documenting types
+interface User {
+  name: string;
+  email: string;
+  isActive: boolean;
+}
+```
+
+## Enforcement Rules
+
+### **1. Code Review Checklist**
+- [ ] No obvious comments explaining what code does
+- [ ] No commented-out code blocks
+- [ ] No TODO/FIXME/HACK comments
+- [ ] No section divider comments
+- [ ] Code is self-documenting with clear names
+- [ ] Functions are small and focused
+- [ ] Types are descriptive and clear
+
+### **2. Refactoring Guidelines**
+When encountering comments:
+1. **Analyze**: Why does this code need a comment?
+2. **Refactor**: Make the code self-documenting
+3. **Remove**: Delete the comment after refactoring
+4. **Verify**: Ensure the refactored code is clear
+
+### **3. Exception Handling**
+If a comment is absolutely necessary:
+1. Use JSDoc format for public APIs
+2. Keep comments minimal and focused
+3. Ensure comments stay up-to-date with code changes
+4. Consider if the code can be made clearer instead
+
+## Benefits of Comment-Free Code
+
+### **1. Maintainability**
+- No risk of outdated comments
+- Code speaks for itself
+- Easier to refactor and modify
+
+### **2. Readability**
+- Focus on code structure and naming
+- Clearer understanding of intent
+- Better code organization
+
+### **3. Performance**
+- No comment parsing overhead
+- Smaller bundle sizes
+- Faster compilation
+
+### **4. Team Productivity**
+- Less time spent writing/maintaining comments
+- More focus on writing quality code
+- Consistent code style across team
+
+## Migration Strategy
+
+### **1. Existing Comments**
+- Gradually remove obvious comments
+- Refactor code to be self-documenting
+- Replace explanatory comments with better code structure
+
+### **2. New Development**
+- Write self-documenting code from the start
+- Use meaningful names and clear structure
+- Focus on code clarity over comments
+
+### **3. Code Review Process**
+- Reject pull requests with unnecessary comments
+- Suggest refactoring instead of commenting
+- Encourage self-documenting code practices
+
+## Tools and Automation
+
+### **1. Linting Rules**
+- Configure ESLint to warn about certain comment patterns
+- Use tools to detect commented-out code
+- Set up pre-commit hooks to check for forbidden comments
+
+### **2. IDE Configuration**
+- Disable comment shortcuts in development
+- Use code formatting tools that remove unnecessary comments
+- Configure auto-formatting to clean up comments
+
+Remember: **Good code doesn't need comments. If you need a comment to explain what your code does, your code isn't clear enough.**

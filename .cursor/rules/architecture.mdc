@@ -1,0 +1,121 @@
+---
+alwaysApply: true
+---
+# Application Architecture Guidelines
+
+This document outlines the simplified architecture principles, emphasizing clean, maintainable, and efficient code patterns.
+
+The application architecture should demonstrate:
+
+### Maintainability
+- **Easy to understand** - New developers can quickly grasp the patterns
+- **Simple to modify** - Changes don't require complex refactoring
+- **Clear separation** - Each layer has a single, clear responsibility
+- **Consistent structure** - Similar patterns across the application
+
+### Performance
+- **Fast execution** - Minimal overhead from abstraction layers
+- **Small bundle size** - No unnecessary dependencies or code
+- **Efficient memory usage** - Minimal object creation and garbage collection
+- **Fast loading** - Optimized initial page load and navigation
+
+### Developer Experience
+- **Type safety** - Compile-time error detection
+- **Consistent patterns** - Same approach throughout the application
+- **Clear error messages** - Helpful debugging information
+- **Easy testing** - Simple to mock and test interactions
+- **Fast development** - Quick feedback and iteration cycles
+
+### Scalability
+- **Easy to extend** - New features can be added without major changes
+- **Flexible** - Can adapt to changing requirements
+- **Reusable** - Components and services can be shared across the app
+- **Modular** - Clear boundaries between different parts of the application
+
+### User Experience
+- **Fast interactions** - Responsive user interface
+- **Reliable** - Consistent behavior and error handling
+- **Accessible** - Works for users with different abilities
+- **Intuitive** - Clear and predictable user interface patterns
+
+This simplified application architecture provides a solid foundation for the Sindibad Flight Tracking Frontend while maintaining the flexibility to grow and adapt as the application evolves. The focus on simplicity, type safety, and clear separation of concerns ensures that the codebase remains maintainable and performant as it scales.# Application Architecture Guidelines
+
+This document outlines the simplified architecture principles for the Sindibad Flight Tracking Frontend, emphasizing clean, maintainable, and efficient code patterns.
+
+## Core Principles
+
+### 1. Simplicity Over Complexity
+- **Avoid over-engineering** - Use the simplest solution that meets requirements
+- **Remove unnecessary abstractions** - Don't create layers that don't add value
+- **Direct implementations** - Prefer direct method calls over complex abstractions
+- **Minimal configuration** - Only include configuration that's actually needed
+- **Progressive enhancement** - Start simple, add complexity only when justified
+
+### 2. Type Safety
+- **Use TypeScript strictly** - Ensure all code interactions are type-safe
+- **Generic types** - Leverage generics for reusable components and functions
+- **Interface definitions** - Define clear interfaces for data structures
+- **Error handling** - Use typed error classes for consistent error management
+- **Compile-time validation** - Catch errors at build time, not runtime
+
+### 3. Separation of Concerns
+- **Single Responsibility** - Each module/component should have one clear purpose
+- **Layer Separation** - Keep presentation, business logic, and data access separate
+- **Dependency Direction** - Dependencies should flow in one direction
+- **Interface Segregation** - Create focused, specific interfaces rather than large ones
+
+## Quality Assurance
+
+### Code Review Checklist
+- [ ] Uses simplified, direct implementations
+- [ ] No unnecessary abstractions or over-engineering
+- [ ] Proper error handling with AppError
+- [ ] Type-safe data handling
+- [ ] Consistent naming conventions
+- [ ] Minimal configuration
+- [ ] Clear separation of concerns
+- [ ] Proper component composition
+- [ ] Efficient state management
+
+### Testing Guidelines
+- [ ] Test services and utilities directly
+- [ ] Mock external dependencies for component tests
+- [ ] Test error handling scenarios
+- [ ] Verify type safety in tests
+- [ ] Test user interactions and flows
+- [ ] Test responsive design and accessibility
+
+## Success Criteria
+
+The application architecture should demonstrate:
+
+### Maintainability
+- **Easy to understand** - New developers can quickly grasp the patterns
+- **Simple to modify** - Changes don't require complex refactoring
+- **Clear separation** - Each layer has a single, clear responsibility
+- **Consistent structure** - Similar patterns across the application
+
+### Performance
+- **Fast execution** - Minimal overhead from abstraction layers
+- **Small bundle size** - No unnecessary dependencies or code
+- **Efficient memory usage** - Minimal object creation and garbage collection
+- **Fast loading** - Optimized initial page load and navigation
+
+### Developer Experience
+- **Type safety** - Compile-time error detection
+- **Consistent patterns** - Same approach throughout the application
+- **Clear error messages** - Helpful debugging information
+- **Easy testing** - Simple to mock and test interactions
+- **Fast development** - Quick feedback and iteration cycles
+
+### Scalability
+- **Easy to extend** - New features can be added without major changes
+- **Flexible** - Can adapt to changing requirements
+- **Reusable** - Components and services can be shared across the app
+- **Modular** - Clear boundaries between different parts of the application
+
+### User Experience
+- **Fast interactions** - Responsive user interface
+- **Reliable** - Consistent behavior and error handling
+- **Accessible** - Works for users with different abilities
+- **Intuitive** - Clear and predictable user interface patterns

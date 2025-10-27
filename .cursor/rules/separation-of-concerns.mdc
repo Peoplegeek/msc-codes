@@ -1,0 +1,300 @@
+---
+alwaysApply: false
+---
+# Separation of Concerns
+
+## Core Principles
+
+### Single Responsibility Principle
+- Each module, component, or function should have one clear responsibility
+- Avoid mixing business logic with presentation logic
+- Separate data fetching from data transformation
+- Keep UI components focused on presentation only
+
+### Dependency Inversion
+- High-level modules should not depend on low-level modules
+- Both should depend on abstractions (interfaces)
+- Use dependency injection for better testability and flexibility
+
+### Interface Segregation
+- Create focused, specific interfaces rather than large, general ones
+- Clients should not depend on interfaces they don't use
+- Break down large interfaces into smaller, cohesive ones
+
+## Server-Side and Business Logic Architecture
+
+### Domain Layer
+**Purpose**: Core business entities and rules that define the application's domain
+
+**Structure Example**:
+```
+types/
+├── flight.types.ts          # Flight-related type definitions
+├── booking.types.ts         # Booking-related type definitions
+├── user.types.ts           # User-related type definitions
+└── api.types.ts            # API response/request types
+
+interfaces/
+├── flight.interface.ts     # Flight domain interfaces
+├── booking.interface.ts    # Booking domain interfaces
+└── repository.interface.ts # Repository pattern interfaces
+
+entities/
+├── flight.entity.ts        # Flight business logic
+├── booking.entity.ts       # Booking business logic
+└── user.entity.ts         # User business logic
+```
+
+### Repository Layer
+**Purpose**: Data access abstraction that handles CRUD operations for domain entities
+
+**Structure Example**:
+```
+repositories/
+├── flight.repository.ts     # Flight data access
+├── booking.repository.ts    # Booking data access
+├── user.repository.ts      # User data access
+└── base.repository.ts      # Common repository functionality
+```
+
+### Service Layer
+**Purpose**: Business logic orchestration that combines multiple repositories to implement use cases
+
+**Structure Example**:
+```
+services/
+├── flight.service.ts        # Flight business logic
+├── booking.service.ts       # Booking business logic
+├── search.service.ts        # Search functionality
+├── notification.service.ts  # Notification logic
+└── base.service.ts         # Common service functionality
+```
+
+## Client-Side and UI Architecture
+
+### Page Layer
+**Purpose**: Top-level page components that define the main layout and structure
+
+**Structure Example**:
+```
+pages/
+├── index.vue               # Home page
+├── flights/
+│   ├── index.vue          # Flight search page
+│   ├── [id].vue           # Flight details page
+│   └── search.vue         # Search results page
+├── booking/
+│   ├── index.vue          # Booking form page
+│   └── confirmation.vue   # Booking confirmation page
+└── profile/
+    └── index.vue          # User profile page
+```
+
+### Middleware Layer
+**Purpose**: Route-level logic for authentication, data fetching, and navigation
+
+**Structure Example**:
+```
+middleware/
+├── auth.ts                 # Authentication middleware
+├── guest.ts               # Guest-only routes
+├── admin.ts               # Admin-only routes
+└── flight-data.ts         # Flight data preloading
+```
+
+### Data Provider Layer (Composables)
+**Purpose**: Custom hooks that manage data flow and transform server-side features into UI-friendly props
+
+**Structure Example**:
+```
+composables/
+├── use-flight-data.ts      # Flight data management
+├── use-booking-form.ts     # Booking form logic
+├── use-user-auth.ts        # Authentication logic
+├── use-flight-search.ts    # Search functionality
+├── use-notifications.ts    # Notification management
+└── use-api-client.ts       # API client configuration
+```
+
+### Component Layer
+**Purpose**: Pure presentation components with no business logic
+
+**Structure Example**:
+```
+components/
+├── atoms/                  # Basic UI elements
+│   ├── Button.vue
+│   ├── Input.vue
+│   ├── Icon.vue
+│   └── Badge.vue
+├── molecules/              # Simple component combinations
+│   ├── SearchForm.vue
+│   ├── FlightCard.vue
+│   ├── UserCard.vue
+│   └── NotificationToast.vue
+├── organisms/              # Complex UI sections
+│   ├── FlightList.vue
+│   ├── BookingForm.vue
+│   ├── NavigationHeader.vue
+│   └── SearchResults.vue
+└── templates/              # Page layouts
+    ├── MainLayout.vue
+    ├── AuthLayout.vue
+    └── DashboardLayout.vue
+```
+
+### Style Layer
+**Purpose**: Tokenized design system with responsive utilities
+
+**Structure Example**:
+```
+assets/
+├── styles/
+│   ├── tokens/
+│   │   ├── colors.css      # Color tokens
+│   │   ├── typography.css  # Typography tokens
+│   │   ├── spacing.css     # Spacing tokens
+│   │   └── shadows.css     # Shadow tokens
+│   ├── base/
+│   │   ├── reset.css       # CSS reset
+│   │   ├── typography.css  # Base typography
+│   │   └── utilities.css   # Utility classes
+│   ├── components/
+│   │   ├── button.css      # Button styles
+│   │   ├── form.css        # Form styles
+│   │   └── card.css        # Card styles
+│   └── layouts/
+│       ├── grid.css        # Grid layouts
+│       └── flexbox.css     # Flexbox utilities
+```
+
+## Shared Logic and Components
+
+### Cross-Domain Utilities
+**Purpose**: Reusable functionality that works across different domains
+
+**Structure Example**:
+```
+utils/
+├── validation.ts           # Form validation utilities
+├── formatting.ts          # Data formatting utilities
+├── date.ts               # Date manipulation utilities
+├── currency.ts           # Currency formatting utilities
+├── api.ts                # API utility functions
+└── constants.ts          # Application constants
+```
+
+### Base Components
+**Purpose**: Fundamental UI components that can be used across the application
+
+**Examples**:
+```vue
+<!-- components/atoms/Button.vue -->
+<template>
+  <button
+    :class="buttonClasses"
+    :disabled="disabled || loading"
+    @click="handleClick"
+  >
+    <Icon v-if="loading" name="spinner" class="animate-spin mr-2" />
+    <Icon v-if="icon && !loading" :name="icon" class="mr-2" />
+    <slot />
+  </button>
+</template>
+
+<script setup lang="ts">
+interface ButtonProps {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost'
+  size?: 'sm' | 'md' | 'lg'
+  disabled?: boolean
+  loading?: boolean
+  icon?: string
+}
+
+const props = withDefaults(defineProps<ButtonProps>(), {
+  variant: 'primary',
+  size: 'md',
+  disabled: false,
+  loading: false
+})
+
+const emit = defineEmits<{
+  click: [event: MouseEvent]
+}>()
+
+const buttonClasses = computed(() => [
+  'button',
+  `button--${props.variant}`,
+  `button--${props.size}`,
+  {
+    'button--loading': props.loading,
+    'button--disabled': props.disabled
+  }
+])
+
+const handleClick = (event: MouseEvent) => {
+  if (!props.disabled && !props.loading) {
+    emit('click', event)
+  }
+}
+</script>
+```
+
+## Implementation Guidelines
+
+### File Organization Rules
+1. **Every element in a page should be a component** - avoid using basic HTML tags in high-level structures
+2. **UI components should be reusable** - follow atomic design principles
+3. **Each component and feature should be in a separate file** - maintain single responsibility
+4. **Follow horizontal architecture** - organize by responsibilities, not by technical layers
+
+### Development Workflow
+1. **Start with domain types and interfaces** - define the data structures first
+2. **Implement repositories** - create data access layer
+3. **Build services** - implement business logic
+4. **Create composables** - build data providers for UI
+5. **Develop components** - build presentation layer
+6. **Style with design tokens** - use consistent design system
+7. **Avoid Over-Engineering** - don't add complexity unless needed
+
+### Quality Assurance
+- **TypeScript strict mode** - ensure type safety across all layers
+- **Interface segregation** - create focused, specific interfaces
+- **Dependency injection** - use interfaces for better testability
+- **Error boundaries** - implement proper error handling at each layer
+- **Performance monitoring** - track Web Vitals and user experience metrics
+
+### Testing Strategy
+- **Unit tests** for services and utilities
+- **Integration tests** for repositories and API interactions
+- **Component tests** for UI components
+- **E2E tests** for critical user flows
+- **Visual regression tests** for design consistency
+
+## Success Criteria
+
+### Maintainability
+- Clear separation between business logic and presentation
+- Consistent patterns across all layers
+- Easy to modify and extend functionality
+- Well-documented interfaces and contracts
+
+### Scalability
+- Horizontal architecture that grows with the application
+- Reusable components and utilities
+- Efficient state management
+- Performance optimizations at each layer
+
+### Testability
+- Dependency injection for easy mocking
+- Pure functions where possible
+- Clear interfaces for testing
+- Comprehensive test coverage
+
+### Developer Experience
+- Clear file organization and naming conventions
+- Consistent patterns and practices
+- Good documentation and examples (only when required)
+- Efficient development workflow
+
+This separation of concerns architecture ensures that the Sindibad Flight Tracking Frontend remains maintainable, scalable, and flexible as it grows and evolves.

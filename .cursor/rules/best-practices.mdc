@@ -1,0 +1,286 @@
+---
+alwaysApply: false
+---
+# Vue.js and Nuxt.js Best Practices
+
+## Vue.js Core Best Practices
+
+### Composition API Guidelines
+- **Always use Composition API** for new components and composables
+- **Prefer `<script setup>`** syntax for cleaner, more concise code
+- **Use reactive references** (`ref`, `reactive`) appropriately based on data type
+- **Implement proper TypeScript typing** for all reactive variables and functions
+- **Extract complex logic** into composables for reusability
+
+### Component Design Principles
+- **Single Responsibility**: Each component should have one clear purpose
+- **Props Validation**: Always validate props with TypeScript interfaces
+- **Event Naming**: Use kebab-case for custom events with descriptive names
+- **Slot Usage**: Implement slots for flexible content composition
+- **Error Boundaries**: Implement proper error handling and fallback UI
+
+### State Management
+- **Use Pinia stores** for global state management
+- **Keep local state local** - only use stores for truly global data
+- **Implement proper store structure** with actions, getters, and state
+- **Use composables** for shared reactive logic
+
+## Nuxt.js Specific Best Practices
+
+### File Structure and Conventions
+- **Follow Nuxt directory structure** (`pages/`, `components/`, `composables/`, etc.)
+- **Use auto-imports** for components, composables, and utilities
+- **Implement proper middleware** for authentication and route protection
+- **Use plugins** for global functionality and third-party integrations
+
+### Server-Side Rendering (SSR)
+- **Leverage SSR** for better SEO and initial page load performance
+- **Use `useFetch` and `useLazyFetch`** for data fetching with SSR support
+- **Implement proper hydration** to avoid mismatches between server and client
+- **Use `process.client` and `process.server`** guards when necessary
+
+### Performance Optimization
+- **Implement lazy loading** for components and routes
+- **Use `v-memo`** for expensive list rendering
+- **Optimize images** with Nuxt Image component
+- **Implement proper caching** strategies
+- **Use `keepalive`** for expensive components when appropriate
+
+## Accessibility and User Experience
+
+### Accessibility Guidelines
+- **Use semantic HTML** elements and proper ARIA attributes
+- **Implement keyboard navigation** for all interactive elements
+- **Provide proper focus management** and visual indicators
+- **Ensure color contrast** meets WCAG guidelines
+- **Add screen reader support** with proper labels and descriptions
+
+### User Experience Best Practices
+- **Implement loading states** for all async operations
+- **Provide meaningful error messages** with recovery options
+- **Use optimistic updates** where appropriate
+- **Implement proper form validation** with real-time feedback
+- **Ensure responsive design** across all device sizes
+
+## Testing Best Practices
+
+### Component Testing
+- **Write unit tests** for all components and composables
+- **Test user interactions** and event handling
+- **Mock external dependencies** properly
+- **Test accessibility** features and keyboard navigation
+- **Implement visual regression testing** for UI components
+
+## Development Standards
+
+### Code Quality
+- **Use TypeScript** for all new code with strict type checking
+- **Implement proper error handling** with try-catch blocks and error boundaries
+- **Write self-documenting code** with clear naming and structure
+- **Follow consistent formatting** with Prettier and ESLint
+- **Implement proper logging** for debugging and monitoring
+- **Use meaningful commit messages** following conventional commit format
+- **Implement code reviews** for all changes
+- **Maintain consistent code style** across the entire codebase
+
+### Before Writing Code
+- **Plan component architecture** and data flow
+- **Define TypeScript interfaces** for all data structures
+- **Consider reusability** and component composition
+- **Plan for accessibility** from the beginning
+- **Consider performance implications** of design decisions
+- **Review existing patterns** and follow established conventions
+- **Plan for testing** and error scenarios
+- **Consider internationalization** requirements
+
+### During Development
+- **Write tests** alongside implementation
+- **Validate props and inputs** thoroughly
+- **Implement proper loading and error states**
+- **Test across different devices and browsers**
+- **Optimize for performance** and bundle size
+- **Use proper debugging tools** and techniques
+- **Implement proper error boundaries** and fallback UI
+- **Follow security best practices** for data handling
+
+### Code Review Guidelines
+- **Review for functionality** and business logic correctness
+- **Check for security vulnerabilities** and data handling
+- **Verify accessibility compliance** and keyboard navigation
+- **Test responsive design** across different screen sizes
+- **Validate performance impact** and bundle size changes
+- **Ensure consistent code style** and naming conventions
+- **Verify test coverage** and quality
+- **Check for proper error handling** and edge cases
+
+## Security Best Practices
+
+### Data Protection
+- **Sanitize user inputs** to prevent XSS attacks
+- **Validate all form data** on both client and server side
+- **Use HTTPS** for all API communications
+- **Implement proper authentication** and authorization
+- **Protect sensitive data** with proper encryption
+- **Use environment variables** for sensitive configuration
+
+### API Security
+- **Implement rate limiting** to prevent abuse
+- **Use proper CORS** configuration
+- **Validate API responses** and handle errors gracefully
+- **Implement request/response logging** for monitoring
+- **Use secure headers** and CSP policies
+- **Implement proper session management**
+
+## Performance Optimization
+
+### Bundle Optimization
+- **Implement code splitting** for better loading performance
+- **Use dynamic imports** for non-critical components
+- **Optimize images** with proper formats and lazy loading
+- **Minimize bundle size** by removing unused code
+- **Use tree shaking** to eliminate dead code
+- **Implement proper caching** strategies
+
+### Runtime Performance
+- **Use virtual scrolling** for large lists
+- **Implement proper memoization** for expensive computations
+- **Optimize re-renders** with proper dependency arrays
+- **Use Web Workers** for heavy computations
+- **Implement proper loading states** and skeleton screens
+- **Optimize animations** with CSS transforms
+
+## Error Handling and Monitoring
+
+### Error Boundaries
+- **Implement error boundaries** at component and page levels
+- **Provide meaningful error messages** to users
+- **Log errors** for debugging and monitoring
+- **Implement fallback UI** for error states
+- **Handle network errors** gracefully
+- **Implement retry mechanisms** for failed operations
+
+### Monitoring and Analytics
+- **Implement error tracking** with services like Sentry
+- **Monitor performance metrics** with tools like Web Vitals
+- **Track user interactions** for UX improvements
+- **Monitor API performance** and error rates
+- **Implement health checks** for critical functionality
+- **Set up alerts** for critical errors and performance issues
+
+## Internationalization (i18n)
+
+### Implementation Guidelines
+- **Use Vue I18n** for internationalization
+- **Extract all user-facing text** into translation files
+- **Support RTL languages** with proper CSS
+- **Format dates and numbers** according to locale
+- **Handle pluralization** correctly
+- **Test with different languages** and character sets
+
+## Documentation Standards
+
+### Code Documentation
+- **Write JSDoc comments** for complex functions and classes
+- **Document component props** and events
+- **Provide usage examples** for reusable components
+- **Maintain README files** for each major feature
+- **Document API interfaces** and data structures
+- **Keep documentation up to date** with code changes
+
+## Success Criteria
+
+Code should demonstrate:
+
+### Maintainability
+- **Clear separation of concerns** between components, composables, and services
+- **Consistent naming conventions** following project standards
+- **Well-documented code** with JSDoc comments where necessary
+- **Modular architecture** that allows easy extension and modification
+
+### Readability
+- **Self-documenting code** through clear naming and structure
+- **Consistent code style** across the entire codebase
+- **Logical component hierarchy** and data flow
+- **Clear prop interfaces** and event definitions
+
+### Scalability
+- **Composable architecture** that can grow with business needs
+- **Efficient state management** that doesn't degrade with scale
+- **Performance optimizations** that maintain speed as features grow
+- **Flexible component design** that supports future requirements
+
+### Reliability
+- **Comprehensive error handling** with graceful fallbacks
+- **Proper input validation** and sanitization
+- **Consistent behavior** across different environments
+- **Robust testing coverage** for critical functionality
+
+### User Experience
+- **Responsive design** that works on all devices
+- **Accessible interface** that meets WCAG guidelines
+- **Fast loading times** with proper optimization
+- **Intuitive interactions** with clear feedback
+
+### Team Productivity
+- **Easy onboarding** for new developers
+- **Clear documentation** and examples
+- **Consistent patterns** that reduce decision fatigue
+- **Efficient development workflow** with proper tooling
+
+## Development Workflow
+
+### Git Workflow
+- **Use feature branches** for all new development
+- **Follow conventional commit messages** for better changelog generation
+- **Create pull requests** for all changes
+- **Require code reviews** before merging
+- **Use semantic versioning** for releases
+- **Maintain clean commit history** with proper rebasing
+
+### Continuous Integration
+- **Run automated tests** on every commit
+- **Check code quality** with linting and formatting
+- **Build and deploy** automatically on successful tests
+- **Monitor performance** and bundle size changes
+- **Generate documentation** automatically
+- **Notify team** of build failures and issues
+
+### Development Environment
+- **Use consistent Node.js version** across the team
+- **Configure VS Code settings** for consistent development experience
+- **Set up pre-commit hooks** for code quality
+- **Use Docker** for consistent development environment
+- **Configure debugging** tools and breakpoints
+- **Set up hot reloading** for efficient development
+
+## Quality Assurance Checklist
+
+### Before Committing
+- [ ] Code follows TypeScript strict mode
+- [ ] All tests pass locally
+- [ ] Code is properly formatted with Prettier
+- [ ] No ESLint errors or warnings
+- [ ] Components are properly documented
+- [ ] Accessibility requirements are met
+- [ ] Performance implications are considered
+- [ ] Security best practices are followed
+
+### Before Creating Pull Request
+- [ ] Feature is complete and tested
+- [ ] All edge cases are handled
+- [ ] Error states are properly implemented
+- [ ] Loading states are implemented
+- [ ] Responsive design is verified
+- [ ] Cross-browser compatibility is tested
+- [ ] Performance is optimized
+- [ ] Documentation is updated
+
+### Before Merging
+- [ ] Code review is completed
+- [ ] All CI checks pass
+- [ ] No merge conflicts exist
+- [ ] Feature is tested in staging environment
+- [ ] Database migrations are included (if applicable)
+- [ ] Environment variables are documented
+- [ ] Breaking changes are documented
+- [ ] Release notes are prepared
