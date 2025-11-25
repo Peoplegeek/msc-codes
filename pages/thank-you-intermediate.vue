@@ -3,61 +3,61 @@
     <div class="thankyou-card">
       <div class="success-icon">✓</div>
       
-      <h1 class="title">Situation 1 Complete!</h1>
+      <h1 class="title">{{ t('thankYou.title') }}</h1>
       
       <p class="message">
-        Thank you for completing the first booking task.
+        {{ t('thankYou.message') }}
       </p>
 
       <div class="situation-summary">
-        <h2>Situation 1 Summary</h2>
+        <h2>{{ t('thankYou.summaryTitle') }}</h2>
         <div class="summary-items">
           <div class="summary-item">
-            <span class="label">Information Level:</span>
+            <span class="label">{{ t('thankYou.infoLevel') }}</span>
             <span class="value">{{ situation1InfoLevel }}</span>
           </div>
           <div class="summary-item">
-            <span class="label">Duration:</span>
+            <span class="label">{{ t('thankYou.duration') }}</span>
             <span class="value">{{ formatDuration(situation1Duration) }}</span>
           </div>
           <div class="summary-item">
-            <span class="label">Decision Process:</span>
+            <span class="label">{{ t('thankYou.decisionProcess') }}</span>
             <span class="value">{{ decisionProcessLabel }}</span>
           </div>
         </div>
       </div>
 
       <div class="selection-summary">
-        <h2>Your Selection</h2>
+        <h2>{{ t('thankYou.selectionTitle') }}</h2>
         <div v-if="isCombined && selectedPackage" class="package-summary">
           <div class="summary-section">
-            <h3>✈️ Flight</h3>
+            <h3>✈️ {{ t('thankYou.flightTitle') }}</h3>
             <p>{{ selectedPackage.flight.airline }} {{ selectedPackage.flight.flightNumber }}</p>
             <p>{{ selectedPackage.flight.departure.city }} → {{ selectedPackage.flight.arrival.city }}</p>
           </div>
           <div class="summary-section">
-            <h3>🏨 Hotel</h3>
+            <h3>🏨 {{ t('thankYou.hotelTitle') }}</h3>
             <p>{{ selectedPackage.hotel.name }}</p>
             <p>{{ selectedPackage.hotel.location.city }}</p>
           </div>
           <div class="total-price">
-            Total: ${{ selectedPackage.finalPrice }}
+            {{ t('common.total') }}: ${{ selectedPackage.finalPrice }}
           </div>
         </div>
 
         <div v-else-if="selectedFlight && selectedHotel" class="sequential-summary">
           <div class="summary-section">
-            <h3>✈️ Flight</h3>
+            <h3>✈️ {{ t('thankYou.flightTitle') }}</h3>
             <p>{{ selectedFlight.airline }} {{ selectedFlight.flightNumber }}</p>
             <p>{{ selectedFlight.departure.city }} → {{ selectedFlight.arrival.city }}</p>
           </div>
           <div class="summary-section">
-            <h3>🏨 Hotel</h3>
+            <h3>🏨 {{ t('thankYou.hotelTitle') }}</h3>
             <p>{{ selectedHotel.name }}</p>
             <p>{{ selectedHotel.location.city }}</p>
           </div>
           <div class="total-price">
-            Total: ${{ selectedFlight.price + selectedHotel.price }}
+            {{ t('common.total') }}: ${{ selectedFlight.price + selectedHotel.price }}
           </div>
         </div>
       </div>
@@ -65,11 +65,9 @@
       <div class="conductor-notice">
         <div class="notice-icon">⚠️</div>
         <div class="notice-content">
-          <h3>Please Notify the Experiment Conductor</h3>
+          <h3>{{ t('thankYou.conductorTitle') }}</h3>
           <p>
-            Before proceeding to Situation 2, please inform the researcher 
-            that you have completed Situation 1. They may need to check the 
-            eye-tracking data or make adjustments.
+            {{ t('thankYou.conductorMessage') }}
           </p>
         </div>
       </div>
@@ -78,11 +76,11 @@
         <div class="progress-bar">
           <div class="progress-fill" style="width: 50%"></div>
         </div>
-        <p class="progress-text">Halfway there! One more situation to go.</p>
+        <p class="progress-text">{{ t('thankYou.progressText') }}</p>
       </div>
 
       <button class="continue-button" @click="continueToSituation2">
-        Continue to Situation 2
+        {{ t('thankYou.continueButton') }}
       </button>
     </div>
   </div>
@@ -93,6 +91,7 @@ const router = useRouter()
 const { session, getSituationDuration } = useExperimentSession()
 const { condition, isCombined, moveToNextSituation } = useExperimentCondition()
 const { getPackageById, getFlightById, getHotelById } = useTravelPackages()
+const { t } = useI18n()
 
 if (!session.value || !session.value.situation1) {
   router.push('/')
@@ -101,11 +100,11 @@ if (!session.value || !session.value.situation1) {
 const situation1Duration = getSituationDuration(1)
 
 const situation1InfoLevel = computed(() => {
-  return session.value?.situation1?.infoLevel === 'high' ? 'High Information' : 'Low Information'
+  return session.value?.situation1?.infoLevel === 'high' ? t('thankYou.highInfo') : t('thankYou.lowInfo')
 })
 
 const decisionProcessLabel = computed(() => {
-  return isCombined.value ? 'Combined (Single Page)' : 'Sequential (Two Steps)'
+  return isCombined.value ? t('thankYou.combined') : t('thankYou.sequential')
 })
 
 const selectedPackage = computed(() => {
@@ -135,7 +134,7 @@ const selectedHotel = computed(() => {
 const formatDuration = (seconds: number): string => {
   const mins = Math.floor(seconds / 60)
   const secs = seconds % 60
-  return `${mins}m ${secs}s`
+  return condition.value?.culture === 'iranian' ? `${mins}د ${secs}ث` : `${mins}m ${secs}s`
 }
 
 const continueToSituation2 = () => {

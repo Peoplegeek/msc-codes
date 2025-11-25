@@ -2,9 +2,9 @@
   <div class="booking-container">
     <div class="booking-header">
       <div class="situation-indicator">
-        Situation {{ currentSituation }} of 2
+        {{ t('common.situation') }} {{ currentSituation }} {{ t('common.of') }} ۲
       </div>
-      <h1>Book Your Travel Package</h1>
+      <h1>{{ t('booking.title') }}</h1>
       <p class="route-info">{{ routeDescription }}</p>
       <p class="info-level-badge" :class="infoLevelClass">
         {{ infoLevelLabel }}
@@ -20,8 +20,9 @@
 
 <script setup lang="ts">
 const router = useRouter()
-const { condition, isCombined, getCurrentInfoLevel, isSituation1 } = useExperimentCondition()
+const { condition, isCombined, getCurrentInfoLevel } = useExperimentCondition()
 const { session } = useExperimentSession()
+const { t } = useI18n()
 
 if (!condition.value || !session.value) {
   router.push('/')
@@ -30,13 +31,14 @@ if (!condition.value || !session.value) {
 const currentSituation = computed(() => condition.value?.currentSituation || 1)
 
 const routeDescription = computed(() => {
-  const city = condition.value?.culture === 'iranian' ? 'Tehran' : 'Baghdad'
-  return `${city} → Istanbul (3 nights)`
+  const city = condition.value?.culture === 'iranian' ? t('cities.tehran') : t('cities.baghdad')
+  const istanbul = t('cities.istanbul')
+  return `${city} → ${istanbul} (۳ ${t('booking.nights')})`
 })
 
 const infoLevelLabel = computed(() => {
   const level = getCurrentInfoLevel()
-  return level === 'high' ? 'Detailed Information' : 'Essential Information'
+  return level === 'high' ? t('booking.detailedInfo') : t('booking.essentialInfo')
 })
 
 const infoLevelClass = computed(() => {

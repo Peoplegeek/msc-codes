@@ -1,8 +1,9 @@
 <template>
-  <div class="sequential-booking">
-    <div v-if="currentStep === 'flight'" class="step-container">
+  <ClientOnly>
+    <div class="sequential-booking">
+      <div v-if="currentStep === 'flight'" class="step-container">
       <div class="info-banner">
-        <p>Step 1 of 2: Select Your Flight</p>
+        <p>{{ t('booking.selectFlight') }} (۱ {{ t('common.of') }} ۲)</p>
       </div>
 
       <div class="items-grid">
@@ -18,16 +19,16 @@
 
       <div v-if="selectedFlight" class="action-bar">
         <button class="next-button" @click="goToHotelSelection">
-          Continue to Hotel Selection
+          {{ t('booking.selectHotel') }}
         </button>
       </div>
     </div>
 
     <div v-else class="step-container">
       <div class="info-banner">
-        <p>Step 2 of 2: Select Your Hotel</p>
+        <p>{{ t('booking.selectHotel') }} (۲ {{ t('common.of') }} ۲)</p>
         <p class="selected-flight-info">
-          Selected Flight: {{ selectedFlight?.airline }} {{ selectedFlight?.flightNumber }}
+          {{ t('booking.selectFlight') }}: {{ selectedFlight?.airline }} {{ selectedFlight?.flightNumber }}
         </p>
       </div>
 
@@ -44,18 +45,19 @@
 
       <div class="action-bar">
         <button class="back-button" @click="goBackToFlights">
-          Back to Flights
+          {{ t('common.back') }}
         </button>
         <button 
           v-if="selectedHotel"
           class="confirm-button" 
           @click="confirmSelection"
         >
-          Confirm Booking
+          {{ t('booking.confirmBooking') }}
         </button>
+        </div>
       </div>
     </div>
-  </div>
+  </ClientOnly>
 </template>
 
 <script setup lang="ts">
@@ -70,6 +72,7 @@ const {
   endSituation
 } = useExperimentSession()
 const { getFlights, getHotels } = useTravelPackages()
+const { t } = useI18n()
 
 const infoLevel = computed(() => isHighInfo.value ? 'high' : 'low')
 const flights = computed(() => 

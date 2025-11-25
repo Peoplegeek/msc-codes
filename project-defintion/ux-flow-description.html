@@ -1,0 +1,1034 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>User Experience Flow - Comprehensive Description</title><style>
+/* cspell:disable-file */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 1000px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.6;
+	white-space: pre-wrap;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0.5em;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+	color: rgb(55, 53, 47);
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+	color: rgb(55, 53, 47);
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+	color: rgb(55, 53, 47);
+}
+
+h4 {
+	font-size: 1.1rem;
+	margin-top: 1rem;
+	color: rgb(55, 53, 47);
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+ul, ol {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+li {
+	margin-bottom: 0.3em;
+}
+
+.step-box {
+	border: 2px solid #ddd;
+	border-radius: 8px;
+	padding: 1.5em;
+	margin: 1.5em 0;
+	background-color: #f9f9f9;
+}
+
+.start-step {
+	background-color: #263238;
+	color: white;
+	border-color: #000;
+	text-align: center;
+}
+
+.input-step {
+	background-color: #e8d5f7;
+	border-color: #9b59b6;
+}
+
+.decision-step {
+	background-color: #fff3e0;
+	border-color: #ff9800;
+}
+
+.process-step {
+	background-color: #e3f2fd;
+	border-color: #2196f3;
+}
+
+.output-step {
+	background-color: #f3e5f5;
+	border-color: #9c27b0;
+}
+
+.end-step {
+	background-color: #263238;
+	color: white;
+	border-color: #000;
+	text-align: center;
+}
+
+.flow-arrow {
+	font-size: 2em;
+	text-align: center;
+	color: #666;
+	margin: 0.5em 0;
+}
+
+.flow-branch {
+	text-align: center;
+	color: #ff9800;
+	font-size: 1.2em;
+	font-weight: 600;
+	margin: 1em 0;
+}
+
+.path-label {
+	font-weight: 600;
+	color: #2196f3;
+	font-size: 1.1em;
+	margin: 1em 0 0.5em 0;
+	padding: 0.5em;
+	background-color: #e3f2fd;
+	border-radius: 4px;
+}
+
+.note {
+	background-color: #fff9c4;
+	border-left: 4px solid #fbc02d;
+	padding: 1em;
+	margin: 1em 0;
+	font-style: italic;
+}
+
+.info-box {
+	background-color: #e1f5fe;
+	border-left: 4px solid #03a9f4;
+	padding: 1em;
+	margin: 1em 0;
+}
+
+.sans { 
+	font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; 
+}
+	
+</style></head><body><article class="page sans"><header><h1 class="page-title">User Experience Flow: Comprehensive Description</h1>
+<p><em>Participant Journey Through the Online Travel Package Booking Experiment</em></p>
+</header><div class="page-body">
+
+<h2>Overview</h2>
+
+<p>This document provides a detailed description of the user experience flow diagram for the experimental study. The flow represents the complete journey that participants undertake from the beginning to the end of their interaction with the online travel booking platform. The design incorporates both one-stage and two-stage decision-making processes, with conditional branching based on participant choices.</p>
+
+<div class="info-box">
+<strong>Key Principle:</strong> The UX flow is designed to simulate realistic online travel booking scenarios while maintaining experimental control and enabling comprehensive data collection. The flow accommodates different experimental conditions while providing a consistent baseline experience for comparison.
+</div>
+
+<hr style="margin: 2em 0;">
+
+<!-- START -->
+<div class="step-box start-step">
+<h2>START</h2>
+<p><strong>Experiment Initiation</strong></p>
+<p>Participant begins the experimental session after calibration and instructions.</p>
+</div>
+
+<div class="flow-arrow">↓</div>
+
+<!-- STEP 1: USER INPUT -->
+<div class="step-box input-step">
+<h2>Step 1: User Input - Travel Planning</h2>
+
+<h3>Scenario Presentation</h3>
+<p>Participants are presented with a realistic travel planning scenario:</p>
+<blockquote>
+"You are planning a vacation trip and need to book both flight and accommodation. Please use the following platform to select the best travel package that meets your needs and preferences."
+</blockquote>
+
+<h3>User Information Collection</h3>
+<p>Participants provide their travel preferences and requirements:</p>
+
+<h4>Required Inputs:</h4>
+<ul>
+<li><strong>Destination Selection:</strong>
+<ul>
+<li>Choice of travel destination from available options</li>
+<li>Popular destinations relevant to Iranian/Iraqi travelers</li>
+<li>Examples: Istanbul (Turkey), Dubai (UAE), Tbilisi (Georgia)</li>
+</ul>
+</li>
+
+<li><strong>Travel Dates:</strong>
+<ul>
+<li>Departure date (calendar selection)</li>
+<li>Return date (calendar selection)</li>
+<li>Trip duration automatically calculated</li>
+<li>Date flexibility indicators</li>
+</ul>
+</li>
+
+<li><strong>Traveler Details:</strong>
+<ul>
+<li>Number of adult passengers</li>
+<li>Number of children (if applicable)</li>
+<li>Age categories for accurate pricing</li>
+</ul>
+</li>
+
+<li><strong>Preferences (Optional):</strong>
+<ul>
+<li>Cabin class preference (Economy, Business)</li>
+<li>Hotel star rating preference</li>
+<li>Specific amenities desired</li>
+<li>Budget range indication</li>
+</ul>
+</li>
+</ul>
+
+<h3>Interface Elements</h3>
+<ul>
+<li>Intuitive date picker with calendar view</li>
+<li>Dropdown menus for destination and passenger counts</li>
+<li>Slider controls for budget range</li>
+<li>Clear labels in participant's native language (Persian/Arabic)</li>
+<li>Visual icons to support text labels</li>
+<li>Real-time validation of inputs</li>
+</ul>
+
+<div class="note">
+<strong>Data Collection:</strong> Eye-tracking begins at this stage, recording attention to different input fields and time spent on each element.
+</div>
+</div>
+
+<div class="flow-arrow">↓</div>
+
+<!-- STEP 2: DECISION POINT -->
+<div class="step-box decision-step">
+<h2>Step 2: Recommendation Decision Point</h2>
+
+<h3>System Recommendation Presentation</h3>
+<p>Based on the user's inputs, the system generates and presents recommendations:</p>
+
+<ul>
+<li><strong>Recommendation Type:</strong> Algorithm-generated travel packages</li>
+<li><strong>Presentation Format:</strong> 
+<ul>
+<li>Highlighted "Top Picks" or "Recommended for You" section</li>
+<li>Brief explanation of why these packages are recommended</li>
+<li>Visual prominence (badges, colors, placement)</li>
+</ul>
+</li>
+<li><strong>Recommendation Criteria:</strong>
+<ul>
+<li>Best value for money</li>
+<li>Most popular with similar users</li>
+<li>Best match to stated preferences</li>
+<li>Balanced combination of flight and hotel quality</li>
+</ul>
+</li>
+</ul>
+
+<h3>Critical Decision Question</h3>
+<div style="background-color: #ff9800; color: white; padding: 1.5em; border-radius: 8px; margin: 1em 0; text-align: center;">
+<h4 style="color: white; margin: 0 0 0.5em 0;">Decision Point:</h4>
+<p style="font-size: 1.2em; margin: 0;"><strong>"Do you want to accept the team's recommendation?"</strong></p>
+</div>
+
+<p><strong>Response Options:</strong></p>
+<ul>
+<li><strong>YES:</strong> Accept the recommended package and proceed directly</li>
+<li><strong>NO:</strong> Decline and explore all available options independently</li>
+</ul>
+
+<div class="info-box">
+<strong>Experimental Significance:</strong> This decision point reveals important insights about:
+<ul>
+<li>Trust in algorithmic recommendations</li>
+<li>Need for autonomy in decision-making</li>
+<li>Cultural differences in accepting system suggestions</li>
+<li>Influence of recommendation framing on choices</li>
+</ul>
+</div>
+</div>
+
+<div class="flow-branch">
+┌─────────── Decision Branch ───────────┐
+│                                       │
+↓                                       ↓
+YES (Accept)                          NO (Decline)
+</div>
+
+<!-- PATH A: YES -->
+<div class="path-label">PATH A: Accepting Recommendation (YES)</div>
+
+<div class="step-box process-step">
+<h3>Step 3A: View Combined Package (One-Stage)</h3>
+
+<h4>Presentation of Recommended Package</h4>
+<p>Participants who accept the recommendation are shown a detailed view of the suggested travel package:</p>
+
+<h4>Package Components Displayed:</h4>
+<ul>
+<li><strong>Flight Details:</strong>
+<ul>
+<li>Airline name and logo</li>
+<li>Departure and arrival times</li>
+<li>Flight duration and layover information</li>
+<li>Aircraft type and seat configuration</li>
+<li>Baggage allowance</li>
+<li>In-flight services</li>
+</ul>
+</li>
+
+<li><strong>Hotel Details:</strong>
+<ul>
+<li>Hotel name and star rating</li>
+<li>Location and distance to key attractions</li>
+<li>Room type and occupancy</li>
+<li>Included amenities (WiFi, breakfast, pool, etc.)</li>
+<li>Hotel images (varies by information condition)</li>
+<li>Guest ratings and reviews (if in high-info condition)</li>
+</ul>
+</li>
+
+<li><strong>Combined Package Information:</strong>
+<ul>
+<li>Total package price breakdown</li>
+<li>Savings compared to separate booking</li>
+<li>Cancellation and refund policy</li>
+<li>Terms and conditions summary</li>
+<li>Additional services available (transfers, tours)</li>
+</ul>
+</li>
+</ul>
+
+<h4>User Actions Available:</h4>
+<ul>
+<li>Review detailed information</li>
+<li>Toggle between different views (grid/list)</li>
+<li>Expand sections for more details</li>
+<li>Add to comparison basket</li>
+<li>Accept and proceed to booking</li>
+<li>Return to view other options (loop back)</li>
+</ul>
+
+<div class="note">
+<strong>Eye-Tracking Focus:</strong> This stage captures where participants look first, which information they prioritize, and how long they spend reviewing different components of the package.
+</div>
+</div>
+
+<!-- PATH B: NO -->
+<div class="path-label">PATH B: Exploring Options (NO)</div>
+
+<div style="display: flex; gap: 1em; margin: 1.5em 0;">
+
+<div style="flex: 1;">
+<div class="step-box process-step">
+<h3>Step 3B1: View Flight Packages</h3>
+
+<h4>Flight Selection Interface</h4>
+<p>Participants who decline the recommendation see multiple flight options:</p>
+
+<h4>Flights Displayed (3-4 options):</h4>
+<ul>
+<li><strong>Budget Option:</strong> Most economical choice</li>
+<li><strong>Recommended Option:</strong> Best value balance</li>
+<li><strong>Premium Option:</strong> Highest comfort/quality</li>
+<li><strong>Alternative Timing:</strong> Different departure times</li>
+</ul>
+
+<h4>Information per Flight (varies by condition):</h4>
+<ul>
+<li>Airline and flight number</li>
+<li>Schedule (departure/arrival)</li>
+<li>Duration and stops</li>
+<li>Price</li>
+<li>Additional details (condition-dependent):
+<ul>
+<li>Aircraft type</li>
+<li>On-time performance</li>
+<li>User reviews</li>
+<li>Seat availability</li>
+<li>Baggage policy</li>
+</ul>
+</li>
+</ul>
+
+<h4>Filtering and Sorting Tools:</h4>
+<ul>
+<li>Sort by: Price, Duration, Departure time, Rating</li>
+<li>Filter by: Airlines, Number of stops, Time of day</li>
+<li>Price range slider</li>
+</ul>
+
+<h4>Actions:</h4>
+<ul>
+<li>Select a flight to continue</li>
+<li>Add to comparison basket</li>
+<li>View detailed flight information</li>
+</ul>
+</div>
+</div>
+
+<div style="flex: 1;">
+<div class="step-box process-step">
+<h3>Step 3B2: View Hotel Packages</h3>
+
+<h4>Hotel Selection Interface</h4>
+<p>After flight selection (in two-stage) or alongside flights (in one-stage), participants view hotel options:</p>
+
+<h4>Hotels Displayed (3-4 options):</h4>
+<ul>
+<li><strong>Budget Hotel:</strong> Most affordable</li>
+<li><strong>Recommended Hotel:</strong> Best value and location</li>
+<li><strong>Luxury Hotel:</strong> Highest rating and amenities</li>
+<li><strong>Alternative Location:</strong> Different area of city</li>
+</ul>
+
+<h4>Information per Hotel (varies by condition):</h4>
+<ul>
+<li>Hotel name and star rating</li>
+<li>Location and map</li>
+<li>Price per night and total</li>
+<li>Room type</li>
+<li>Additional details (condition-dependent):
+<ul>
+<li>Detailed amenities list</li>
+<li>Guest ratings and reviews</li>
+<li>Distance to attractions</li>
+<li>Room photos (multiple)</li>
+<li>Cancellation policy</li>
+<li>Special offers/promotions</li>
+</ul>
+</li>
+</ul>
+
+<h4>Filtering and Sorting Tools:</h4>
+<ul>
+<li>Sort by: Price, Rating, Distance to center</li>
+<li>Filter by: Star rating, Amenities, Location area</li>
+<li>Price range slider</li>
+<li>Guest rating minimum</li>
+</ul>
+
+<h4>Actions:</h4>
+<ul>
+<li>Select a hotel to continue</li>
+<li>Add to comparison basket</li>
+<li>View detailed hotel page</li>
+<li>View hotel photos gallery</li>
+<li>Read guest reviews</li>
+</ul>
+</div>
+</div>
+
+</div>
+
+<div class="note">
+<strong>Process Variation:</strong> In the <strong>two-stage process</strong> (Groups 3 & 4), these views appear sequentially - flights first, then hotels. In the <strong>one-stage process</strong> (Groups 1 & 2), both are presented simultaneously on a single page for direct package comparison.
+</div>
+
+<!-- CONVERGENCE POINT -->
+<div class="flow-arrow">↓ (Both paths converge)</div>
+
+<div class="step-box output-step">
+<h2>Step 4: Comparison Basket</h2>
+
+<h3>Package Comparison Interface</h3>
+<p>Regardless of path taken, participants reach a comparison view where they can review and finalize their selection:</p>
+
+<h4>Comparison Features:</h4>
+<ul>
+<li><strong>Side-by-Side View:</strong> Up to 3 packages compared simultaneously</li>
+<li><strong>Highlighted Differences:</strong> Visual emphasis on key differentiators</li>
+<li><strong>Tabular Comparison:</strong> Structured table format for easy scanning</li>
+<li><strong>Summary Cards:</strong> Quick overview of each option</li>
+</ul>
+
+<h4>Comparison Criteria Displayed:</h4>
+<ul>
+<li>Total price comparison</li>
+<li>Flight details (airline, times, duration)</li>
+<li>Hotel details (rating, location, amenities)</li>
+<li>Overall ratings and reviews</li>
+<li>Cancellation flexibility</li>
+<li>Value indicators (savings, best deal badges)</li>
+</ul>
+
+<h4>Interactive Elements:</h4>
+<ul>
+<li>Remove packages from comparison</li>
+<li>Add additional packages to compare</li>
+<li>Expand/collapse detail sections</li>
+<li>Print or save comparison</li>
+<li>Get more information on any item</li>
+</ul>
+
+<h4>Decision Support Tools:</h4>
+<ul>
+<li>Pros and cons lists</li>
+<li>Match score to stated preferences</li>
+<li>Value-for-money indicators</li>
+<li>Popular choice badges</li>
+<li>Limited-time offer alerts</li>
+</ul>
+
+<div class="info-box">
+<strong>Cognitive Load Consideration:</strong> The comparison basket is designed to reduce cognitive burden by organizing information systematically and highlighting key decision factors. Eye-tracking at this stage reveals how participants process comparative information and make trade-off decisions.
+</div>
+</div>
+
+<div class="flow-arrow">↓</div>
+
+<div class="step-box process-step">
+<h2>Step 5: First Name Entry</h2>
+
+<h3>Initial Booking Information</h3>
+<p>After selecting a preferred package, participants begin the booking process with basic information:</p>
+
+<h4>Information Collected:</h4>
+<ul>
+<li><strong>First Name:</strong> Primary traveler's first name</li>
+<li><strong>Purpose:</strong> 
+<ul>
+<li>Personalization of subsequent pages</li>
+<li>Beginning of formal booking process</li>
+<li>Commitment to selection (psychological anchor)</li>
+</ul>
+</li>
+</ul>
+
+<h4>Interface Elements:</h4>
+<ul>
+<li>Text input field with validation</li>
+<li>Clear instruction text</li>
+<li>Progress indicator (Step 1 of 3)</li>
+<li>Selected package summary sidebar</li>
+<li>Continue/Next button</li>
+<li>Option to go back and change selection</li>
+</ul>
+
+<div class="note">
+<strong>Experimental Note:</strong> This step serves as a transition point and commitment mechanism. The act of entering personal information increases psychological investment in the selected option.
+</div>
+</div>
+
+<div class="flow-arrow">↓</div>
+
+<div class="step-box process-step">
+<h2>Step 6: Traveler Information Entry</h2>
+
+<h3>Comprehensive Booking Details</h3>
+<p>Participants provide complete information needed for booking confirmation:</p>
+
+<h4>Required Information:</h4>
+<ul>
+<li><strong>Personal Details:</strong>
+<ul>
+<li>Full name (as on passport/ID)</li>
+<li>Date of birth</li>
+<li>Gender</li>
+<li>Nationality</li>
+</ul>
+</li>
+
+<li><strong>Contact Information:</strong>
+<ul>
+<li>Email address</li>
+<li>Phone number (with country code)</li>
+<li>Alternative contact (optional)</li>
+</ul>
+</li>
+
+<li><strong>Travel Documents:</strong>
+<ul>
+<li>Passport number</li>
+<li>Passport expiry date</li>
+<li>ID number (if applicable)</li>
+</ul>
+</li>
+
+<li><strong>Additional Travelers:</strong>
+<ul>
+<li>Same information set for each additional passenger</li>
+<li>Child/infant specific fields if applicable</li>
+</ul>
+</li>
+
+<li><strong>Special Requests:</strong>
+<ul>
+<li>Meal preferences</li>
+<li>Seat preferences</li>
+<li>Accessibility needs</li>
+<li>Additional services (airport transfer, travel insurance)</li>
+</ul>
+</li>
+</ul>
+
+<h4>Form Design Features:</h4>
+<ul>
+<li>Multi-step form with clear progression</li>
+<li>Real-time validation and error messages</li>
+<li>Auto-formatting (phone numbers, dates)</li>
+<li>Save and continue later option</li>
+<li>Clear indication of required vs. optional fields</li>
+<li>Help tooltips for complex fields</li>
+<li>Summary panel showing selected package</li>
+</ul>
+
+<div class="note">
+<strong>Completion Time:</strong> This is typically the longest single step in the flow. Eye-tracking reveals patterns of form completion, attention to validation messages, and potential friction points in the booking process.
+</div>
+</div>
+
+<div class="flow-arrow">↓</div>
+
+<div class="step-box output-step">
+<h2>Step 7: Review and Finalization</h2>
+
+<h3>Final Review Before Confirmation</h3>
+<p>Participants review all information before final commitment:</p>
+
+<h4>Review Sections Displayed:</h4>
+
+<div style="background-color: white; padding: 1.5em; border-radius: 6px; margin: 1em 0;">
+<h4>1. Travel Package Summary</h4>
+<ul>
+<li><strong>Flight Details:</strong> Complete itinerary with all segments</li>
+<li><strong>Hotel Details:</strong> Check-in/out dates, room type, included services</li>
+<li><strong>Total Duration:</strong> Trip length and key dates</li>
+</ul>
+
+<h4>2. Traveler Information</h4>
+<ul>
+<li>List of all passengers with key details</li>
+<li>Contact information for booking confirmation</li>
+<li>Special requests summary</li>
+</ul>
+
+<h4>3. Pricing Breakdown</h4>
+<ul>
+<li>Flight cost (per person if applicable)</li>
+<li>Hotel cost (per night breakdown)</li>
+<li>Taxes and fees itemized</li>
+<li>Discounts applied (if any)</li>
+<li><strong>Total Amount Due</strong> (prominently displayed)</li>
+</ul>
+
+<h4>4. Terms and Conditions</h4>
+<ul>
+<li>Cancellation policy</li>
+<li>Refund terms</li>
+<li>Booking modification rules</li>
+<li>Important travel notices</li>
+</ul>
+</div>
+
+<h4>Interactive Elements:</h4>
+<ul>
+<li><strong>Edit Buttons:</strong> Modify any section without losing progress</li>
+<li><strong>Expand/Collapse:</strong> Show more or less detail as needed</li>
+<li><strong>Print/Save:</strong> Save summary for review</li>
+<li><strong>Terms Checkbox:</strong> Required acknowledgment of terms</li>
+<li><strong>Marketing Preferences:</strong> Optional newsletter/offers subscription</li>
+</ul>
+
+<h4>Confirmation Actions:</h4>
+<ul>
+<li><strong>Proceed to Payment:</strong> Primary call-to-action button</li>
+<li><strong>Go Back:</strong> Return to previous steps</li>
+<li><strong>Save for Later:</strong> Receive booking details by email to complete later</li>
+<li><strong>Cancel Booking:</strong> Exit process and start over</li>
+</ul>
+
+<div class="info-box">
+<strong>Critical Decision Point:</strong> This is the final commitment stage before payment. Eye-tracking reveals which elements receive the most scrutiny, indicating areas of uncertainty or importance. Heat maps show focus on pricing, cancellation policies, and specific travel details.
+</div>
+</div>
+
+<div class="flow-arrow">↓</div>
+
+<div class="step-box output-step">
+<h2>Step 8: Selection and Preference Indication</h2>
+
+<h3>Final Confirmation of Choice</h3>
+<p>Participants explicitly confirm their selection and indicate their satisfaction:</p>
+
+<h4>Confirmation Mechanisms:</h4>
+<ul>
+<li><strong>Explicit Selection:</strong> Click "Confirm Booking" button</li>
+<li><strong>Confidence Rating:</strong> How confident are you in this choice? (1-5 scale)</li>
+<li><strong>Satisfaction Indicator:</strong> How satisfied are you with this package? (1-5 scale)</li>
+<li><strong>Value Perception:</strong> Do you think this is good value for money? (Yes/No/Unsure)</li>
+</ul>
+
+<h4>Alternative Options Presented:</h4>
+<ul>
+<li>Save this package for later consideration</li>
+<li>Share package details with others</li>
+<li>Set price alert for this route</li>
+<li>View similar alternative packages</li>
+</ul>
+
+<div class="note">
+<strong>Data Collection:</strong> At this point, the system logs:
+<ul>
+<li>Final selected package details</li>
+<li>Total time from start to selection</li>
+<li>Number of alternatives viewed</li>
+<li>Use of comparison features</li>
+<li>Path taken through the interface</li>
+<li>Confidence and satisfaction ratings</li>
+</ul>
+</div>
+</div>
+
+<div class="flow-arrow">↓</div>
+
+<!-- END -->
+<div class="step-box end-step">
+<h2>END</h2>
+<p><strong>Experiment Completion</strong></p>
+<p>Participant proceeds to post-task questionnaires and debriefing.</p>
+</div>
+
+<hr style="margin: 2em 0;">
+
+<h2>Flow Diagram Summary</h2>
+
+<div style="background-color: #fafafa; padding: 2em; border-radius: 8px; margin: 1.5em 0;">
+<pre style="font-size: 0.85em; line-height: 1.8; overflow-x: auto;">
+┌─────────────┐
+│    START    │
+└──────┬──────┘
+       │
+       ↓
+┌──────────────────────────────────────────────┐
+│  Step 1: User Input                          │
+│  • Destination, Dates, Travelers, Prefs      │
+└──────────────────┬───────────────────────────┘
+                   │
+                   ↓
+┌──────────────────────────────────────────────┐
+│  Step 2: Accept Recommendation?              │
+│         ◇ Decision Point ◇                   │
+└────────┬─────────────────────────┬───────────┘
+         │                         │
+     [YES]                      [NO]
+         │                         │
+         ↓                         ↓
+┌─────────────────┐    ┌──────────────────────────┐
+│ View Combined   │    │ Explore Options:         │
+│ Package         │    │ • View Flight Packages   │
+│ (Recommended)   │    │ • View Hotel Packages    │
+└────────┬────────┘    └──────────┬───────────────┘
+         │                         │
+         └──────────┬──────────────┘
+                    │
+                    ↓
+         ┌──────────────────────┐
+         │ Comparison Basket    │
+         │ (Compare & Choose)   │
+         └──────────┬───────────┘
+                    │
+                    ↓
+         ┌──────────────────────┐
+         │ Enter First Name     │
+         └──────────┬───────────┘
+                    │
+                    ↓
+         ┌──────────────────────┐
+         │ Traveler Information │
+         │ (Full Details)       │
+         └──────────┬───────────┘
+                    │
+                    ↓
+         ┌──────────────────────┐
+         │ Review & Finalize    │
+         │ (Verify All Info)    │
+         └──────────┬───────────┘
+                    │
+                    ↓
+         ┌──────────────────────┐
+         │ Confirm Selection    │
+         │ (Rate Confidence)    │
+         └──────────┬───────────┘
+                    │
+                    ↓
+              ┌─────────┐
+              │   END   │
+              └─────────┘
+</pre>
+</div>
+
+<h2>Key UX Principles Applied</h2>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; margin: 1.5em 0;">
+
+<div style="background-color: #e8f5e9; padding: 1.5em; border-radius: 8px;">
+<h3>1. Progressive Disclosure</h3>
+<p>Information is revealed gradually to avoid overwhelming users. Complex details are hidden behind expandable sections, while essential information is immediately visible.</p>
+</div>
+
+<div style="background-color: #e3f2fd; padding: 1.5em; border-radius: 8px;">
+<h3>2. Clear Navigation</h3>
+<p>Users always know where they are in the process through progress indicators, breadcrumbs, and clear step labeling. Back buttons allow easy navigation to previous steps.</p>
+</div>
+
+<div style="background-color: #f3e5f5; padding: 1.5em; border-radius: 8px;">
+<h3>3. Decision Support</h3>
+<p>The interface provides tools to help users make informed decisions: comparison features, sorting and filtering, highlighted recommendations, and value indicators.</p>
+</div>
+
+<div style="background-color: #fff3e0; padding: 1.5em; border-radius: 8px;">
+<h3>4. Error Prevention</h3>
+<p>Real-time validation, helpful error messages, and clear required field indicators prevent errors before they occur. Auto-formatting reduces data entry mistakes.</p>
+</div>
+
+<div style="background-color: #fce4ec; padding: 1.5em; border-radius: 8px;">
+<h3>5. Flexibility</h3>
+<p>Users can move between steps, edit previous entries, save progress, and explore alternatives without losing their work. The system accommodates different decision-making styles.</p>
+</div>
+
+<div style="background-color: #e0f2f1; padding: 1.5em; border-radius: 8px;">
+<h3>6. Transparency</h3>
+<p>All costs, terms, and conditions are clearly presented. No hidden fees or surprises. Users have complete visibility into what they're agreeing to.</p>
+</div>
+
+</div>
+
+<h2>Experimental Variations by Condition</h2>
+
+<div class="step-box" style="background-color: #fff9c4; border-color: #f9a825;">
+<h3>Information Density Variations</h3>
+
+<h4>High Information Condition (Groups 1 & 3):</h4>
+<ul>
+<li>Multiple images per flight/hotel option</li>
+<li>Detailed feature lists and descriptions</li>
+<li>User ratings with review excerpts</li>
+<li>Comparison charts and tables</li>
+<li>Historical pricing data</li>
+<li>Similar travelers' choices</li>
+<li>Pro/con lists</li>
+<li>Detailed cancellation terms</li>
+</ul>
+
+<h4>Low Information Condition (Groups 2 & 4):</h4>
+<ul>
+<li>Single representative image</li>
+<li>Essential details only (name, price, timing)</li>
+<li>No reviews or ratings shown</li>
+<li>Simplified comparison (price focus)</li>
+<li>Basic terms summary</li>
+<li>Minimal descriptive text</li>
+</ul>
+</div>
+
+<div class="step-box" style="background-color: #e1f5fe; border-color: #0288d1;">
+<h3>Process Structure Variations</h3>
+
+<h4>One-Stage Process (Groups 1 & 2):</h4>
+<ul>
+<li>Flight and hotel options displayed simultaneously</li>
+<li>Single page with all package combinations</li>
+<li>Grid or card layout showing complete packages</li>
+<li>Direct comparison across all elements at once</li>
+<li>One decision point to select complete package</li>
+<li>Faster completion time (typically)</li>
+</ul>
+
+<h4>Two-Stage Process (Groups 3 & 4):</h4>
+<ul>
+<li>Sequential presentation: flights first, then hotels</li>
+<li>Separate pages for each decision</li>
+<li>Selected flight shown as context when choosing hotel</li>
+<li>Two distinct decision points</li>
+<li>Ability to return and change flight selection</li>
+<li>More deliberate, step-by-step approach</li>
+</ul>
+</div>
+
+<h2>Data Collection Points Throughout Flow</h2>
+
+<div style="background-color: #f5f5f5; padding: 1.5em; border-radius: 8px; margin: 1.5em 0;">
+<h3>Continuous Eye-Tracking Metrics:</h3>
+<ul>
+<li><strong>Attention Distribution:</strong> Which elements receive most focus</li>
+<li><strong>Reading Patterns:</strong> How information is scanned (F-pattern, Z-pattern)</li>
+<li><strong>Fixation Duration:</strong> Time spent examining specific elements</li>
+<li><strong>Pupil Dilation:</strong> Cognitive load and interest indicators</li>
+<li><strong>Saccade Patterns:</strong> Movement between information elements</li>
+<li><strong>Revisitation:</strong> Elements viewed multiple times</li>
+</ul>
+
+<h3>Behavioral Logging:</h3>
+<ul>
+<li><strong>Click Streams:</strong> Sequence of interactions</li>
+<li><strong>Time on Page:</strong> Duration at each step</li>
+<li><strong>Scroll Depth:</strong> How far users scroll on long pages</li>
+<li><strong>Feature Usage:</strong> Use of filters, sorting, comparison tools</li>
+<li><strong>Path Analysis:</strong> Route taken through the interface</li>
+<li><strong>Abandonment Points:</strong> Where users stop or go back</li>
+</ul>
+
+<h3>Self-Report Measures (Post-Interaction):</h3>
+<ul>
+<li><strong>NASA-TLX:</strong> Multi-dimensional cognitive load</li>
+<li><strong>SUS/CSAT:</strong> Satisfaction and usability ratings</li>
+<li><strong>Confidence Ratings:</strong> Decision certainty</li>
+<li><strong>Preference Explanations:</strong> Why this package was chosen</li>
+<li><strong>Improvement Suggestions:</strong> Open-ended feedback</li>
+</ul>
+</div>
+
+<h2>Cultural Adaptations</h2>
+
+<div style="background-color: #e8eaf6; padding: 1.5em; border-radius: 8px; margin: 1.5em 0;">
+<h3>Language and Localization:</h3>
+<ul>
+<li><strong>Persian Interface (Iranian Participants):</strong>
+<ul>
+<li>Right-to-left text direction</li>
+<li>Persian number formatting</li>
+<li>Culturally appropriate imagery</li>
+<li>Local currency (Iranian Rial/Toman)</li>
+<li>Date format: Persian calendar option</li>
+</ul>
+</li>
+
+<li><strong>Arabic Interface (Iraqi Participants):</strong>
+<ul>
+<li>Right-to-left text direction</li>
+<li>Arabic number formatting</li>
+<li>Culturally appropriate imagery</li>
+<li>Local currency (Iraqi Dinar)</li>
+<li>Date format: Gregorian/Hijri options</li>
+</ul>
+</li>
+</ul>
+
+<h3>Cultural Considerations:</h3>
+<ul>
+<li>Family-oriented travel package options</li>
+<li>Prayer room availability in hotel amenities</li>
+<li>Halal meal options</li>
+<li>Gender-segregated facility options</li>
+<li>Religious holiday awareness</li>
+<li>Appropriate visual imagery (cultural sensitivity)</li>
+</ul>
+</div>
+
+<hr style="margin: 2em 0;">
+
+<h2>Expected Outcomes and Insights</h2>
+
+<div style="background-color: #e8f5e9; padding: 1.5em; border-radius: 8px; margin: 1.5em 0;">
+<h3>Research Questions Addressed by This Flow:</h3>
+
+<ol>
+<li><strong>How does information density affect decision quality and confidence?</strong>
+<ul>
+<li>Comparison of choices made in high vs. low information conditions</li>
+<li>Correlation between information available and decision confidence</li>
+</ul>
+</li>
+
+<li><strong>Which decision process (one-stage vs. two-stage) leads to better outcomes?</strong>
+<ul>
+<li>Measurement of satisfaction by process type</li>
+<li>Cognitive load comparison between processes</li>
+<li>Decision time and thoroughness analysis</li>
+</ul>
+</li>
+
+<li><strong>What are the cultural differences in information prioritization?</strong>
+<ul>
+<li>Eye-tracking reveals what Iranians vs. Iraqis focus on first</li>
+<li>Differences in time spent on various information types</li>
+<li>Preference patterns in package selection criteria</li>
+</ul>
+</li>
+
+<li><strong>How do users interact with recommendation systems?</strong>
+<ul>
+<li>Acceptance rate of algorithmic recommendations</li>
+<li>Trust factors influencing acceptance/rejection</li>
+<li>Cultural differences in automation trust</li>
+</ul>
+</li>
+
+<li><strong>What causes cognitive overload in online travel booking?</strong>
+<ul>
+<li>Identification of high-load interface elements</li>
+<li>Points of confusion or difficulty</li>
+<li>Optimal information presentation strategies</li>
+</ul>
+</li>
+</ol>
+</div>
+
+<h2>Conclusion</h2>
+
+<p>This comprehensive user experience flow is designed to simulate realistic online travel booking scenarios while enabling rigorous experimental control and data collection. By carefully structuring the participant journey and varying key experimental factors (information density and decision process structure), the study can isolate and measure the effects of these variables on decision-making quality, cognitive load, and user satisfaction.</p>
+
+<p>The flow incorporates best practices in UX design while maintaining the flexibility to test different approaches. The integration of eye-tracking technology with traditional usability metrics and cross-cultural comparison provides a rich, multi-dimensional understanding of how users interact with online travel platforms and make complex purchase decisions.</p>
+
+<p>Insights gained from analyzing user behavior throughout this flow will inform the design of more effective, user-friendly online travel booking platforms that reduce cognitive burden, support better decision-making, and are appropriately adapted to different cultural contexts.</p>
+
+</div></article></body></html>

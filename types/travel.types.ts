@@ -1,6 +1,7 @@
 export interface Flight {
   id: string
   airline: string
+  airlineLogo?: string
   flightNumber: string
   departure: {
     city: string
@@ -16,9 +17,16 @@ export interface Flight {
     time: string
     date: string
   }
+  return: {
+    departureTime: string
+    departureDate: string
+    arrivalTime: string
+    arrivalDate: string
+    duration: string
+  }
   duration: string
   stops: number
-  aircraft?: string
+  aircraft: string
   price: number
   originalPrice?: number
   class: 'economy' | 'business' | 'first'
@@ -34,6 +42,7 @@ export interface Flight {
   tags?: string[]
   refundable: boolean
   changeable: boolean
+  freeCancellation: boolean
   image?: string
 }
 

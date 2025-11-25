@@ -70,7 +70,7 @@
 .section-content {
   display: flex;
   flex-direction: column;
-  padding: var(--spacing-6);
+  padding: var(--spacing-0);
   gap: var(--spacing-6);
 }
 

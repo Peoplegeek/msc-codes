@@ -1,0 +1,706 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Proposal Final</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="29971f41-0f0b-8029-883f-d82753e2ba33" class="page sans"><header><h1 class="page-title">Proposal Final</h1><p class="page-description"></p></header><div class="page-body"><p id="29971f41-0f0b-8114-ad59-cf33391e0eb4" class=""><strong>نقش اینترنت در دنیای امروز و صنعت گردشگری</strong></p><p id="29971f41-0f0b-81e8-ae75-f778ceb8a6a4" class="">در عصر حاضر، کاربران اینترنت در سراسر جهان از ۵.۵۲ میلیارد نفر فراتر رفته است که این رقم تقریباً با ۶۷.۵٪ جمعیت جهان برابری می‌کند؛ رشد تعداد کاربران اینترنت همچنان با سرعتی بیش از رشد جمعیت جهانی ادامه دارد که نشان‌گر آن است که این نسبت از این نیز فراتر خواهد رفت. طبق آمار به دست آمده، بیش از نیمی از این کاربران از بسترهای خرید‌های آنلاین استفاده می‌کنند(Kemp, 2024a). تجربه خرید آنلاین مصرف‌کنندگان تحت تأثیر عوامل رفتاری نظیر کیفیت خدمات ارایه شده، برندینگ از یک سو و کارکردهای شناختی نظیر فرآیند تصمیم‌گیری و بار شناختی<a href="about:blank#fn1">1</a> از سوی دیگر است (Dominiak &amp; Duersch, 2024). این موضوع طی دو دهه گذشته به شکل گسترده مورد مطالعه قرار گرفته است (Singh &amp; Basu, 2023; Taylor et al., 2024).</p><p id="29971f41-0f0b-81b4-9ff5-e1b5b789c5bb" class="">عواملی می‌پردازد که بر تصمیمات مصرف‌کنندگان آنلاین تأثیر می‌گذارد. با وجود پیشرفت‌های سریع فناوری، نرخ نفوذ مصرف‌کنندگان آنلاین در ایران، و عراق هنوز کمتر از کشورهای توسعه‌یافته است. درک این عوامل برای شرکت‌های تجارت الکترونیک حیاتی است تا بتوانند ارزش بیشتری ایجاد کنند. فرایند تصمیم‌گیری خرید مصرف‌کننده در تجارت الکترونیک (Stankevich, 2017) عبارتند از:</p><ol type="1" id="29971f41-0f0b-8165-8ae8-c09cefa0efa6" class="numbered-list" start="1"><li><strong>شناسایی نیاز</strong> : این فرایند با شناسایی یک نیاز آغاز می‌شود که توسط عوامل مختلف آنلاین مانند رسانه‌ها، جوامع آنلاین و فعالیت‌های بازاریابی تحریک می‌شود. نیازهای جدید مصرف‌کنندگان شامل علاقه به مشارکت آنلاین، نمایش شخصیت و تعامل اجتماعی است.</li></ol><ol type="1" id="29971f41-0f0b-8108-8ad5-e3b3c891e494" class="numbered-list" start="2"><li><strong>جستجوی اطلاعات:</strong> پس از شناسایی نیاز، مصرف‌کنندگان برای جمع‌آوری اطلاعات از ابزارهای آنلاین مختلف استفاده می‌کنند و از سهولت و سرعت به دست آوردن داده‌های جامع بهره‌مند می‌شوند. عواملی که بر این جستجو تأثیر می‌گذارند شامل:<ul id="29971f41-0f0b-8158-84cf-cd938eed7fe4" class="bulleted-list"><li style="list-style-type:disc"><strong>دانش محصول:</strong> آشنایی با محصولات نیاز به اطلاعات را کاهش می‌دهد.</li></ul><ul id="29971f41-0f0b-81ea-a84e-c870a723de31" class="bulleted-list"><li style="list-style-type:disc"><strong>ارزش محصول</strong>: اقلام با ارزش بالاتر جستجوی اطلاعات بیشتری را به همراه دارند.</li></ul><ul id="29971f41-0f0b-81bb-9a8a-fee720442999" class="bulleted-list"><li style="list-style-type:disc"><strong>فشار زمانی</strong>: فوریت می‌تواند دقت جستجوی اطلاعات را کاهش دهد.</li></ul><ul id="29971f41-0f0b-81dc-8034-db6c192117c9" class="bulleted-list"><li style="list-style-type:disc"><strong>درجه درگیری:</strong> تمایل مصرف‌کنندگان به صرف زمان و انرژی بر رفتار جستجو تأثیر دارد.</li></ul></li></ol><ol type="1" id="29971f41-0f0b-81c9-9223-dab41b0c8fc7" class="numbered-list" start="3"><li><strong>ارزیابی گزینه‌ها</strong>: ارزیابی مصرف‌کنندگان محصولات را بر اساس معیارهای مختلفی از جمله عملکرد، سبک، قابلیت اطمینان، قیمت و خدمات پس از فروش مقایسه می‌کنند. ارزش مطلوب محصولات راهنمایی برای این ارزیابی است و مصرف‌کنندگان گزینه‌ها را بر اساس ترجیحات خود رتبه‌بندی می‌کنند.</li></ol><ol type="1" id="29971f41-0f0b-8199-9e8c-ceb518453d41" class="numbered-list" start="4"><li><strong>تصمیم خرید:</strong> مصرف‌کنندگان بر اساس ارزیابی‌های خود ترجیحات را شکل می‌دهند، اما خریدهای واقعی می‌تواند تحت تأثیر عوامل مختلفی قرار گیرد:<ul id="29971f41-0f0b-8179-90f3-e805c9591566" class="bulleted-list"><li style="list-style-type:disc"><strong>حساسیت به قیمت</strong>: مصرف‌کنندگان تمایل دارند خریدهای آنلاین را زمانی که مزایای قیمتی وجود دارد، ترجیح دهند.</li></ul><ul id="29971f41-0f0b-81fb-99f0-e087f4738dd9" class="bulleted-list"><li style="list-style-type:disc"><strong>ریسک‌های ادراک شده</strong>: نگرانی‌ها درباره ریسک‌های پرداخت و حریم خصوصی بر تصمیم‌گیری تأثیر می‌گذارد.</li></ul><ul id="29971f41-0f0b-8137-b451-eb97ac325fff" class="bulleted-list"><li style="list-style-type:disc"><strong>اعتماد</strong>: سطح اعتماد به اطلاعات آنلاین و شرکت‌ها حیاتی است.</li></ul><ul id="29971f41-0f0b-8181-81c1-d669cf22ddf6" class="bulleted-list"><li style="list-style-type:disc"><strong>عوامل تحویل:</strong> زمان و هزینه تحویل همچنین نقش مهمی ایفا می‌کند.</li></ul></li></ol><ol type="1" id="29971f41-0f0b-810b-8320-db2c2ffda248" class="numbered-list" start="5"><li><strong>رفتار پس از خرید</strong>: پس از خرید، مصرف‌کنندگان کیفیت محصول را بر اساس انتظارات و عملکرد واقعی ارزیابی می‌کنند. این ارزیابی بر رفتار خرید آینده تأثیر می‌گذارد و می‌تواند منجر به ارتباطات دهان‌به‌دهان شود که بر دیگر مصرف‌کنندگان بالقوه تأثیر می‌گذارد. عوامل کلیدی که بر رضایت پس از خرید تأثیر می‌گذارند شامل:<ul id="29971f41-0f0b-810a-b690-d855499b608a" class="bulleted-list"><li style="list-style-type:disc"><strong>تصویر شرکتی</strong>: شهرت قوی برند انتظارات مشتریان را افزایش می‌دهد.</li></ul><ul id="29971f41-0f0b-81eb-b85f-faeeb147acc2" class="bulleted-list"><li style="list-style-type:disc"><strong>تجربه مصرف:</strong> احساس کلی در طول فرایند خرید بر رضایت تأثیر می‌گذارد.</li></ul><ul id="29971f41-0f0b-81b9-8f15-c672cea26433" class="bulleted-list"><li style="list-style-type:disc"><strong>خدمات پس از فروش</strong>: راحتی در فرآیندهای بازگشت و پشتیبانی بر ارزیابی‌ها تأثیر دارد.</li></ul><ul id="29971f41-0f0b-81de-b822-c7c901bf8fed" class="bulleted-list"><li style="list-style-type:disc"><strong>ایمنی و قابلیت اطمینان</strong>: ادراک مصرف‌کنندگان از امنیت آنلاین بر تجربیات خرید تأثیر می‌گذارد.</li></ul></li></ol><p id="29971f41-0f0b-8199-88d8-cfb3ac5f5439" class="">در میان حوزه‌های مختلف، صنعت سفر و گردشگری توجه چشمگیری را به خود جلب کرده و در زمینه خرید آنلاین سفر، تحقیقات متعددی انجام شده است. در حال حاضر، حدود ۳۸٪ از کاربران اینترنت فعالانه به جستجوی مقاصد سفر می‌پردازند (Kemp, 2024a) که نمایانگر اهمیت بالای وبگردی در صنعت سفر است. یافته‌های پژوهشی حاکی از آن است که اینترنت، بهره‌وری افراد را در جستجو، ارزیابی و خرید محصولات مرتبط با سفر به شکل قابل ملاحظه‌ای افزایش داده است (Jun et al., 2010).</p><p id="29971f41-0f0b-8129-8d99-f5698a786eb6" class="">بدنه پژوهش‌های علمی مربوط به خرید آنلاین سفر همانگونه که پیش‌بینی می‌شود با سرعت در حال گسترش است و بر ضرورت مطالعه‌های تطبیقی و افزایش تنوع حوزه‌های تحقیقاتی تأکید دارد. مطالعاتی از این دست می‌توانند بینش‌های عمیق‌تری درباره تأثیر خرید آنلاین در صنعت گردشگری ارائه دهند (Le et al., 2022).</p><p id="29971f41-0f0b-81c2-950e-d42672d1c646" class="">خرید آنلاین به‌عنوان یکی از ارکان اصلی تجربه مدرن سفر کردن، شناخته می‌شود و مسیر سفر مشتری<a href="about:blank#fn2">2</a> در این فرآیند نقش به سزایی ایفا می‌کند. با این حال، پژوهش‌های کنونی عمدتاً از نوع رفتارشناسی هستند و به ابعاد شناختی کمتر توجه داشته‌اند.</p><p id="29971f41-0f0b-81f9-a625-ee96698e919f" class="">فروش بسته‌ای<a href="about:blank#fn3">3</a> – قیمت‌گذاری مشترک برای فروش دو یا چند محصول به صورت هم‌زمان– یکی از استراتژی‌های رایج در بازارهای فروش اینترنتی است (Harlam et al., 1995) و آژانس‌های آنلاین مسافرتی نیز، در این میان، اغلب از بسته‌های تور یا فروش هم‌ز‌مان هتل و بلیط برای جذب مشتریان بالقوه و گسترش پایگاه مشتریان خود استفاده می‌کنند (Pai &amp; Ananthakumar, 2017). پیش‌بینی می‌شود که تا سال ۲۰۲۴ درآمد جهانی فروش خدمات گردشگری تعطیلات به صورت بسته‌ای از ۳۰۰ میلیارد دلار فراتر رود و تعداد مشتریان این بازار تا سال ۲۰۲۹ به ۰.۶۸ میلیارد نفر افزایش یابد (Statista, 2024).</p><p id="29971f41-0f0b-8153-92f2-ee5add5720e9" class=""><strong>نقش کارکردهای شناختی درتجربة کاربر در خرید آنلاین</strong></p><p id="29971f41-0f0b-81c2-bfd7-c1f6d3a2b85e" class="">فرآیند تصمیم‌گیری گردشگران هنگام استفاده از آژانس‌های مسافرتی آنلاین<a href="about:blank#fn4">4</a> تحت‌تأثیر طیف گسترده‌ای از عوامل شناختی و رفتاری قرار دارد. تحقیقات حاکی از آن است که، اگرچه قیمت همچنان به‌عنوان عامل اصلی در رزرو اقامتگاه‌ها نمایان است و حدود ۱۹٪ از کاربران اینترنت به مقایسه قیمت‌ها به‌صورت آنلاین می‌پردازند (Kemp, 2024a)، اما تصمیم‌گیری در فرآیند خرید مشتریان بسیار پیچیده‌تر و متأثر از عوامل دیگری نظیر نظرات آنلاین، تبلیغات، تصاویر، تخفیف‌ها که در غالب الگوهای تاریک نمایش داده می‌شود و سیاست‌های مرجوعی<a href="about:blank#fn5">5</a> آسان است (Pinto &amp; Castro, 2019). درک پویایی‌ و برهم‌کنش این عوامل، به‌ویژه در صنعت گردشگری، از اهمیت بالایی برخوردار است. این موضوع نه‌تنها برای پژوهش‌های دانشگاهی ارزشمند است، بلکه می‌تواند برای توسعه راهبردهای عملی در آژانس‌های آنلاین و بهبود تجربه کاربران در سکو‌ها<a href="about:blank#fn6">6</a> نیز مؤثر باشد.</p><p id="29971f41-0f0b-8195-a1d4-d99c58f6efff" class="">مسافران در طول سفر خود، از مراحل اولیه آماده‌سازی سفر تا هنگام بازگشت، با تصمیمات متعددی روبرو می‌شوند (Wattanacharoensil &amp; La-ornual, 2019). این تصمیمات تحت تأثیر عوامل گوناگون روان‌شناختی قرار دارند و در این میان، سوگیری‌های شناختی نقشی بسیار مهم و تعیین‌کننده ایفا می‌کنند.</p><p id="29971f41-0f0b-8161-927d-eb8adf10c2f2" class="">دروسیوتو (Drousiotou, 2014) در مطالعات خود مدل‌های تصمیم‌گیری مختلفی را بررسی کرده و به تحقیقات پیشین افرادی مانند انگل و همکاران (Engel et al., 1995)، هوانگ و کریستوفر (Huarng &amp; Christopher, 2003)، لی (Lee, 2002)، اسمیت و روپ (Smith &amp; Rupp, 2003)، و دارلی، بلنکسن، و لوثگه (Darley et al., 2010) اشاره کرده است. این مدل‌ها نشان می‌دهند که در فرآیندهای تصمیم‌گیری آنلاین و آنی، ارائه اطلاعات کافی و مؤثر نقشی بسیار کلیدی ایفا می‌کند. دروسیوتو همچنین تأکید کرده که توجه به اطلاعات مورد نیاز مشتریان و ارائه به‌موقع و مفید آن‌ها می‌تواند تأثیر چشمگیری بر تصمیم‌گیری مناسب داشته باشد. علاوه بر این، وی بر اهمیت تعامل انسان و کامپیوتر<a href="about:blank#fn7">7</a> در تسهیل فرآیندهایی نظیر رزرو هتل تأکید کرده است.</p><p id="29971f41-0f0b-8103-b4dd-d0e77f793591" class=""><strong>نقش تجربه کاربری (UX) در تسهیل تصمیم‌گیری</strong></p><p id="29971f41-0f0b-81d9-b8c9-d9e969236a55" class="">فرآیند تصمیم‌گیری در دنیای امروز دیگر به‌عنوان یک مسیر خطی و ساده بررسی نمی‌شود و مدل‌های سنتی نظیر توجه – علاقه – میل – اقدام<a href="about:blank#fn8">8</a>، جای خود را به رویکردهای پیچیده‌تر و تکرارشونده داده‌اند. این مدل‌‌های جدید مؤید آن است که، مشتریان ممکن است در برخی مراحل از مسیر خارج شده و به مراحل پیشین بازگردند. مشتریان مدرن به‌طور فعال به جمع‌آوری اطلاعات می‌پردازند و در برخی مراحل، با استفاده از روش‌های استدلال اکتشافی، فرآیند تصمیم‌گیری خود را ساده‌تر می‌کنند (Scibor-Rylski et al., 2019).</p><p id="29971f41-0f0b-8170-b7a6-f60e78722464" class="">تجربه مشتری<a href="about:blank#fn9">9</a> مفهومی گسترده است که تمامی مراحل فرآیند تصمیم‌گیری را شامل می‌شود و از طریق نقاط تماس متعدد و هیجانات منتج از تعامل بر این نقاط تماس<a href="about:blank#fn10">10</a>، بر رفتار مصرف‌کننده تأثیر می‌گذارد. پژوهشگران بر این باورند که درک و توجه به فرآیندهای شناختی، احساسی و رفتاری، نقشی اساسی در شکل‌دهی به تجربه مشتری دارد (Sand et al., 2020). تجربه کاربری<a href="about:blank#fn11">11</a> نیز به‌عنوان بخشی از این تجربه کلی، می‌تواند با طراحی مناسب و کاهش اصطکاک و انتخاب‌های غلط در مسیر تصمیم‌گیری، مشتریان را به سمت تصمیم‌گیری بهتر و راحت‌تر هدایت کند. مفاهیم تجربه کاربری و تجربه مشتری از عوامل کلیدی در درک نحوه تعامل مصرف‌کنندگان با سکو‌های آنلاین، به‌ویژه در حوزه سفر، به شمار می‌روند. تجربه کاربری بر تعامل کاربران با یک محصول یا خدمات متمرکز است و عواملی نظیر قابلیت استفاده، طراحی، و میزان رضایت کلی آن‌ها را در بر می‌گیرد. در مقابل، تجربه مشتری تمامی تعاملات کاربر با یک برند را شامل می‌شود؛ از ملاحظات پیش از خرید گرفته تا پشتیبانی پس از خرید (Chowdhury, 2023).</p><p id="29971f41-0f0b-81b9-bdbb-dd133be9b5fe" class="">در زمینه آژانس‌های مسافرتی آنلاین، بهبود تجربه کاربری به‌منظور افزایش رضایت و وفاداری مشتریان اهمیت زیادی دارد. تحقیقات نشان داده‌اند که فرآیندهای ساده‌سازی‌شده رزرو، با کاهش چالش‌ها در مسیر خرید، تأثیر قابل‌توجهی در بهبود تجربه کاربری دارند (Tamara &amp; Andreas Wittmer). به‌عنوان مثال، رابط‌های کاربری مناسب که فرآیندهای پیچیده را تسهیل می‌کنند، می‌توانند نرخ تبدیل<a href="about:blank#fn12">12</a> را افزایش داده و نرخ رهاسازی خرید را کاهش دهند (Quade, 2021). تمرکز بر اصول طراحی کاربرمحور این امکان را برای آژانس‌های مسافرتی آنلاین فراهم می‌کند تا تجربیاتی جذاب و کاربرپسند ارائه دهند که با نیازها و ترجیحات مسافران هم‌خوانی بیشتری داشته باشد (Okeke et al., 2024).</p><p id="29971f41-0f0b-8148-87e5-cacc8946b183" class="">نقشه‌برداری از مسیر مشتری<a href="about:blank#fn13">13</a> ابزاری ضروری برای شناسایی نقاط تماس کلیدی است که بهبود تجربه کاربری در آن‌ها می‌تواند تأثیر شگرفی بر بهبود کیفیت تجربه و به بالارفتن رضایت کاربران منجر شود (Ampler et al., 2023; Okeke et al., 2024; البرقوقي, 2024). تجربه مشتری پیش از خرید سفر را می‌توان در بخش‌های مختلفی از جمله برنامه‌ریزی برای سفر، شکل‌گیری انتظارات، تصمیم‌گیری برای خرید، انجام تراکنش خرید و انتظار برای زما سفر، مورد بازبینی قرار داد (Dan et al., 2014; Jun et al., 2007). هر یک از این مراحل فرصتی ارزشمند برای فعالان صنعت گردشگری فراهم می‌کند تا با ارائه‌ی تجربه‌ای منحصر به فرد، نرخ تعامل کاربران را افزایش دهند. به‌عنوان نمونه، ارائه پیشنهادهای هدفمند، هوشمند و شخصی‌سازی‌شده بر اساس جستجوهای قبلی یا ترجیحات کاربران می‌تواند تأثیر بسزایی در تسهیل تصمیم‌گیری آن‌ها داشته باشد و فرآیند برنامه‌ریزی را برای مشتریان ساده‌تر و جذاب‌تر کند (Gogua &amp; Smirnova, 2020).</p><p id="29971f41-0f0b-81b4-ad7c-eff3d271e250" class="">از سوی دیگر، تجربه دیجیتال ضعیف و نامناسب اغلب پیامدهای منفی گسترده‌ای به دنبال دارد که اولین آن‌ها، ایجاد سفر کاربری ناامیدکننده است. مطالعات نشان داده‌اند که طراحی نامناسب رابط‌ها – نظیر ناوبری گیج‌کننده، رابط‌های پرازدحام یا دستورالعمل‌های مبهم – بار شناختی کاربران را افزایش داده و آن‌ها را مجبور می‌کند برای انجام کارهای ساده تلاش ذهنی مضاعفی داشته باشند (Norman, 2013; Sweller, 1988). این «تقاضای شناختی<a href="about:blank#fn14">14</a>» بالا باعث ایجاد حس ناامیدی در کاربران شده و اغلب به رها کردن سبدهای خرید، انتخاب محصولات نادرست یا ترک کامل سکو منجر می‌شود (Hassenzahl &amp; Tractinsky, 2006). این موراد در نهایت به نارضایتی ناشی از انتظارات برآورده‌نشده تبدیل می‌شوند. در نتیجه‌ی این نارضایتی اعتماد مشتریان از بین می‌رود، وفاداریشان کاهش پیدا می‌کند و تعاملات آینده آن‌ها با سکو را به‌شدت تحت تأثیر قرار می‌دهد. در مجموع، کسب‌وکارها با کاهش نرخ تبدیل، از دست دادن فرصت‌های درآمدزایی و تضعیف روابط بلندمدت با مشتریان خود مواجه می‌شوند.</p><p id="29971f41-0f0b-81b2-a169-f597235d8eeb" class=""><strong>شکاف فرهنگی در بررسی رفتار مصرف‌کنندگان در رزرو آنلاین سفر</strong></p><p id="29971f41-0f0b-8116-9b53-ee818697806c" class="">یکی از چالش‌های عمده در مطالعات مربوط به رفتار مصرف‌کنندگان، کمبود تحقیقات میان‌فرهنگی است که تأثیر تفاوت‌های فرهنگی بر خرید آنلاین سفر را به‌طور دقیق بررسی کنند. در حالی که برخی تحقیقات به تفاوت‌های موجود در ترجیحات مصرف‌کنندگان در فرهنگ‌های مختلف اشاره کرده‌اند (Correia et al., 2011; Singh &amp; Basu, 2023)، همچنان کمبود مطالعات تطبیقی جامع در این زمینه احساس می‌شود.</p><p id="29971f41-0f0b-81d4-99f1-fb57e5c743f4" class="">سینگ و باسو (Singh &amp; Basu, 2023) پیشنهاد می‌دهند که انجام مطالعات میان‌فرهنگی، به‌ویژه میان یک کشور توسعه‌یافته و یک کشور در حال توسعه، می‌تواند اطلاعات ارزشمندی درباره نگرش، میزان پذیرش، و سهولت استفاده از سکو‌های آنلاین سفر فراهم کند.</p><p id="29971f41-0f0b-81a3-8d94-e50ad7d76e6f" class="">درک این ظرافت‌های فرهنگی برای تطبیق راهبردهای بازاریابی با بازار جهانی سفر و بهبود تجربه مشتریان حیاتی است. برای مثال، تحقیقات میان‌فرهنگی می‌توانند نشان دهند که چگونه عوامل فرهنگی نظیر فردگرایی در مقابل جمع‌گرایی، یا میزان اجتناب از عدم قطعیت، بر رفتارها و ترجیحات خرید آنلاین تأثیر می‌گذارند. این بینش‌ها می‌توانند به توسعه راهبردهای هدفمند کمک کرده و کسب‌وکارها را در بهبود تعاملات خود با مشتریان در بازارهای مختلف یاری دهند (Chen et al., 2009).</p><p id="29971f41-0f0b-8187-ad96-dac144f3a270" class="">مردمان کشورهای همسایه ایران و عراق به دلیل پیوندهای عمیق تاریخی، مذهبی و فرهنگی، اشتراکات بسیاری دارند که از مرزهای مشترک، دین و سنت‌های مشابه آن‌ها نشأت می‌گیرد. در هر دو کشور، ارزش‌هایی مانند خانواده‌محوری، مهمان‌نوازی و رفتارهای مبتنی بر جامعه نقش محوری در شکل‌دهی سبک زندگی ایفا می‌کنند. این ویژگی‌ها تأثیر قابل توجهی بر عادات مصرف‌کنندگان، از جمله روش‌های خرید و پرداخت، داشته و حس اعتماد به برندهای آشنا و تأیید اجتماعی را تقویت می‌کنند (Ahouie &amp; Tefagh, 2024). این امر باعث می‌شود که رویکرد مصرف‌کنندگان در مواجهه با فناوری‌های جدید محتاطانه‌تر باشد. به عبارت دیگر، میراث مشترک فرهنگی، رفتار و ترجیحات کاربران در هر دو کشور را تحت تأثیر قرار داده است.</p><p id="29971f41-0f0b-81ad-a800-ddce069be7f7" class="">با وجود این شباهت‌ها، ایران و عراق در پذیرش فناوری تفاوت‌های چشمگیری دارند (Kemp, 2024b, 2024c). ایران به دلیل برخورداری از زیرساخت دیجیتال پیشرفته‌تر، به‌عنوان یکی از پیشروان منطقه در تجارت الکترونیک و پرداخت‌های دیجیتال شناخته شده است. این پیشرفت به عواملی همچون تحصیلات، دسترسی گسترده به اینترنت، و سرمایه‌گذاری‌های قابل توجه در بخش فناوری نسبت داده می‌شود (Sadat Meidani, 2024). در مقابل، عراق هنوز در مراحل اولیه شکل‌گیری زیرساخت‌های دیجیتال خود قرار دارد. محدودیت‌های زیرساختی و عدم دسترسی گسترده به فناوری باعث شده، که نرخ پذیرش خرید آنلاین و پرداخت‌های دیجیتال در این کشور پایین‌تر باشد (<em>Technology and Innovation in Iraq: A Market Assessment of Tech Sector Businesses in Iraq</em>, 2019). این تفاوت‌ها نشان‌دهنده طیف گسترده‌ای از تعاملات فناوری در این دو کشور است و نگرش‌های فرهنگی متفاوت نسبت به نوآوری و ریسک‌پذیری در تصمیم‌گیری را بازتاب می‌دهد.</p><p id="29971f41-0f0b-810e-9ce8-d360a0d5ffcd" class="">مطالعه و تحلیل این فرهنگ‌ها می‌تواند بینش‌های ارزشمندی در خصوص تأثیر بافت فرهنگی بر رفتار دیجیتال ارائه دهد. درک شباهت‌ها و تفاوت‌ها میان ایران و عراق به طراحی راه‌حل‌های سفارشی برای سکو‌های تجارت الکترونیک و پرداخت دیجیتال کمک می‌کند. این راه‌حل‌ها باید به گونه‌ای باشند که هم با ارزش‌های مشترک این دو کشور سازگار باشند و هم چالش‌های متمایز محلی را برطرف کنند. چنین مطالعاتی زمینه را برای ایجاد اکوسیستم‌های دیجیتال فراگیر فراهم می‌کند. این اکوسیستم‌ها می‌توانند با بهره‌گیری از نقاط قوت فرهنگی مشترک و نوآوری برای رفع نیازهای محلی، به تسریع رشد اقتصادی و افزایش پذیرش فناوری دیجیتال در هر دو کشور کمک کنند.</p><p id="29971f41-0f0b-815f-9f73-f9470623d7cb" class=""><strong>فقدان مطالعات تجربی در بررسی رفتار مصرف‌کنندگان در خرید آنلاین</strong></p><p id="29971f41-0f0b-8158-8dad-fc1b07944ec2" class="">همانگونه که پیش‌تر اشاره شد، با وجود افزایش تحقیقات در حوزه خرید آنلاین سفر، همچنان شکاف‌های قابل توجهی در درک رفتار مصرف‌کنندگان در این زمینه وجود دارد و یکی از این شکاف‌ها، کمبود رویکردهای تجربی در مطالعات موجود است (Sun et al., 2020; Wattanacharoensil &amp; La-ornual, 2019). بیشتر این تحقیقات به مدل‌های رفتاری مبتنی بر روش‌های مشاهده‌ای یا نظرسنجی متکی هستند که به‌تنهایی نمی‌توانند روابط علی میان عوامل روان‌شناختی و رفتار خرید را به‌طور دقیق آشکار کنند. طرح‌های پژوهشی تجربی می‌توانند با ارائه امکان دستکاری متغیرها و مشاهده اثرات آن‌ها بر فرآیند تصمیم‌گیری کاربران، بینش‌های عمیق‌تر و دقیق‌تری فراهم کنند (Sun et al., 2020). این مطالعات تجربی می‌توانند شکاف موجود را پر کرده و به درک فرآیندهای ذهنی اساسی که رفتار کاربران و تصمیمات آن‌ها را در خریدهای آنلاین سفر تحت تأثیر قرار می‌دهند، کمک کنند.</p><p id="29971f41-0f0b-8148-a059-fb1cee56cf37" class="">یکی از روش‌های نوین و قدرتمند در رویکرد آزمایشگاهی، بررسی تجربه خرید آنلاین و تحلیل رفتار کاربران، استفاده از سیستم‌های ردیابی حرکات چشم<a href="about:blank#fn15">15</a> است. این روش با جمع‌آوری داده‌های لحظه‌ای حرکات چشم کاربران، اطلاعات ارزشمندی در مورد نحوه تعامل بصری آن‌ها با رابط‌های تصویری آنلاین ارائه می‌دهد. ردیابی حرکات چشم می‌تواند الگوهای توجه، بار شناختی، و فرآیندهای تصمیم‌گیری کاربران را آشکار کرده و برای تحلیل رفتار آن‌ها اطلاعاتی کلیدی فراهم کند (Duchowski, 2017). یکی از کاربردهای اصلی این روش در تجارت الکترونیک، شناسایی مناطق کلیدی توجه<a href="about:blank#fn16">16</a> است (Poole &amp; Ball, 2006). این مناطق بخش‌هایی از یک رابط کاربری هستند که بیشترین توجه کاربران را به خود جلب می‌کنند. ردیابی حرکات چشم به پژوهشگران این امکان را می‌دهد که مسیرهای حرکتی چشم کاربران را ارزیابی کرده و تأثیر طراحی رابط‌ها را بر رفتار آن‌ها تحلیل کنند. در حوزه تجارت الکترونیک، ردیابی حرکات چشم به‌طور گسترده برای بهینه‌سازی چیدمان محصولات، ساده‌سازی مسیرهای ناوبری کاربران، و بهبود تجربه کاربری مورد استفاده قرار می‌گیرند. این روش به کسب‌وکارها کمک می‌کند تا طراحی‌هایی مناسب‌تر از لحاظ کاربرمحوری ایجاد کنند و رضایت کاربران را افزایش دهند (Wedel &amp; Pieters, 2006).</p><p id="29971f41-0f0b-81c1-a0c7-f1e065ff04d8" class="">با وجود استفاده گسترده از تکنیک ردیابی حرکات چشم در تجارت الکترونیک، به‌کارگیری این فناوری برای تحلیل تصمیم‌گیری کاربران در خرید آنلاین و ارتباط دوسویه آن با بار کاری شناختی در تجرب‌های خرید آنلاین سفر مغفول مانده است. صنعت سفر به دلیل پیچیدگی بالا و دخیل بودن عوامل احساسی منحصربه‌فرد، از سایر حوزه‌های تجارت الکترونیک متمایز است. فرآیند خرید آنلاین سفر شامل تصمیم‌گیری‌های چندلایه‌ای مانند انتخاب مقاصد، وسایل سفر، نوع سفر، مقایسه برنامه‌های سفر، و ارزیابی قیمت‌ها و نظرات کاربران است (Kim et al., 2011). مطالعات موجود عمدتاً بر سکو‌های عمومی تجارت الکترونیک متمرکز هستند و کمتر به ویژگی‌های منحصربه‌فرد سفر پرداخته‌اند. به‌طور خاص، چالش‌های شناختی مرتبط با مقایسه محتوای پویا<a href="about:blank#fn17">17</a> – مانند جداول زمان‌بندی پروازها یا بسته‌های ترکیبی سفر – در این مطالعات نادیده گرفته شده است. این چالش‌ها شامل حجم زیاد اطلاعات و بار شناختی بالایی است که کاربران در هنگام استفاده از این سکو‌ها تجربه می‌کنند.</p><p id="29971f41-0f0b-8128-b43f-d2bb50358296" class="">یکی دیگر از شکاف‌های پژوهشی در این حوزه، کمبود تحقیقات در مورد تعامل میان حرکات چشم و واکنش‌های احساسی کاربران در طول خرید آنلاین سفر است. خرید سفر غالباً با محرک‌های احساسی خاصی، از جمه: آرزوها و اهداف شخصی یا حتی اضطراب ناشی از برنامه‌ریزی سفر، همراه است. با این حال، این محرک‌های احساسی همچنان به‌طور کامل بررسی نشده‌اند (Pan et al., 2007).</p><p id="29971f41-0f0b-814a-be6c-dd9d2ed44e6e" class="">پیشرفت و کثرت روزافزون سکو‌های آنلاین گردشگری، شیوه‌ی برنامه‌ریزی و خرید سفر را برای مصرف‌کنندگان دگرگون کرده است (Hong et al., 2004). این تحول چالش‌ها و فرصت‌های جدیدی را در زمینه‌ی درک رفتار کاربران، و کارکردهای شناختی آن‌ها نظیر بار شناختی و فرآیندهای تصمیم‌گیری به همراه آورده است. پژوهش‌های بسیاری به بررسی این موضوعات پرداخته و بینش‌هایی درباره‌ی تعامل مسافران با محیط‌های آنلاین و روش‌های بهینه‌سازی تجربه‌ی کاربری و بهینه‌سازی تصمیم‌گیری در راستای نیازهای آن‌ها ارائه کرده‌اند.</p><p id="29971f41-0f0b-81b6-87b8-d5f4bf022dac" class="">تصمیم‌گیری در آژانس‌های مسافرتی آنلاین تحت تأثیر تعامل پیچیده‌ای از عوامل قرار دارد که ترکیبی از واکنش‌های شناختی و عاطفی را در مصرف‌کننده ایجاد می‌کند و رفتار آن‌ها را شکل می‌دهد (Chen et al., 2009; Jo et al., 2021; Lyons, 2006). پژوهش‌ها نشان داده‌اند که عدم قطعیت نقش مهمی در تصمیم‌گیری مشتریان ایفا می‌کند و به‌کارگیری راهبردهای کاهش ریسک مانند ارائه‌ی اطلاعات شفاف، قابل اعتماد و معتبر ضروری است (Karl, 2018; Park et al., 2007; Tanford et al., 2012). اعتمادسازی که ارتباط مستقیم و تنگاتنگی با کیفیت خدمات و سهولت استفاده دارد، به‌عنوان یکی از عناصر اساسی در رفع نگرانی کاربران شناسایی شده است (Ng et al., 2006; Pikkemaat, 2019; Wen, 2009) و مطالعات به اهمیت پایداری خدمات و اعتبار نظرات مشتریان در ایجاد آن تأکید دارند (Anna et al., 2019; Zhou et al., 2024).</p><p id="29971f41-0f0b-816e-baaf-c8a57faae70c" class="">تصمیم‌گیری‌های مرتبط با خرید سفر به صورت آنلاین اغلب مستلزم پردازش حجم گسترده‌ای از اطلاعات است. مهم‌ترین عامل در فرآیندهای تصمیم‌گیری خرید سفر را می‌توان به عوامل مربوط به هزینه‌ مانند میزان قیمت، تخفیف‌ها یا شفافیت در قیمت‌گذاری نسبت داد (Ciftci et al., 2020; Hassanli et al., 2013; Song et al., 2021; Tanford et al., 2012; Zhou et al., 2024). پژوهش تانفورد و همکاران (Tanford et al., 2012) نشان می‌دهد که شفافیت قیمت می‌تواند به وسیله کاهش عدم قطعیت، فرآیند تصمیم‌گیری را ساده کند، اما در صورتی که ساختار قیمت‌گذاری مناسب نباشد می‌تواند میزان نیاز به تلاش شناختی/ بار کاری شناختی را افزایش دهد.</p><p id="29971f41-0f0b-8157-9969-da19e322cd18" class="">عوامل دیگری مانند نحوه‌ی ارائه‌ی اطلاعات (Ozdipciner et al., 2010; Park et al., 2018; Pikkemaat, 2019) نیز نقش مهمی در رفتار مصرف‌کننده و فرآیند تصمیم‌گیری ایفا می‌کنند. پژوهش ون (Wen, 2009) بیان می‌کند که ارائه‌ی اطلاعاتی که هر نیازهای لذت‌جویی و کاربردی کاربران را هم‌زمان برآورده کند، یکی از مهم‌ترین ویژگی‌ها در آژانس‌های مسافرتی آنلاین است.</p><p id="29971f41-0f0b-81de-8aab-fe7072ddf480" class="">موضوع مهم دیگر به تعامل اطلاعات در محیط‌های تصمیم‌گیری پیچیده مانند صنعت رزرو آنلاین سفر مربوط می‌شود (Samantra, 2012; Savin et al., 2021; Song et al., 2021). این تعاملات را می‌توان با دیدگاه مرحله‌ی پیش‌سفر در مدل‌های تصمیم‌گیری چندمرحله‌ای مورد بررسی قرار داد (Park et al., 2018). همان‌طور که در پژوهش‌های قبلی مانند نگ و همکاران (Ng et al., 2006) و یا کارل (Karl, 2018) مطرح شده، در این شرایط هر دو عامل حجم و محتوای اطلاعات بسیار مهم است. پژوهش نگ و همکاران (Ng et al., 2006) بر اهمیت تخصص مشاوران، قیمت‌گذاری و گزینه‌های بسته‌بندی در انتخاب آژانس مسافرتی تأکید دارد. پژوهش چیفتچی و همکاران (Ciftci et al., 2020) نیز نشان می‌دهد که تحلیل ترکیبی قیمت و نظرات مشتریان می‌تواند بر ترجیحات کاربران اثرگذار باشد. مطالعات حسنعلی (Hassanli et al., 2013) و پارک و همکاران (Park et al., 2007) بر عواملی مانند سهولت استفاده، محتوا، امنیت و حریم خصوصی تمرکز دارند. اما باید توجه داشت که حجم بالای اطلاعات نیز می‌تواند فرآیند تصمیم‌گیری را مختل کند (Kim et al., 2020; Tanford et al., 2012). در این موارد، تکنیک‌هایی مانند تقسیم‌بندی اطلاعات ممکن است کارآمد باشد؛ به‌عنوان‌مثال، پژوهش ون و همکاران (Wen et al., 2021) نشان می‌دهد که چارچوب بسته‌بندی افزایشی – افزودن نیازمندی‌ها به سبد خرید در مراحل مختلف – به قصد خرید بالاتری منجر می‌شود.</p><p id="29971f41-0f0b-8184-b87b-d9629f9567e5" class="">رزرو آنلاین سفر دارای ابعاد گوناگون و گسترده‌ای است که هر کدام پیچیدگی‌های خاص خود را دارند. بدنه گسترده‌ای از پژوهش‌ها در حوزه گردشگری نیز به بررسی رفتار کلی کاربران در سکوهای رزرو آنلاین سفر اختصاص دارد که در این میان به پژوهش زکی (Zaki, 2016)، آنا و همکاران (Anna et al., 2019) و یا دل کیاپا (Del Chiappa, 2013) اشاره کرد. از سوی دیگر عنوان‌های پژوهشی در زمینه‌ی رزرو آنلاین هتل یا خرید بلیط به تنهایی نیز به وفور یافت می‌شوند؛ به عنوان مثال پژوهش دروسیوتو (Drousiotou, 2014) و چیفتچی و همکاران (Ciftci et al., 2020) بر تصمیم‌گیری کاربران در رزرو آنلاین هتل متمرکز است. بخش دیگری از تحقیقات نیز مانند حسنعلی و همکاران (Hassanli et al., 2013) و نگ و همکاران (Ng et al., 2006) به آژانس‌های مسافرتی سنتی پرداخته‌اند.</p><p id="29971f41-0f0b-8199-a7e7-d673fe111fec" class="">در این میان به بسته‌های سفر، علی‌رغم اهمیت کاربردی و بازار رو به رشد آن (Statista, 2024) توجه مناسبی نشده است (Tanford et al., 2012). تحقیقات معدودی که به موضوع بسته‌های سفر پرداخته‌اند مانند سانگ و همکاران (Song et al., 2021)، تانفورد و همکاران (Tanford et al., 2012) و ون و همکاران (Wen et al., 2021) نیز بیشتر بر جنبه قیمت‌گذاری و اثر عوامل مرتبط با هزینه پرداخته‌اند. پژوهش پای و آنانتاکومار (Pai &amp; Ananthakumar, 2017) یکی از معدود پژوهش‌های کلی‌نگر به موضوع تورهای سفر – نوعی بسته سفر– است. این پژوهش اهمیت عواملی مانند مقصد، فصل، روش حمل و نقل، کیفیت اقامت و قیمت بسته را بر اساس ویژگی‌های جمعیت‌شناختی، در کاربران هندی بررسی کرده است.</p><p id="29971f41-0f0b-8197-9574-f0a7543343c4" class="">از سوی دیگر عوامل جمعیت‌شناختی نیز پیچیدگی بیشتری به درک فرآیند تصمیم‌گیری اضافه می‌کنند. در حالی که برخی مانند پیکمات (Pikkemaat, 2019) داده‌های دموگرافیک را بی‌ارتباط با اهداف پژوهشی خود یافته‌اند، بسیاری دیگر مانند پینتو و کاسترو(Pinto &amp; Castro, 2019) بر داده‌های جمعیت‌شناختی تمرکز دقیقی کرده‌اند. مطالعاتی مانند تالوار (Talwar et al., 2020) و پینتو و کاسترو (Pinto &amp; Castro, 2019) سن را به‌عنوان عامل جمعیتی مهم در تصمیم‌گیری خرید گردشگران برجسته کرده‌اند، در حالی که دیگر مطالعات مانند کارل (Karl, 2018) و حسنعلی و همکاران (Hassanli et al., 2013) بر عوامل مرتبط با وضعیت اجتماعی و هوانگ و مو (Huang &amp; Mou, 2021) بر تفاوت‌های جنسیتی تأکید داشته‌اند. رویکرد جالبی که توسط کیم و همکاران (Kim et al., 2020) اتخاذ شده، تمرکز بر انواع مسافران (در این مورد خانواده در مقابل زوج) به‌عنوان محور اصلی پژوهش است.</p><p id="29971f41-0f0b-8157-a58f-d19e3e3d328f" class="">ولی با وجود تأکید و توجه این پژوهش‌ها به عوامل جمعیت‌شناختی، تعداد کمی از مطالعات دیدگاه بین‌فرهنگی را به‌ویژه در منطقه‌ی خاورمیانه و شمال آفریقا بررسی کرده‌اند. با تمرکز بر ظرایف فرهنگی، این مطالعه به درک چگونگی تأثیر هنجارهای محلی بر تعامل کاربران با پلتفرم‌های سفر غنا می‌بخشد. داده‌های این مطالعه را می‌توان با پژوهش‌های قبلی مقایسه کرد که عوامل تصمیم‌گیری را در کشورهایی مانند ایتالیا (Del Chiappa, 2013)، چین (Wen et al., 2021)، پرتغال (Pinto &amp; Castro, 2019)، بریتانیا (Lyons, 2006) و بسیاری دیگر بررسی کرده‌اند. در این خصوص مطالعه‌ی اوزدیپسینر و همکاران (Ozdipciner et al., 2010) که مطالعه‌ای بین ملیتی در مسافران به مقصد ترکیه است، ارزش ویژه‌ای دارد؛ زیرا ترکیه یکی از مقاصد محبوب گردشگران ایرانی و عراقی است. همچنین لازم به ذکر است که مطالعه‌ی حسنعلی و همکاران (Hassanli et al., 2013) عوامل انتخاب ایرانیان در آژانس‌های مسافرتی سنتی را مورد بررسی قرار داده است.</p><p id="29971f41-0f0b-8117-a833-da331c10b0a6" class="">بخش مهمی از هسته‌ی پژوهش حاضر، نوآوری روش‌شناختی است. روش‌های سنتی مانند نظرسنجی‌ها و مصاحبه‌ها با وجود ارزشمندی، اغلب نمی‌توانند تعاملات لحظه‌ای کاربران با محتوای پویا را ثبت کنند. اسکات و همکاران (Scott et al., 2017) کاربرد ردیابی چشمی در شناسایی نقاط تمرکز توجه بر وب‌سایت‌های استاتیک گردشگری را نشان داده‌اند. مطالعات دیگری مانند دروسیوتو (Drousiotou, 2014) نیز پیچیدگی‌های تصمیم‌گیری تحت فشار شناختی را روشن کرده‌اند. فناوری ردیابی چشمی دیدگاهی دقیق از نحوه‌ی تعامل کاربران با عناصر رابط کاربری ارائه می‌دهد و الگوهایی مانند تمرکز بر قیمت‌ها، ویژگی‌های اتاق و طراحی بصری را آشکار می‌کند. همچنین اسکات و همکاران (Scott et al., 2017)، در بررسی جامع خود از تحقیقات ردیابی چشمی در گردشگری، بر تطبیق‌پذیری این روش در تحلیل رفتار کاربران در زمینه‌های پویا و غیرپویا تأکید دارند.</p><p id="29971f41-0f0b-81ce-85a8-ec3094f95ac9" class="">با این حال، تعداد کمی از مطالعات مانند اسکات (Scott et al., 2017)، ساوین (Savin et al., 2021) و دروسیوتو (Drousiotou, 2014) ابزارهای زیست‌سنجی را مد نظر قرار داده‌اند و بخش قابل توجهی از بدنه‌ی پژوهشی موجود درباره‌ی تصمیم‌گیری‌های آنلاین سفر، برای ارزیابی رفتار کاربران، همچنان به روش‌هایی مانند نظرسنجی‌ها (Song et al., 2021; Talwar et al., 2020) همراه با مدل‌سازی‌های آماری (Karl, 2018; Pinto &amp; Castro, 2019; Wen et al., 2021)، وابسته است. برخی پژوهش‌ها از روش‌های دیگری مانند مدل‌سازی‌های ریاضیاتی (Samantra, 2012)، مشاهدات و تست‌های کاربردپذیری (Huang &amp; Mou, 2021; Park et al., 2018)، مصاحبه‌ها (Ng et al., 2006) یا مرور ادبیات (Lyons, 2006; Zhou et al., 2024) برای ارائه‌ی بینش‌های جدید بهره برده‌اند. اگرچه این روش‌ها بینش‌های ارزشمندی ارائه می‌دهند، اما اغلب قادر به ثبت جزئیات آنی تعاملات کاربران با محتوا نیستند (Drousiotou, 2014). با رفع محدودیت‌های روش‌های سنتی، این پژوهش به دنبال پیشبرد یکی از اهداف این پژوهش، پیشرفت علمی کاربرد ردیابی چشمی و ابزارهای بیومتریک، به‌ویژه در زمینه‌هایی با تصمیم‌گیری چندمعیاری و تنوع فرهنگی است.</p><p id="29971f41-0f0b-81e0-92ef-df9b06b8e5f6" class="">بسیاری از تحقیقات با رویکرد کاربردی به حل معضلات تجربه کاربر در محیط‌های پیچیده از جمله رزرو آنلاین سفر پرداخته‌اند. لمون و ورهوف (Lemon &amp; Verhoef, 2016) با در نظر گرفتن ابعاد شناختی، عاطفی، رفتاری و اجتماعی با استفاده از نقشه مسیر مشتری ابعاد بازاریابی تجربه کاربر را بررسی کرده است. لیونز (Lyons, 2006) و حسنعلی و همکاران (Hassanli et al., 2013) راهبردهای شخصی‌سازی را در جهت بهبود تجربه کاربر پیشنهاد می‌دهند و شفافیت قیمتی در بسته‌های سفر، پیشنهادی است که تانفورد ارائه می‌کند. ون (Wen, 2009) و هوانگ (Huang &amp; Mou, 2021) کاربردپذیری سکوها و وب‌سایت‌ها را مورد مطالعه قرار داده‌اند. ژو و همکاران (Zhou et al., 2024) پیشنهادات آینده‌نگرانه‌ای در استفاده از هوش مصنوعی و بلاک‌چین برای پیشرفت در صنعت گردشگری ارائه می‌کنند. این تحقیقات نشان از اقبال علمی به تجربه کاربر و تجربه مشتری دارند و پژوهش حاضر نیز در همین راستا در تلاش است تا به پیش‌برد نظری و کاربردی طراحی بالأخص در حوزه گردشگری کمک رساند.پژوهش حاضر با ترکیب علوم شناختی و علوم رفتاری مبتنی بر طراحی تجربه‌ی کاربری و تحلیل فرهنگی، مسیرهای جدیدی را برای درک و بهبود</p><p id="29971f41-0f0b-818f-b8fa-f479a68e1815" class="">تصمیم‌گیری‌های سفر فراهم می‌کند. با توجه به فقدان روش‌های تحلیل شناختی در مطالعات پیشین و به‌کارگیری روش‌شناسی‌های پیشرفته، چارچوب جامعی برای کاهش بار شناختی، تقویت اعتماد و بهینه‌سازی قابلیت استفاده در پلتفرم‌های دیجیتال ارائه می‌دهد. با تمرکز بر منطقه‌ی خاورمیانه و شمال آفریقا و یکپارچه‌سازی داده‌های رفتاری لحظه‌ای، این مطالعه نه تنها شکاف‌های حیاتی در ادبیات را پر می‌کند، بلکه بینش‌های عملی ارائه می‌دهد که می‌توانند تجربه‌ی سفر آنلاین را برای میلیون‌ها کاربر در سراسر جهان متحول کنند.</p><p id="29971f41-0f0b-817d-a9b1-f9eb9a62b6c6" class="">با توجه به مقدمه پیشگفت،‌ برای رفع این شکاف‌ها، هدف اصلی پژوهش حاضر، ارتقای تجربه کاربری و بهینه کردن فرآیند تصمیم‌گیری در خرید آنلاین بسته‌های سفر با استفاده از رهیافت‌های بیومتریک (داده‌های ردیابی چشم) و داده‌های رفتاری است. خرید بسته‌های سفر تجربه‌ای ذاتاً پیچیده است، زیرا کاربران باید حجم زیادی از اطلاعات پویا و آنی – از جمله قیمت‌ها، برنامه‌های سفر، و نظرات کاربران – را پردازش کنند (Drousiotou, 2014; Kim et al., 2011). این فرآیند معمولاً تحت شرایط حساس به زمان انجام می‌شود و فشار شناختی زیادی بر کاربران وارد می‌کند.</p><p id="29971f41-0f0b-8109-8fac-c8ff6e512936" class="">فرض پژوهش حاضر بر این است:</p><ol type="1" id="29971f41-0f0b-81e4-b16c-ff4ff501d3e3" class="numbered-list" start="1"><li>که بهبود طراحی مسیر تجربة مشتری باعث، افزایش نرخ بهینه تصمیم‌گیری خواهد شد.</li></ol><ol type="1" id="29971f41-0f0b-815d-9967-ec47b5b999da" class="numbered-list" start="2"><li>طراحی بهینه ناوبری در مسیر تجربة خرید منجر به کاهش بار شناختی کاربران می‌شود.</li></ol><p id="29971f41-0f0b-819e-919a-e66381dc9f27" class=""><strong>متغیر مستقل میزان اطلاعات</strong></p><p id="29971f41-0f0b-8103-963c-fe1d72809366" class=""><em>تعریف کاربردی:</em> این متغیر به مقدار و نوع اطلاعاتی که به کاربران نمایش داده می‌شود اشاره دارد. در دو حالت زیاد (اطلاعات کامل شامل قیمت، رتبه‌بندی، نظرات کاربران و ویژگی‌ها) و کم (فقط اطلاعات اصلی مانند نام پرواز و هتل و قیمت) قرار می‌گیرد.</p><p id="29971f41-0f0b-81c3-9fa4-edb6dc78a0ec" class=""><strong>متغیر وابسته فرآیند تصمیم‌گیری</strong></p><p id="29971f41-0f0b-8133-8b5e-ef552789f81c" class=""><em>تعریف کاربردی:</em> این متغیر به نوع فرآیند تصمیم‌گیری که کاربران طی آن به انتخاب می‌پردازند، اشاره دارد. در فرآیند یک‌مرحله‌ای، کاربران باید هر دو انتخاب (پرواز و هتل) را در یک صفحه مشاهده کنند، در حالی که در فرآیند دو‌مرحله‌ای، ابتدا پرواز و سپس هتل انتخاب می‌شود.</p><p id="29971f41-0f0b-812e-b0d0-cdf248000c2b" class=""><em>تعریف عملیاتی:</em> برای گروه‌های مختلف، در فرآیند یک‌مرحله‌ای، کاربران به یک صفحه انتقال می‌یابند که شامل هر دو گزینه (پرواز و هتل) است و باید به صورت همزمان یک پکیج انتخاب کنند. در فرآیند دو‌ مرحله‌ای، ابتدا کاربران پرواز را انتخاب می‌کنند، سپس به صفحه هتل منتقل می‌شوند (De Cannière et al., 2009).</p><p id="29971f41-0f0b-8164-b034-cf3d3d0bc735" class=""><strong>متغیر وابسته بار شناختی</strong></p><p id="29971f41-0f0b-8126-99d9-ce53fee95e7d" class=""><em>تعریف کاربردی:</em> میزان انرژی ذهنی مورد نیاز برای پردازش اطلاعات در فرآیند تصمیم‌گیری. به عبارتی، بار شناختی میزان سختی پردازش اطلاعات و تصمیم‌گیری است.</p><p id="29971f41-0f0b-814d-a398-c1329ce32d6d" class=""><em>تعریف عملیاتی:</em> بار شناختی با استفاده از مقیاس(Hart &amp; Staveland, 1988) NASA-TLX در شش بخش شامل تقاضای ذهنی، تقاضای فیزیکی، فشار زمانی، عملکرد، تلاش و سرخوردگی ارزیابی می‌شود. همچنین از معیارهای ردیابی چشم مانند قطر مردمک، مدت زمان تثبیت و فرکانس ساکاد چشم نیز شامل ارزیابی‌هایی از میزان فشار و دشواری فرآیند تصمیم‌گیری است.</p><p id="29971f41-0f0b-8142-81cf-c3a9a0dd30d3" class=""><strong>متغیر وابسته رضایت از خرید</strong></p><p id="29971f41-0f0b-813f-b6f7-cf2ce37c3276" class=""><em>تعریف کاربردی:</em> احساس خوشایندی که کاربر پس از فرآیند انتخاب و خرید احساس می‌کند.</p><p id="29971f41-0f0b-815d-b888-c59cdb70aaec" class=""><em>تعریف عملیاتی:</em> رضایت با استفاده از مقیاس‌های مختلف نظرسنجی نظیر مقیاس رضایت از سیستم (SUS) یا مقیاس رضایت مشتری (CSAT) اندازه‌گیری می‌شود (Angelova &amp; Zekiri, 2011; Vlachogianni &amp; Tselios, 2022).</p><p id="29971f41-0f0b-81ad-97a2-ed1200940326" class=""><strong>متغیر کنترلی تفاوت‌های فرهنگی (عراق و ایران)</strong></p><p id="29971f41-0f0b-8190-87ac-c9306794a36b" class=""><em>تعریف کاربردی:</em> تفاوت‌های فرهنگی در اولویت‌بندی اطلاعات و فرآیندهای تصمیم‌گیری بین کاربران عراقی و ایرانی.</p><p id="29971f41-0f0b-81bb-bd10-f5cc4cf6d365" class=""><em>تعریف عملیاتی:</em> این متغیر از طریق تحلیل‌های همبستگی و تحلیل واریانس دوطرفه بررسی می‌شود تا تفاوت‌ها و شباهت‌ها در انتخاب اطلاعات (قیمت، رتبه‌بندی و نظرات) و فرآیند تصمیم‌گیری (یک‌مرحله‌ای یا دو‌مرحله‌ای) میان کاربران از دو کشور مختلف مشخص شود.</p><p id="29971f41-0f0b-8109-a9e9-c969198f46ef" class=""><strong>این پژوهش از منظر هدف کاربردی و از منظر روش از نوع پژوهش‌های کمی است. این پژوهش جز پژوهش‌های تجربی است و نمونه‌گیری این پژوهش از نوع غیراحتمالی در دسترس است.</strong></p><p id="29971f41-0f0b-8165-aaf3-e39f300796c4" class="">در دنیای خرید آنلاین، انتخاب بسته‌های ترکیبی پرواز و هتل به‌عنوان یکی از تصمیمات پیچیده برای مسافران به حساب می‌آید. عوامل متعددی می‌توانند بر این تصمیم‌گیری تأثیرگذار باشند، از جمله میزان و نوع اطلاعات در دسترس، فرآیند تصمیم‌گیری (یک مرحله‌ای یا دو مرحله‌ای) و تفاوت‌های فرهنگی بین مصرف‌کنندگان. این پژوهش به بررسی تأثیرات این عوامل در این فرآیند تصمیم‌گیری با استفاده از ردیابی چشم و نظرسنجی می‌پردازد. هدف این پژوهش بررسی این است که چگونه میزان و نوع اطلاعات، بر فرآیند تصمیم‌گیری و بار کاری شناختی بر کاربران (مصرف‌کنندگان از عراق و ایران) تأثیر می‌گذارند.</p><p id="29971f41-0f0b-815f-aab9-fc85491840ce" class="">این پژوهش از طراحی آزمایشی بین‌گروهی با چهار گروه آزمایش شامل: ۲ گروه (میزان اطلاعات: زیاد و کم) × ۲ گروه (فرآیند تصمیم‌گیری: یک مرحله‌ای و دو مرحله‌ای) بهره می‌برد که به بررسی تأثیر این عوامل بر فرآیند تصمیم‌گیری مصرف‌کنندگان از کشورهای عراق و ایران می‌پردازد.</p><ul id="29971f41-0f0b-81c1-b9aa-eed79dab1bad" class="bulleted-list"><li style="list-style-type:disc">شرکت‌کنندگان از دو گروه فرهنگی عراق و ایران به روش غیراحتمالی و در دستری انتخاب خواهند شد. هر گروه از شرکت‌کنندگان نیز به دو گروه تقسیم شده (مجموعا چهار گروه) و در هر گروه فرآیند تصمیم‌گیری ثابت خواهد بود. تعداد افراد هر گروه با استفاده از نرم‌افزار جی‌پاور ۴۸نفر با اندازه اثر ۰.۵، سطح معناداری ۰.۰۵، قدرت آزمون ۰.۸ (مجموعا ۴۸نفر، ۲۴ نفر ایرانی و ۲۴ نفر عراقی) محاسبه شده است.</li></ul><ul id="29971f41-0f0b-810d-9fb5-f7562233ea8f" class="bulleted-list"><li style="list-style-type:disc">تمامی شرکت‌کنندگان باید حداقل ۱۸ و حداکثر ۶۰ سال سن داشته باشند و به زبان فارسی یا عربی مسلط باشند.</li></ul><ul id="29971f41-0f0b-8198-83d1-c7b8e3a5c8e6" class="bulleted-list"><li style="list-style-type:disc">شرکت‌کنندگان باید ویژگی‌های جسمی مناسب برای شرکت در پژوهش نظیر بینایی کافی و توانایی تسلط بر رایانه را دارا باشند.</li></ul><ul id="29971f41-0f0b-8130-9fdd-cc2660d31a8d" class="bulleted-list"><li style="list-style-type:disc">میزان اطلاعات: در شرایط اطلاعات زیاد، شرکت‌کنندگان به تمامی اطلاعات مربوط به پرواز و هتل شامل قیمت، رتبه‌بندی، نظرات کاربران، ویژگی‌های و تصاویر دسترسی خواهند داشت. در شرایط اطلاعات کم، فقط اطلاعات اصلی نشان داده می‌شود.</li></ul><ul id="29971f41-0f0b-8160-8dcc-e9409620045b" class="bulleted-list"><li style="list-style-type:disc">ثابت بودن فرآیند تصمیم‌گیری: افراد حاضر در پژوهش در هر گروه فرهنگی به دو گروه به صورت تصادفی تقسیم خواهند شد. هر کدام از این گروه‌ها یا در شرایط فرآیند تصمیم‌گیری یک‌مرحله‌ای و یا دومرحله‌ای قرار خواهند گرفت. در فرآیند یک مرحله‌ای، شرکت‌کنندگان هر دو انتخاب (پرواز و هتل) را در یک صفحه مشاهده خواهند کرد و باید یک پکیج ترکیبی را انتخاب کنند. در فرآیند دو مرحله‌ای، ابتدا شرکت‌کنندگان باید پرواز را انتخاب کنند، سپس به صفحه‌ای برای انتخاب هتل هدایت می‌شوند.</li></ul><ul id="29971f41-0f0b-81b1-a820-fec269f88495" class="bulleted-list"><li style="list-style-type:disc">ابزار ردیابی چشم: از دستگاه ردیابی چشم برای اندازه‌گیری مدت زمان نگاه کردن به بخش‌های مختلف صفحه (مانند قیمت، رتبه‌بندی، تصاویر و غیره)، نقاط تثبیت و قطر مردمک استفاده خواهد شد. داده‌های به‌دست‌آمده از این ابزار به منظور اطلاعات مختلف و میزان بار شناختی در فرآیند تصمیم‌گیری کمک می‌کند.</li></ul><ul id="29971f41-0f0b-817c-afd3-d5b51be99c15" class="bulleted-list"><li style="list-style-type:disc">نظرسنجی‌ها: پس از هر شرایط، یک نظرسنجی کوتاه برای اندازه‌گیری بار شناختی (با استفاده از مقیاس NASA-TLX)، رضایت از خرید و تمایل به خرید انجام خواهد شد. همچنین یک نظرسنجی پس از پایان آزمایش شامل سوالات در مورد تفاوت‌های فرهنگی و اولویت‌های اطلاعاتی شرکت‌کنندگان خواهد بود.</li></ul><ol type="1" id="29971f41-0f0b-812c-a33d-e5e915468c12" class="numbered-list" start="1"><li>مرحله پیش‌آزمون: شرکت‌کنندگان فرم‌های رضایت‌نامه و پرسشنامه‌های پیش‌آزمون شامل اطلاعات جمعیت‌شناختی، عادات سفر و استفاده از تکنولوژی را پر خواهند کرد.</li></ol><ol type="1" id="29971f41-0f0b-8112-913f-e88416f2daef" class="numbered-list" start="2"><li>آزمایش اصلی: شرکت‌کنندگان به طور تصادفی در هر کدام از چهار شرایط قرار خواهند گرفت. هر شرکت‌کننده یک بار هر شرایط را تجربه خواهد کرد.</li></ol><ol type="1" id="29971f41-0f0b-819b-91d1-d3ae722afae7" class="numbered-list" start="3"><li>بعد از هر انتخاب، شرکت‌کنندگان نظرسنجی کوتاهی خواهند داشت.</li></ol><ol type="1" id="29971f41-0f0b-81e8-8858-ddb505ba2b7e" class="numbered-list" start="4"><li>هر شرایط شامل انتخاب پرواز و هتل به مدت ۴ تا ۶ دقیقه خواهد بود.</li></ol><ol type="1" id="29971f41-0f0b-8104-8d3c-c555c4db97e0" class="numbered-list" start="5"><li>از دستگاه‌های ردیابی چشم برای ثبت قطر مردمک چشم و مدت زمان تثبیت‌ها و مسیر نگاه به مناطق مختلف صفحه استفاده خواهد شد. در هر صفحه آزمایشی، بخش‌های مختلف مانند قیمت، رتبه‌بندی، تصاویر هتل و پرواز، و اطلاعات مربوط به زمان‌بندی و امکانات برجسته خواهند شد. برای هر صفحه، مناطق خاصی که مورد توجه قرار می‌گیرند، مانند اطلاعات قیمت، رتبه‌بندی و تصاویر هتل و پرواز، به‌طور پیش‌فرض تعریف خواهند شد. این داده‌ها به ما کمک خواهند کرد تا مشخص کنیم که شرکت‌کنندگان کدام بخش‌های اطلاعاتی را بیشتر بررسی کرده‌اند و کدام قسمت‌ها برایشان اولویت بیشتری داشته‌اند.</li></ol><ol type="1" id="29971f41-0f0b-811d-9310-c20511aa2a55" class="numbered-list" start="6"><li>شرکت‌کنندگان پس از هر شرایط آزمایشی به یک نظرسنجی کوتاه پاسخ خواهند داد که شامل ارزیابی‌هایی در زمینه بار شناختی با استفاده از مقیاس NASA-TLX، رضایت کلی از فرآیند انتخاب پکیج پرواز و هتل با استفاده از مقیاس رضایت از سیستم (SUS) یا مقیاس رضایت مشتری (CSAT)، و اعتماد و تمایل به خرید با استفاده از مقیاس‌های اعتماد به وب‌سایت یا برند خواهد بود. همچنین پس از پایان آزمایش، یک نظرسنجی جامع‌تر برای ارزیابی تجربیات کلی شرکت‌کنندگان و شناخت بیشتر تفاوت‌های فرهنگی و اولویت‌های اطلاعاتی آنان انجام خواهد شد. این نظرسنجی‌ها به ما کمک خواهند کرد تا تأثیرات فرآیندهای تصمیم‌گیری و میزان اطلاعات بر رضایت و تمایل به خرید را اندازه‌گیری کنیم و تفاوت‌های فرهنگی موجود را شناسایی نماییم.</li></ol><p id="29971f41-0f0b-8112-bdce-eb0150ec0665" class="">مقایسه بار شناختی: با استفاده از مقیاس NASA-TLX، میزان بار شناختی در شرایط مختلف مقایسه خواهد شد و داده‌های پرسشنامه توسط SPSS محاسبه خواهد شد.</p><p id="29971f41-0f0b-8178-ae50-f9ecbf3035fe" class="">مقایسه رضایت و تمایل به خرید: مقیاس رضایت و تمایل به خرید در شرایط مختلف آزمایشی مقایسه خواهد شد تا مشخص شود که آیا اطلاعات زیاد یا کم تأثیرات متفاوتی بر رضایت و تمایل به خرید دارند.</p><p id="29971f41-0f0b-8183-95a9-db32060423b3" class="">تفاوت‌های فرهنگی: با استفاده از تحلیل‌های همبستگی و تحلیل واریانس دوطرفه، تأثیر تفاوت‌های فرهنگی (عراق در مقابل ایران) بر ترجیحات اطلاعاتی، فرآیند تصمیم‌گیری و بار شناختی مقایسه خواهد شد.</p><p id="29971f41-0f0b-8173-984b-c8f09dcd59f9" class="">آنالیز واریانس (ANOVA): برای بررسی تفاوت‌ها بین شرایط مختلف آزمایشی و تأثیر آنها بر متغیرهای وابسته مانند زمان تصمیم‌گیری، رضایت و بار شناختی. همچنین از آنالیز واریانس دوطرفه برای بررسی تعامل بین فرآیند تصمیم‌گیری (یک مرحله‌ای یا دو مرحله‌ای) و میزان اطلاعات (زیاد یا کم) استفاده می‌شود.</p><p id="29971f41-0f0b-819f-bacb-f27b862cc2b9" class="">تحلیل همبستگی: برای بررسی رابطه بین مدت زمان توجه به اطلاعات مختلف و متغیرهای وابسته مانند رضایت و بار شناختی.</p><p id="29971f41-0f0b-81f5-9e80-fba82e2cd967" class="">مدل‌های رگرسیون: در صورت لزوم، از مدل‌های رگرسیونی برای پیش‌بینی رابطه میان ویژگی‌های مختلف (مانند اطلاعات زیاد یا کم، فرآیند تصمیم‌گیری) و نتایج مختلف (مثلاً تمایل به خرید، رضایت) استفاده خواهد شد.</p><p id="29971f41-0f0b-81b0-b122-e988a594dbdc" class="">با تحلیل داده‌های شرکت‌کنندگان از عراق و ایران، تفاوت‌های فرهنگی در انتخاب نوع اطلاعات (قیمت، رتبه‌بندی، نظرات) و ترجیحات برای فرآیند تصمیم‌گیری بررسی خواهد شد. این تحلیل می‌تواند تفاوت‌های اساسی در شیوه‌های تصمیم‌گیری و اولویت‌های مصرف‌کنندگان از دو فرهنگ مختلف را نشان دهد.</p><p id="29971f41-0f0b-814e-8dab-fa926560a133" class="">یکی از جنبه‌های نوآورانه پژوهش، استفاده از فناوری ردیابی چشم برای تحلیل دقیق رفتار کاربران است. در این روش، از دستگاه‌های ردیابی چشم برای شبیه‌سازی و تحلیل مسیرهای توجه بصری کاربران و مدت زمان نگاه به بخش‌های مختلف صفحه استفاده می‌شود. این فناوری به طور خاص در بررسی خرید آنلاین بسته‌های سفر کمتر به‌کار رفته است و به محققان این امکان را می‌دهد تا الگوهای توجه و تصمیم‌گیری کاربران را با دقت و صحت بیشتری شبیه‌سازی و تجزیه‌وتحلیل کنند. این رویکرد می‌تواند کمک شایانی به درک نحوه تعامل کاربران با اطلاعات پویا و پیچیده موجود در پلتفرم‌های خرید آنلاین سفر کند.</p><p id="29971f41-0f0b-81bb-b2cc-e5f13f080e29" class="">یکی دیگر از جنبه‌های نوآوری این پژوهش، تحلیل میان‌فرهنگی تفاوت‌ها و شباهت‌ها در رفتار کاربران از کشورهای مختلف است. در این تحقیق، تفاوت‌های فرهنگی میان کاربران عراقی و ایرانی در فرآیند تصمیم‌گیری و اولویت‌بندی اطلاعات مختلف (مانند قیمت، رتبه‌بندی، نظرات کاربران و غیره) بررسی می‌شود. این تحلیل به‌طور خاص به درک دقیق‌تر از تاثیر فرهنگ بر تصمیم‌گیری کمک می‌کند و می‌تواند منجر به ارائه راهکارهایی برای طراحی سکوهای خرید آنلاین سفر متناسب با نیازها و ترجیحات فرهنگی مختلف شود.</p><p id="29971f41-0f0b-81d0-bc15-cd5df5906340" class="">پژوهش حاضر همچنین به بررسی تاثیر فرآیندهای تصمیم‌گیری مختلف بر بار شناختی و رضایت کاربران می‌پردازد. به‌ویژه این‌که فرآیند تصمیم‌گیری یک‌مرحله‌ای و دو‌مرحله‌ای چگونه بر تصمیم‌گیری، بار شناختی و رضایت کاربران تاثیر می‌گذارد. این تحقیق با تحلیل تجربی این فرآیندها و بررسی تغییرات بار شناختی و رضایت در شرایط مختلف، نوآوری در طراحی تجربه کاربری را معرفی می‌کند.</p><p id="29971f41-0f0b-817f-a174-ffac4b1b7886" class="">پژوهش حاضر با هدف کاهش بار شناختی و بهبود فرآیند تصمیم‌گیری کاربران در خرید آنلاین بسته‌های سفر، به طراحی راه‌حل‌های کاربرمحور پرداخته است. این راه‌حل‌ها شامل طراحی بهینه رابط‌های کاربری برای ارائه اطلاعات به شیوه‌ای ساده‌تر و کاربرپسندتر است که می‌تواند موجب بهبود تجربه خرید آنلاین و افزایش رضایت کاربران شود. همچنین این طراحی‌ها به‌طور ویژه بر بهینه‌سازی مسیرهای تصمیم‌گیری در فرآیند خرید آنلاین تمرکز دارند.</p><p id="29971f41-0f0b-812e-aa46-f3bfc0f103ab" class="">این پژوهش به ایجاد محصولاتی کاربردی برای بهبود تجربه کاربری در خرید آنلاین بسته‌های سفر پرداخته است. از جمله این محصولات می‌توان به پیشنهادات طراحی رابط کاربری بهینه، ابزارهای تحلیلی برای ارزیابی رفتار کاربران، پلتفرم‌های تصمیم‌گیری مبتنی بر داده و نرم‌افزارهای اندازه‌گیری بار شناختی و رضایت از خرید اشاره کرد. این محصولات به تیم‌های طراحی و توسعه کمک می‌کنند تا فرآیند خرید آنلاین را ساده‌تر، کاربرپسندتر و متناسب با تفاوت‌های فرهنگی کاربران بهینه کنند، و در نتیجه به افزایش رضایت مشتریان و بهبود عملکرد کسب‌وکارهای گردشگری منجر شوند.</p><hr id="29971f41-0f0b-8108-aa92-c48538f6a3ed"/><ol type="1" id="29971f41-0f0b-8149-9143-d0bb01051f1e" class="numbered-list" start="1"><li>Cognitive Load<a href="about:blank#fnref1">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-8117-9253-fb4f9e6df741" class="numbered-list" start="2"><li>Customer Journey<a href="about:blank#fnref2">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-8168-9d19-ca6a8efad37f" class="numbered-list" start="3"><li>Bundling<a href="about:blank#fnref3">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-81f3-b656-fdf6326a37be" class="numbered-list" start="4"><li>Online Travel Agencies (OTAs)<a href="about:blank#fnref4">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-8162-8f9a-e32e27b23d06" class="numbered-list" start="5"><li>Refund<a href="about:blank#fnref5">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-8135-9212-de2560d7ba06" class="numbered-list" start="6"><li>Platforms<a href="about:blank#fnref6">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-81f9-b288-c26caf498a33" class="numbered-list" start="7"><li>Human-Computer Interaction (HCI)<a href="about:blank#fnref7">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-8151-8257-e4ce5241a33a" class="numbered-list" start="8"><li>Attention-Intention-Desire-Action (AIDA) Model<a href="about:blank#fnref8">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-8108-aa3d-d14d97dc7d82" class="numbered-list" start="9"><li>Customer Experience (CX)<a href="about:blank#fnref9">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-81bd-8dc7-e42dd444770b" class="numbered-list" start="10"><li>Touchpoints<a href="about:blank#fnref10">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-81dd-9abc-fe583280b985" class="numbered-list" start="11"><li>User Experience (UX)<a href="about:blank#fnref11">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-81bd-b7db-f6bdb528c8ee" class="numbered-list" start="12"><li>Conversion Rate<a href="about:blank#fnref12">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-8165-add5-ff7842e3d3c0" class="numbered-list" start="13"><li>Customer Journey Mapping<a href="about:blank#fnref13">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-81a1-917f-e6fec3f6540e" class="numbered-list" start="14"><li>Cognitive Demand<a href="about:blank#fnref14">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-81ba-b81d-debe017534b5" class="numbered-list" start="15"><li>Eye Tracking<a href="about:blank#fnref15">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-81ad-a485-c20a5804b81b" class="numbered-list" start="16"><li>Areas of Interest (AOIs)<a href="about:blank#fnref16">↩︎</a></li></ol><ol type="1" id="29971f41-0f0b-818a-9a05-e6ece7231dd9" class="numbered-list" start="17"><li>Dynamic<a href="about:blank#fnref17">↩︎</a></li></ol></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

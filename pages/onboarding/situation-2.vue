@@ -1,65 +1,55 @@
 <template>
   <div class="onboarding-container">
     <div class="onboarding-card">
-      <div class="situation-badge">Situation 2 of 2</div>
+      <div class="situation-badge">{{ t('onboarding.situation2.badge') }}</div>
       
-      <h1 class="title">Welcome to the Second Booking Task</h1>
+      <h1 class="title">{{ t('onboarding.situation2.title') }}</h1>
       
       <div class="instructions">
         <p class="intro">
-          Thank you for completing the first booking task! 
-          You will now complete your second travel booking scenario.
+          {{ t('onboarding.situation2.intro') }}
         </p>
 
         <div class="task-description">
-          <h2>Your Task:</h2>
+          <h2>{{ t('onboarding.situation2.taskTitle') }}</h2>
           <p>
-            Again, imagine you are planning a trip from <strong>{{ departureCity }}</strong> to <strong>Istanbul</strong> 
-            for 3 nights. Your goal is to book {{ bookingType }} that best suits your needs.
+            {{ t('onboarding.situation2.taskDescription', { city: departureCity, type: bookingType }) }}
           </p>
         </div>
 
         <div class="process-description">
-          <h2>How it works:</h2>
-          <p v-if="isCombined">
-            You will see <strong>complete travel packages</strong> (flight + hotel combined). 
-            Select the package that appeals to you most.
-          </p>
-          <p v-else>
-            You will select your travel in <strong>two steps</strong>:
-            <br>1. First, choose your preferred flight
-            <br>2. Then, choose your preferred hotel
-          </p>
+          <h2>{{ t('onboarding.situation2.processTitle') }}</h2>
+          <p v-if="isCombined" v-html="t('onboarding.situation2.processCombined')"></p>
+          <p v-else v-html="t('onboarding.situation2.processSequential')"></p>
         </div>
 
         <div class="info-note">
           <div class="note-icon">ℹ️</div>
           <p>
-            <strong>Information Level:</strong> {{ infoLevelDescription }}
+            <strong>{{ t('onboarding.situation2.infoLevel') }}</strong> {{ infoLevelDescription }}
           </p>
         </div>
 
         <div class="whats-different">
-          <h3>What's Different:</h3>
+          <h3>{{ t('onboarding.situation2.whatsDifferent') }}</h3>
           <p>
-            The amount of information you'll see will be <strong>{{ infoChangeDescription }}</strong> 
-            compared to the first situation.
+            {{ infoChangeDescription }}
           </p>
         </div>
 
         <div class="important-notes">
-          <h3>Remember:</h3>
+          <h3>{{ t('onboarding.situation2.rememberTitle') }}</h3>
           <ul>
-            <li>Take your time to review the options</li>
-            <li>Choose as you would in a real booking situation</li>
-            <li>There are no right or wrong answers</li>
-            <li>Your eye movements will be tracked during the task</li>
+            <li>{{ t('onboarding.situation2.remember1') }}</li>
+            <li>{{ t('onboarding.situation2.remember2') }}</li>
+            <li>{{ t('onboarding.situation2.remember3') }}</li>
+            <li>{{ t('onboarding.situation2.remember4') }}</li>
           </ul>
         </div>
       </div>
 
       <button class="start-button" @click="handleStartSituation">
-        Start Situation 2
+        {{ t('onboarding.situation2.startButton') }}
       </button>
     </div>
   </div>
@@ -69,26 +59,25 @@
 const router = useRouter()
 const { condition, isCombined, getCurrentInfoLevel } = useExperimentCondition()
 const { startSituation } = useExperimentSession()
+const { t } = useI18n()
 
 if (!condition.value) {
   router.push('/')
 }
 
 const departureCity = computed(() => {
-  return condition.value?.culture === 'iranian' ? 'Tehran' : 'Baghdad'
+  return condition.value?.culture === 'iranian' ? t('cities.tehran') : t('cities.baghdad')
 })
 
 const bookingType = computed(() => {
-  return isCombined.value ? 'a travel package' : 'a flight and hotel'
+  return isCombined.value 
+    ? (condition.value?.culture === 'iranian' ? 'یک بسته سفر' : 'a travel package')
+    : (condition.value?.culture === 'iranian' ? 'یک پرواز و هتل' : 'a flight and hotel')
 })
 
 const infoLevelDescription = computed(() => {
   const level = getCurrentInfoLevel()
-  if (level === 'high') {
-    return 'You will see detailed information including ratings, reviews, and amenities.'
-  } else {
-    return 'You will see essential information (names, prices, and times).'
-  }
+  return level === 'high' ? t('onboarding.situation2.infoHigh') : t('onboarding.situation2.infoLow')
 })
 
 const infoChangeDescription = computed(() => {
@@ -98,9 +87,9 @@ const infoChangeDescription = computed(() => {
   const secondLevel = condition.value.infoLevelOrder[1]
   
   if (firstLevel === 'low' && secondLevel === 'high') {
-    return 'more detailed'
+    return t('onboarding.situation2.moreDetailed')
   } else {
-    return 'more simplified'
+    return t('onboarding.situation2.moreSimplified')
   }
 })
 

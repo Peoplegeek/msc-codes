@@ -10,6 +10,7 @@
 @import './base/layout.css';
 @import './base/buttons.css';
 @import './base/states.css';
+@import './base/rtl.css';
 
 * {
   margin: 0;

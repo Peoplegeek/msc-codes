@@ -3,30 +3,29 @@
     <div class="completion-card">
       <div class="success-icon">🎉</div>
       
-      <h1 class="title">Experiment Complete!</h1>
+      <h1 class="title">{{ t('completion.title') }}</h1>
       
       <p class="message">
-        Thank you for participating in our travel booking decision-making study. 
-        You have successfully completed both situations!
+        {{ t('completion.message') }}
       </p>
 
       <div class="participant-summary">
-        <h2>Participant Information</h2>
+        <h2>{{ t('completion.participantTitle') }}</h2>
         <div class="summary-items">
           <div class="summary-item">
-            <span class="label">Participant ID:</span>
+            <span class="label">{{ t('completion.participantId') }}</span>
             <span class="value">{{ session?.participantId }}</span>
           </div>
           <div class="summary-item">
-            <span class="label">Culture:</span>
+            <span class="label">{{ t('completion.culture') }}</span>
             <span class="value">{{ cultureLabel }}</span>
           </div>
           <div class="summary-item">
-            <span class="label">Decision Process:</span>
+            <span class="label">{{ t('completion.decisionProcess') }}</span>
             <span class="value">{{ decisionProcessLabel }}</span>
           </div>
           <div class="summary-item">
-            <span class="label">Total Duration:</span>
+            <span class="label">{{ t('completion.totalDuration') }}</span>
             <span class="value">{{ formatDuration(totalDuration) }}</span>
           </div>
         </div>
@@ -34,56 +33,56 @@
 
       <div class="situations-summary">
         <div class="situation-card">
-          <h3>📋 Situation 1</h3>
+          <h3>📋 {{ t('completion.situation1') }}</h3>
           <div class="situation-info">
-            <p><strong>Information Level:</strong> {{ situation1InfoLevel }}</p>
-            <p><strong>Duration:</strong> {{ formatDuration(situation1Duration) }}</p>
+            <p><strong>{{ t('completion.infoLevel') }}</strong> {{ situation1InfoLevel }}</p>
+            <p><strong>{{ t('completion.duration') }}</strong> {{ formatDuration(situation1Duration) }}</p>
           </div>
           <div class="selection-details">
             <div v-if="situation1Package" class="package-info">
               <p>✈️ {{ situation1Package.flight.airline }} - ${{ situation1Package.flight.price }}</p>
               <p>🏨 {{ situation1Package.hotel.name }} - ${{ situation1Package.hotel.price }}</p>
-              <p class="total">Total: ${{ situation1Package.finalPrice }}</p>
+              <p class="total">{{ t('common.total') }}: ${{ situation1Package.finalPrice }}</p>
             </div>
             <div v-else-if="situation1Flight && situation1Hotel" class="sequential-info">
               <p>✈️ {{ situation1Flight.airline }} - ${{ situation1Flight.price }}</p>
               <p>🏨 {{ situation1Hotel.name }} - ${{ situation1Hotel.price }}</p>
-              <p class="total">Total: ${{ situation1Flight.price + situation1Hotel.price }}</p>
+              <p class="total">{{ t('common.total') }}: ${{ situation1Flight.price + situation1Hotel.price }}</p>
             </div>
           </div>
         </div>
 
         <div class="situation-card">
-          <h3>📋 Situation 2</h3>
+          <h3>📋 {{ t('completion.situation2') }}</h3>
           <div class="situation-info">
-            <p><strong>Information Level:</strong> {{ situation2InfoLevel }}</p>
-            <p><strong>Duration:</strong> {{ formatDuration(situation2Duration) }}</p>
+            <p><strong>{{ t('completion.infoLevel') }}</strong> {{ situation2InfoLevel }}</p>
+            <p><strong>{{ t('completion.duration') }}</strong> {{ formatDuration(situation2Duration) }}</p>
           </div>
           <div class="selection-details">
             <div v-if="situation2Package" class="package-info">
               <p>✈️ {{ situation2Package.flight.airline }} - ${{ situation2Package.flight.price }}</p>
               <p>🏨 {{ situation2Package.hotel.name }} - ${{ situation2Package.hotel.price }}</p>
-              <p class="total">Total: ${{ situation2Package.finalPrice }}</p>
+              <p class="total">{{ t('common.total') }}: ${{ situation2Package.finalPrice }}</p>
             </div>
             <div v-else-if="situation2Flight && situation2Hotel" class="sequential-info">
               <p>✈️ {{ situation2Flight.airline }} - ${{ situation2Flight.price }}</p>
               <p>🏨 {{ situation2Hotel.name }} - ${{ situation2Hotel.price }}</p>
-              <p class="total">Total: ${{ situation2Flight.price + situation2Hotel.price }}</p>
+              <p class="total">{{ t('common.total') }}: ${{ situation2Flight.price + situation2Hotel.price }}</p>
             </div>
           </div>
         </div>
       </div>
 
       <div class="info-order-summary">
-        <h3>Information Level Order</h3>
+        <h3>{{ t('completion.infoOrderTitle') }}</h3>
         <div class="order-visualization">
           <div class="order-step">
-            <span class="step-number">1</span>
+            <span class="step-number">۱</span>
             <span class="step-label">{{ situation1InfoLevel }}</span>
           </div>
           <div class="arrow">→</div>
           <div class="order-step">
-            <span class="step-number">2</span>
+            <span class="step-number">۲</span>
             <span class="step-label">{{ situation2InfoLevel }}</span>
           </div>
         </div>
@@ -91,11 +90,10 @@
 
       <div class="next-steps">
         <p class="info-text">
-          Your participation data has been recorded. Please notify the experiment conductor 
-          that you have completed the entire experiment. Thank you for your time!
+          {{ t('completion.nextStepsInfo') }}
         </p>
         <button class="restart-button" @click="restartExperiment">
-          Start New Experiment
+          {{ t('completion.restartButton') }}
         </button>
       </div>
     </div>
@@ -107,6 +105,7 @@ const router = useRouter()
 const { session, getSituationDuration } = useExperimentSession()
 const { condition, isCombined } = useExperimentCondition()
 const { getPackageById, getFlightById, getHotelById } = useTravelPackages()
+const { t } = useI18n()
 
 if (!session.value || !session.value.situation2) {
   router.push('/')
@@ -117,19 +116,21 @@ const situation2Duration = getSituationDuration(2)
 const totalDuration = situation1Duration + situation2Duration
 
 const cultureLabel = computed(() => {
-  return session.value?.culture === 'iranian' ? '🇮🇷 Iranian' : '🇮🇶 Iraqi'
+  return session.value?.culture === 'iranian' 
+    ? `🇮🇷 ${t('completion.iranian')}` 
+    : `🇮🇶 ${t('completion.iraqi')}`
 })
 
 const decisionProcessLabel = computed(() => {
-  return isCombined.value ? 'Combined (Single Page)' : 'Sequential (Two Steps)'
+  return isCombined.value ? t('completion.combined') : t('completion.sequential')
 })
 
 const situation1InfoLevel = computed(() => {
-  return session.value?.situation1?.infoLevel === 'high' ? 'High Information' : 'Low Information'
+  return session.value?.situation1?.infoLevel === 'high' ? t('completion.highInfo') : t('completion.lowInfo')
 })
 
 const situation2InfoLevel = computed(() => {
-  return session.value?.situation2?.infoLevel === 'high' ? 'High Information' : 'Low Information'
+  return session.value?.situation2?.infoLevel === 'high' ? t('completion.highInfo') : t('completion.lowInfo')
 })
 
 const situation1Package = computed(() => {
@@ -171,7 +172,7 @@ const situation2Hotel = computed(() => {
 const formatDuration = (seconds: number): string => {
   const mins = Math.floor(seconds / 60)
   const secs = seconds % 60
-  return `${mins}m ${secs}s`
+  return condition.value?.culture === 'iranian' ? `${mins}د ${secs}ث` : `${mins}m ${secs}s`
 }
 
 const restartExperiment = () => {

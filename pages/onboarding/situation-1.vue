@@ -1,56 +1,48 @@
 <template>
   <div class="onboarding-container">
     <div class="onboarding-card">
-      <div class="situation-badge">Situation 1 of 2</div>
+      <div class="situation-badge">{{ t('onboarding.situation1.badge') }}</div>
       
-      <h1 class="title">Welcome to the First Booking Task</h1>
+      <h1 class="title">{{ t('onboarding.situation1.title') }}</h1>
       
       <div class="instructions">
         <p class="intro">
-          You will now complete your first travel booking scenario.
+          {{ t('onboarding.situation1.intro') }}
         </p>
 
         <div class="task-description">
-          <h2>Your Task:</h2>
+          <h2>{{ t('onboarding.situation1.taskTitle') }}</h2>
           <p>
-            Imagine you are planning a trip from <strong>{{ departureCity }}</strong> to <strong>Istanbul</strong> 
-            for 3 nights. Your goal is to book {{ bookingType }} that best suits your needs.
+            {{ t('onboarding.situation1.taskDescription', { city: departureCity, type: bookingType }) }}
           </p>
         </div>
 
         <div class="process-description">
-          <h2>How it works:</h2>
-          <p v-if="isCombined">
-            You will see <strong>complete travel packages</strong> (flight + hotel combined). 
-            Select the package that appeals to you most.
-          </p>
-          <p v-else>
-            You will select your travel in <strong>two steps</strong>:
-            <br>1. First, choose your preferred flight
-            <br>2. Then, choose your preferred hotel
-          </p>
+          <h2>{{ t('onboarding.situation1.processTitle') }}</h2>
+          <p v-if="isCombined" v-html="t('onboarding.situation1.processCombined')"></p>
+          <p v-else v-html="t('onboarding.situation1.processSequential')"></p>
         </div>
 
         <div class="info-note">
           <div class="note-icon">ℹ️</div>
           <p>
-            <strong>Information Level:</strong> {{ infoLevelDescription }}
+            <strong>{{ t('onboarding.situation1.infoLevel') }}</strong> {{ infoLevelDescription }}
           </p>
         </div>
 
         <div class="important-notes">
-          <h3>Important:</h3>
+          <h3>{{ t('onboarding.situation1.importantTitle') }}</h3>
           <ul>
-            <li>Take your time to review the options</li>
-            <li>Choose as you would in a real booking situation</li>
-            <li>There are no right or wrong answers</li>
-            <li>Your eye movements will be tracked during the task</li>
+            <li>{{ t('onboarding.situation1.important1') }}</li>
+            <li>{{ t('onboarding.situation1.important2') }}</li>
+            <li>{{ t('onboarding.situation1.important3') }}</li>
+            <li>{{ t('onboarding.situation1.important4') }}</li>
           </ul>
         </div>
       </div>
 
       <button class="start-button" @click="handleStartSituation">
-        Start Situation 1
+        {{ t('onboarding.situation1.startButton') }}
       </button>
     </div>
   </div>
@@ -60,26 +52,25 @@
 const router = useRouter()
 const { condition, isCombined, getCurrentInfoLevel } = useExperimentCondition()
 const { startSituation } = useExperimentSession()
+const { t } = useI18n()
 
 if (!condition.value) {
   router.push('/')
 }
 
 const departureCity = computed(() => {
-  return condition.value?.culture === 'iranian' ? 'Tehran' : 'Baghdad'
+  return condition.value?.culture === 'iranian' ? t('cities.tehran') : t('cities.baghdad')
 })
 
 const bookingType = computed(() => {
-  return isCombined.value ? 'a travel package' : 'a flight and hotel'
+  return isCombined.value 
+    ? (condition.value?.culture === 'iranian' ? 'یک بسته سفر' : 'a travel package')
+    : (condition.value?.culture === 'iranian' ? 'یک پرواز و هتل' : 'a flight and hotel')
 })
 
 const infoLevelDescription = computed(() => {
   const level = getCurrentInfoLevel()
-  if (level === 'high') {
-    return 'You will see detailed information including ratings, reviews, and amenities.'
-  } else {
-    return 'You will see essential information (names, prices, and times).'
-  }
+  return level === 'high' ? t('onboarding.situation1.infoHigh') : t('onboarding.situation1.infoLow')
 })
 
 const handleStartSituation = () => {

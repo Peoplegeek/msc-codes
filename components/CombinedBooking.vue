@@ -1,7 +1,8 @@
 <template>
-  <div class="combined-booking">
-    <div class="info-banner">
-      <p>Select a complete travel package (Flight + Hotel)</p>
+  <ClientOnly>
+    <div class="combined-booking">
+      <div class="info-banner">
+      <p>{{ t('booking.packageDescription') }}</p>
     </div>
 
     <div class="packages-grid">
@@ -17,10 +18,11 @@
 
     <div v-if="selectedPackage" class="action-bar">
       <button class="confirm-button" @click="confirmSelection">
-        Confirm Booking
-      </button>
+        {{ t('booking.confirmBooking') }}
+        </button>
+      </div>
     </div>
-  </div>
+  </ClientOnly>
 </template>
 
 <script setup lang="ts">
@@ -31,6 +33,7 @@ const router = useRouter()
 const { isHighInfo, isSituation1 } = useExperimentCondition()
 const { session, selectPackage: savePackageSelection, endSituation } = useExperimentSession()
 const { generatePackages } = useTravelPackages()
+const { t } = useI18n()
 
 const infoLevel = computed<InformationLevel>(() => isHighInfo.value ? 'high' : 'low')
 const packages = computed(() => 

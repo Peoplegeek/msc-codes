@@ -3,6 +3,9 @@ import { flights } from '~/data/flights.data'
 import { hotels } from '~/data/hotels.data'
 
 export const useTravelPackages = () => {
+  const { translateFlight, translateHotel } = useTranslatedData()
+  const { locale } = useI18n()
+
   const generatePackages = (culture: 'iranian' | 'iraqi'): TravelPackage[] => {
     const culturalFlights = culture === 'iranian' 
       ? flights.filter(f => f.departure.city === 'Tehran')
@@ -28,8 +31,8 @@ export const useTravelPackages = () => {
 
         packages.push({
           id: `PKG-${flight.id}-${hotel.id}`,
-          flight,
-          hotel,
+          flight: translateFlight(flight),
+          hotel: translateHotel(hotel),
           totalPrice,
           discount,
           discountPercentage,
@@ -44,13 +47,15 @@ export const useTravelPackages = () => {
   }
 
   const getFlights = (culture: 'iranian' | 'iraqi'): Flight[] => {
-    return culture === 'iranian'
+    const culturalFlights = culture === 'iranian'
       ? flights.filter(f => f.departure.city === 'Tehran')
       : flights.filter(f => f.departure.city === 'Baghdad')
+    
+    return culturalFlights.map(f => translateFlight(f))
   }
 
   const getHotels = (): Hotel[] => {
-    return hotels
+    return hotels.map(h => translateHotel(h))
   }
 
   const getPackageById = (packageId: string, culture: 'iranian' | 'iraqi'): TravelPackage | undefined => {
@@ -59,11 +64,13 @@ export const useTravelPackages = () => {
   }
 
   const getFlightById = (flightId: string): Flight | undefined => {
-    return flights.find(f => f.id === flightId)
+    const flight = flights.find(f => f.id === flightId)
+    return flight ? translateFlight(flight) : undefined
   }
 
   const getHotelById = (hotelId: string): Hotel | undefined => {
-    return hotels.find(h => h.id === hotelId)
+    const hotel = hotels.find(h => h.id === hotelId)
+    return hotel ? translateHotel(hotel) : undefined
   }
 
   return {

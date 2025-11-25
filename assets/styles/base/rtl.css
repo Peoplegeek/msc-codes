@@ -1,0 +1,65 @@
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .flight-card,
+[dir="rtl"] .hotel-card,
+[dir="rtl"] .package-card {
+  text-align: right;
+}
+
+[dir="rtl"] .airline-info,
+[dir="rtl"] .hotel-info {
+  text-align: right;
+}
+
+[dir="rtl"] .price-info,
+[dir="rtl"] .pricing,
+[dir="rtl"] .package-pricing {
+  text-align: left;
+}
+
+[dir="rtl"] .return-times {
+  direction: ltr;
+}
+
+[dir="rtl"] .tags,
+[dir="rtl"] .badges,
+[dir="rtl"] .package-badges {
+  left: auto;
+  right: 10px;
+}
+
+[dir="rtl"] .selection-indicator {
+  right: auto;
+  left: 1rem;
+}
+
+[dir="rtl"] .important-notes li {
+  padding-left: 0;
+  padding-right: 1.5rem;
+}
+
+[dir="rtl"] .important-notes li:before {
+  left: auto;
+  right: 0;
+  content: "←";
+}
+
+[dir="rtl"] .whats-different {
+  text-align: right;
+}
+
+[dir="rtl"] .order-visualization .arrow {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .baggage-info,
+[dir="rtl"] .features-list,
+[dir="rtl"] .amenities-list {
+  text-align: right;
+}
+
+[dir="rtl"] .section-price {
+  text-align: left;
+}
