@@ -32,6 +32,7 @@ export const dataTranslations: Record<string, Record<string, string>> = {
     'Extra legroom': 'مساحة إضافية للأرجل',
     'Priority boarding': 'صعود ذو أولوية',
     'Lounge access': 'دخول الصالة',
+    'Snack included': 'وجبة خفيفة متضمنة',
     'Popular': 'شائع',
     'Best Deal': 'أفضل عرض',
     'Fastest': 'الأسرع',
@@ -132,6 +133,7 @@ export const dataTranslations: Record<string, Record<string, string>> = {
     'Extra legroom': 'فضای پا بیشتر',
     'Priority boarding': 'سوار شدن اولویت‌دار',
     'Lounge access': 'دسترسی به سالن VIP',
+    'Snack included': 'میان‌وعده شامل می‌شود',
     'Popular': 'محبوب',
     'Best Deal': 'بهترین پیشنهاد',
     'Fastest': 'سریع‌ترین',
@@ -280,5 +282,20 @@ export function translateRoomSize(size: string | undefined, locale: string): str
   translated = translated.replace(/m²/g, 'متر مربع')
   
   return translated
+}
+
+export function translateCancellationPolicy(policy: string | undefined, locale: string): string | undefined {
+  if (!policy || locale === 'en') return policy
+  
+  const translations = dataTranslations[locale]
+  if (!translations) return policy
+  
+  const freeCancellationText = translations['Free cancellation before']
+  if (policy.startsWith('Free cancellation before') && freeCancellationText) {
+    const date = policy.replace('Free cancellation before', '').trim()
+    return `${freeCancellationText} ${date}`
+  }
+  
+  return policy
 }
 

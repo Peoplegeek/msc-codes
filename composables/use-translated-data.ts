@@ -5,7 +5,8 @@ import {
   translateDuration, 
   translateBaggage,
   translateCityInText,
-  translateRoomSize
+  translateRoomSize,
+  translateCancellationPolicy
 } from '~/utils/data-translations'
 
 export function useTranslatedData() {
@@ -56,6 +57,7 @@ export function useTranslatedData() {
       features: translateDataArray(hotel.features, locale.value),
       amenities: translateDataArray(hotel.amenities, locale.value),
       popularAmenities: translateDataArray(hotel.popularAmenities, locale.value),
+      cancellationPolicy: translateCancellationPolicy(hotel.cancellationPolicy, locale.value),
       location: {
         ...hotel.location,
         city: translateCityInText(hotel.location.city, locale.value),
