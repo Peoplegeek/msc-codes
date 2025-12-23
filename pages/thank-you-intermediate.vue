@@ -92,10 +92,23 @@ const { session, getSituationDuration } = useExperimentSession()
 const { condition, isCombined, moveToNextSituation } = useExperimentCondition()
 const { getPackageById, getFlightById, getHotelById } = useTravelPackages()
 const { t } = useI18n()
+const { trackPageEnter, trackPageExit, trackButtonClick } = usePupilTracking()
 
 if (!session.value || !session.value.situation1) {
   router.push('/')
 }
+
+const pageEnterTime = ref(0)
+
+onMounted(() => {
+  pageEnterTime.value = Date.now()
+  trackPageEnter('thank_you_intermediate')
+})
+
+onUnmounted(() => {
+  const dwellTime = Date.now() - pageEnterTime.value
+  trackPageExit('thank_you_intermediate', dwellTime)
+})
 
 const situation1Duration = getSituationDuration(1)
 
@@ -138,6 +151,10 @@ const formatDuration = (seconds: number): string => {
 }
 
 const continueToSituation2 = () => {
+  trackButtonClick('continue_to_situation_2', 'navigate', {
+    situation_1_duration: situation1Duration,
+    situation_1_info_level: session.value?.situation1?.infoLevel
+  })
   moveToNextSituation()
   router.push('/onboarding/situation-2')
 }

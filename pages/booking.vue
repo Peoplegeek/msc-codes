@@ -23,10 +23,23 @@ const router = useRouter()
 const { condition, isCombined, getCurrentInfoLevel } = useExperimentCondition()
 const { session } = useExperimentSession()
 const { t } = useI18n()
+const { trackPageEnter, trackPageExit } = usePupilTracking()
 
 if (!condition.value || !session.value) {
   router.push('/')
 }
+
+const pageEnterTime = ref(0)
+
+onMounted(() => {
+  pageEnterTime.value = Date.now()
+  trackPageEnter('booking')
+})
+
+onUnmounted(() => {
+  const dwellTime = Date.now() - pageEnterTime.value
+  trackPageExit('booking', dwellTime)
+})
 
 const currentSituation = computed(() => condition.value?.currentSituation || 1)
 

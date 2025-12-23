@@ -69,10 +69,12 @@ const {
   session,
   selectFlight: saveFlightSelection,
   selectHotel: saveHotelSelection,
-  endSituation
+  endSituation,
+  getSituationDuration
 } = useExperimentSession()
 const { getFlights, getHotels } = useTravelPackages()
 const { t } = useI18n()
+const { trackSelection, trackConfirmation, trackStepTransition, trackBackNavigation, trackSituationEnd } = usePupilTracking()
 
 const infoLevel = computed(() => isHighInfo.value ? 'high' : 'low')
 const flights = computed(() => 
@@ -83,33 +85,92 @@ const hotels = computed(() => getHotels())
 const currentStep = ref<'flight' | 'hotel'>('flight')
 const selectedFlight = ref<Flight | null>(null)
 const selectedHotel = ref<Hotel | null>(null)
+const previousFlightId = ref<string | null>(null)
+const previousHotelId = ref<string | null>(null)
 
 const selectFlightOption = (flight: Flight) => {
+  previousFlightId.value = selectedFlight.value?.id || null
   selectedFlight.value = flight
+
+  trackSelection(
+    'flight',
+    flight.id,
+    {
+      airline: flight.airline,
+      flight_number: flight.flightNumber,
+      price: flight.price,
+      departure_city: flight.departure.city,
+      arrival_city: flight.arrival.city,
+      departure_time: flight.departure.time,
+      arrival_time: flight.arrival.time,
+      duration: flight.duration,
+      stops: flight.stops,
+      rating: flight.rating || null,
+      reviews: flight.reviews || null
+    },
+    previousFlightId.value || undefined
+  )
 }
 
 const selectHotelOption = (hotel: Hotel) => {
+  previousHotelId.value = selectedHotel.value?.id || null
   selectedHotel.value = hotel
+
+  trackSelection(
+    'hotel',
+    hotel.id,
+    {
+      hotel_name: hotel.name,
+      price: hotel.price,
+      stars: hotel.stars,
+      location: hotel.location.city,
+      neighborhood: hotel.location.neighborhood,
+      nights: hotel.nights,
+      rating: hotel.rating || null,
+      reviews: hotel.reviews || null
+    },
+    previousHotelId.value || undefined
+  )
 }
 
 const goToHotelSelection = () => {
   if (selectedFlight.value) {
     saveFlightSelection(selectedFlight.value.id)
+    trackStepTransition('flight_selection', 'hotel_selection')
     currentStep.value = 'hotel'
   }
 }
 
 const goBackToFlights = () => {
+  trackBackNavigation('hotel_selection', 'flight_selection')
   currentStep.value = 'flight'
   selectedHotel.value = null
 }
 
 const confirmSelection = async () => {
   if (selectedFlight.value && selectedHotel.value) {
+    const totalPrice = selectedFlight.value.price + selectedHotel.value.price
+    const situationNum = isSituation1.value ? 1 : 2
+    const situationDuration = getSituationDuration(situationNum)
+
+    await trackConfirmation(
+      'flight_then_hotel',
+      totalPrice,
+      {
+        flight_id: selectedFlight.value.id,
+        hotel_id: selectedHotel.value.id,
+        flight_airline: selectedFlight.value.airline,
+        hotel_name: selectedHotel.value.name,
+        flight_price: selectedFlight.value.price,
+        hotel_price: selectedHotel.value.price
+      }
+    )
+
+    await trackSituationEnd(situationNum, situationDuration * 1000)
+
     saveHotelSelection(selectedHotel.value.id)
     endSituation()
     
-    // Wait a tick to ensure state is saved
     await nextTick()
     
     if (isSituation1.value) {

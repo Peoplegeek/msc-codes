@@ -60,10 +60,23 @@ const router = useRouter()
 const { condition, isCombined, getCurrentInfoLevel } = useExperimentCondition()
 const { startSituation } = useExperimentSession()
 const { t } = useI18n()
+const { trackPageEnter, trackPageExit, trackSituationStart, trackButtonClick } = usePupilTracking()
 
 if (!condition.value) {
   router.push('/')
 }
+
+const pageEnterTime = ref(0)
+
+onMounted(() => {
+  pageEnterTime.value = Date.now()
+  trackPageEnter('onboarding_situation_2')
+})
+
+onUnmounted(() => {
+  const dwellTime = Date.now() - pageEnterTime.value
+  trackPageExit('onboarding_situation_2', dwellTime)
+})
 
 const departureCity = computed(() => {
   return condition.value?.culture === 'iranian' ? t('cities.tehran') : t('cities.baghdad')
@@ -94,6 +107,12 @@ const infoChangeDescription = computed(() => {
 })
 
 const handleStartSituation = () => {
+  trackSituationStart(2)
+  trackButtonClick('start_situation_2', 'begin_task', {
+    info_level: getCurrentInfoLevel(),
+    decision_stages: condition.value?.decisionStages,
+    info_level_transition: `${condition.value?.infoLevelOrder[0]}_to_${condition.value?.infoLevelOrder[1]}`
+  })
   startSituation(2)
   router.push('/booking')
 }

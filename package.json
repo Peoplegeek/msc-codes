@@ -10,11 +10,13 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@msgpack/msgpack": "^3.1.2",
     "@nuxt/eslint": "^1.9.0",
     "eslint": "^9.34.0",
     "nuxt": "^4.1.0",
     "typescript": "^5.9.2",
     "vue": "^3.5.20",
-    "vue-router": "^4.5.1"
+    "vue-router": "^4.5.1",
+    "zeromq": "^6.5.0"
   }
 }

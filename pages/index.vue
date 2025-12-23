@@ -11,13 +11,13 @@
           <div class="button-group">
             <button 
               :class="['option-button', { active: selectedCulture === 'iranian' }]"
-              @click="selectedCulture = 'iranian'"
+              @click="handleCultureSelect('iranian')"
             >
               🇮🇷 Iranian
             </button>
             <button 
               :class="['option-button', { active: selectedCulture === 'iraqi' }]"
-              @click="selectedCulture = 'iraqi'"
+              @click="handleCultureSelect('iraqi')"
             >
               🇮🇶 Iraqi
             </button>
@@ -29,13 +29,13 @@
           <div class="button-group">
             <button 
               :class="['option-button', { active: selectedStages === 'combined' }]"
-              @click="selectedStages = 'combined'"
+              @click="handleStagesSelect('combined')"
             >
               Combined (Single Page)
             </button>
             <button 
               :class="['option-button', { active: selectedStages === 'sequential' }]"
-              @click="selectedStages = 'sequential'"
+              @click="handleStagesSelect('sequential')"
             >
               Sequential (Two Steps)
             </button>
@@ -45,7 +45,7 @@
         <button 
           class="start-button" 
           :disabled="!selectedCulture || !selectedStages"
-          @click="startExperiment"
+          @click="handleStartExperiment"
         >
           Initialize Experiment
         </button>
@@ -83,12 +83,18 @@ const router = useRouter()
 const route = useRoute()
 const { initializeCondition, condition } = useExperimentCondition()
 const { startSession } = useExperimentSession()
+const { trackPageEnter, trackPageExit, trackCultureSelection, trackDecisionStagesSelection, trackExperimentInitialize, trackButtonClick } = usePupilTracking()
 
 const selectedCulture = ref<Culture | null>(null)
 const selectedStages = ref<DecisionStages | null>(null)
 const isConfigured = ref(false)
 
+const pageEnterTime = ref(0)
+
 onMounted(() => {
+  pageEnterTime.value = Date.now()
+  trackPageEnter('index_configuration')
+
   const cultureParam = route.query.culture as string
   const stagesParam = route.query.stages as string
 
@@ -102,15 +108,25 @@ onMounted(() => {
   }
 })
 
+onUnmounted(() => {
+  const dwellTime = Date.now() - pageEnterTime.value
+  trackPageExit('index_configuration', dwellTime)
+})
+
 const startExperiment = () => {
   if (selectedCulture.value && selectedStages.value) {
     initializeCondition(selectedCulture.value, selectedStages.value)
     startSession()
+    trackExperimentInitialize()
     isConfigured.value = true
   }
 }
 
 const goToOnboarding = () => {
+  trackButtonClick('continue_to_onboarding', 'navigate', {
+    culture: selectedCulture.value,
+    decision_stages: selectedStages.value
+  })
   router.push('/onboarding/situation-1')
 }
 
@@ -128,6 +144,24 @@ const infoOrderLabel = computed(() => {
     level === 'high' ? 'High Info' : 'Low Info'
   ).join(' → ')
 })
+
+const handleCultureSelect = (culture: Culture) => {
+  selectedCulture.value = culture
+  trackCultureSelection(culture)
+}
+
+const handleStagesSelect = (stages: DecisionStages) => {
+  selectedStages.value = stages
+  trackDecisionStagesSelection(stages)
+}
+
+const handleStartExperiment = () => {
+  trackButtonClick('initialize_experiment', 'start_experiment', {
+    culture: selectedCulture.value,
+    decision_stages: selectedStages.value
+  })
+  startExperiment()
+}
 </script>
 
 <style scoped>

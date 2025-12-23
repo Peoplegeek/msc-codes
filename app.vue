@@ -14,5 +14,8 @@ useHead({
     lang: locale
   }
 })
+
+// Initialize pupil tracking
+usePupil()
 </script>
 

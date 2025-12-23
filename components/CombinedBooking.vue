@@ -31,9 +31,10 @@ import type { InformationLevel } from '~/types/experiment.types'
 
 const router = useRouter()
 const { isHighInfo, isSituation1 } = useExperimentCondition()
-const { session, selectPackage: savePackageSelection, endSituation } = useExperimentSession()
+const { session, selectPackage: savePackageSelection, endSituation, getSituationDuration } = useExperimentSession()
 const { generatePackages } = useTravelPackages()
 const { t } = useI18n()
+const { trackSelection, trackConfirmation, trackSituationEnd } = usePupilTracking()
 
 const infoLevel = computed<InformationLevel>(() => isHighInfo.value ? 'high' : 'low')
 const packages = computed(() => 
@@ -41,17 +42,55 @@ const packages = computed(() =>
 )
 
 const selectedPackage = ref<TravelPackage | null>(null)
+const previousSelectedId = ref<string | null>(null)
 
 const selectPackage = (pkg: TravelPackage) => {
+  previousSelectedId.value = selectedPackage.value?.id || null
   selectedPackage.value = pkg
+
+  trackSelection(
+    'package',
+    pkg.id,
+    {
+      package_name: `${pkg.flight.airline} + ${pkg.hotel.name}`,
+      flight_id: pkg.flight.id,
+      hotel_id: pkg.hotel.id,
+      final_price: pkg.finalPrice,
+      has_discount: pkg.hasDiscount,
+      airline: pkg.flight.airline,
+      hotel_name: pkg.hotel.name,
+      flight_price: pkg.flight.price,
+      hotel_price: pkg.hotel.price
+    },
+    previousSelectedId.value || undefined
+  )
 }
 
 const confirmSelection = async () => {
   if (selectedPackage.value) {
+    const situationNum = isSituation1.value ? 1 : 2
+    const situationDuration = getSituationDuration(situationNum)
+
+    await trackConfirmation(
+      'package',
+      selectedPackage.value.finalPrice,
+      {
+        package_id: selectedPackage.value.id,
+        flight_id: selectedPackage.value.flight.id,
+        hotel_id: selectedPackage.value.hotel.id,
+        flight_airline: selectedPackage.value.flight.airline,
+        hotel_name: selectedPackage.value.hotel.name,
+        has_discount: selectedPackage.value.hasDiscount,
+        flight_price: selectedPackage.value.flight.price,
+        hotel_price: selectedPackage.value.hotel.price
+      }
+    )
+
+    await trackSituationEnd(situationNum, situationDuration * 1000)
+
     savePackageSelection(selectedPackage.value.id)
     endSituation()
     
-    // Wait a tick to ensure state is saved
     await nextTick()
     
     if (isSituation1.value) {
