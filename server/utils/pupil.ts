@@ -1,49 +1,64 @@
-import { Request } from 'zeromq';
+import { Request, Context } from 'zeromq';
 import { encode } from '@msgpack/msgpack';
+
+const context = new Context();
+context.blocky = false;
 
 let socket: Request | null = null;
 let timeOffset: number = 0;
 let isConnected = false;
+let connectionAttempted = false;
 
-// Pupil Remote default
 const PUPIL_REMOTE_URI = "tcp://127.0.0.1:50020";
+const CONNECTION_TIMEOUT_MS = 2000;
+const SEND_TIMEOUT_MS = 1000;
 
 export const pupilClient = {
   async connect() {
-    if (isConnected && socket) return;
+    if (isConnected && socket) return true;
+    if (connectionAttempted) return false;
+
+    connectionAttempted = true;
 
     try {
-      socket = new Request();
+      socket = new Request({ context });
       socket.connect(PUPIL_REMOTE_URI);
+      socket.sendTimeout = SEND_TIMEOUT_MS;
+      socket.receiveTimeout = CONNECTION_TIMEOUT_MS;
+      socket.linger = 0;
       
-      // Sync time
       await socket.send("T");
       const [result] = await socket.receive();
       const pupilTime = parseFloat(result.toString());
-      const now = Date.now() / 1000; // seconds
+      const now = Date.now() / 1000;
       
       timeOffset = pupilTime - now;
       isConnected = true;
       
-      console.log('Connected to Pupil Remote');
-      console.log('Pupil Time:', pupilTime);
-      console.log('System Time:', now);
-      console.log('Time Offset (s):', timeOffset);
-    } catch (error) {
-      console.error('Failed to connect to Pupil:', error);
+      console.log('✓ Connected to Pupil Remote');
+      console.log(`  Pupil Time: ${pupilTime.toFixed(3)}s`);
+      console.log(`  System Time: ${now.toFixed(3)}s`);
+      console.log(`  Time Offset: ${timeOffset.toFixed(3)}s`);
+      return true;
+    } catch {
+      console.warn('⚠ Pupil is not available - continuing without eye tracking');
       isConnected = false;
       socket = null;
+      return false;
     }
   },
 
   async sendAnnotation(label: string, customData: Record<string, unknown> = {}) {
-    if (!isConnected || !socket) {
-      await this.connect();
-      if (!isConnected || !socket) return null;
+    if (!isConnected) {
+      if (!connectionAttempted) {
+        await this.connect();
+      }
+      if (!isConnected) return null;
     }
 
+    if (!socket) return null;
+
     try {
-      // Calculate timestamp based on current time + offset
       const now = Date.now() / 1000;
       const timestamp = now + timeOffset;
 
@@ -55,19 +70,32 @@ export const pupilClient = {
         custom: customData
       };
 
-      // Send as MessagePack
-      // Pupil Remote expects the raw msgpack bytes for a notification dict
       const packed = encode(annotation);
       await socket.send(packed);
       
-      // Wait for reply
       const [reply] = await socket.receive();
       return reply.toString();
-    } catch (error) {
-      console.error('Error sending annotation:', error);
-      // Reset connection on error
+    } catch {
+      console.warn(`Failed to send Pupil annotation [${label}]`);
       isConnected = false;
       return null;
+    }
+  },
+
+  isAvailable() {
+    return isConnected;
+  },
+
+  resetConnection() {
+    isConnected = false;
+    connectionAttempted = false;
+    if (socket) {
+      try {
+        socket.close();
+      } catch {
+        // Ignore close errors
+      }
+      socket = null;
     }
   }
 };

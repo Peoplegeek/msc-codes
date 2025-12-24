@@ -30,10 +30,10 @@ export const usePupil = () => {
     try {
       await $fetch('/api/pupil/event', {
         method: 'POST',
-        body: { label, data }
+        body: { label, data },
+        timeout: 2000
       });
     } catch (e) {
-      console.error('Failed to send pupil annotation:', e);
     }
   };
 
